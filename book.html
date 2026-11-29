@@ -16,8 +16,8 @@
         
         <label for="counselorSelect">Select Counselor</label>
         <select id="counselorSelect" required>
-            <option value="Vainavi Kumta">Vainavi Kumta</option>
-            <option value="Kinnari Mehta">Kinnari Mehta</option>
+            <option value="Vainavi Ma'am">Vainavi Ma'am</option>
+            <option value="Kinnari Ma'am">Kinnari Ma'am</option>
         </select><br><br>
         
         <label for="bookingDate">Preferred Date & Time</label>
@@ -64,8 +64,8 @@
                     notes: document.getElementById('notes').value,
                     status: "Scheduled"
                 });
-                alert("Session booked successfully!");
-                window.location.href = "dashboard.html";
+                alert("Booking request submitted!");
+                window.location.href = "./dashboard.html";
             } catch (error) {
                 console.error("Error booking session:", error);
                 alert("Failed to book session. Please try again.");
