@@ -16,58 +16,53 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-function escapeHTML(str) {
-    return str.replace(/[&<>"']/g, function(m) {
-        return {
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-        }[m];
-    });
-}
-
 function loadDashboard(user) {
     const bookingList = document.getElementById("booking-list");
-    const q = query(collection(db, "appointments"), where("studentEmail", "==", user.email));
+    if (!bookingList) return;
     
-    getDocs(q).then((querySnapshot) => {
-        if (querySnapshot.empty) {
-            bookingList.innerHTML = "<p>No scheduled appointments found.</p>";
-            return;
-        }
+    const appointmentsRef = collection(db, "appointments");
+    const q = query(appointmentsRef, where("studentEmail", "==", user.email));
+    
+    getDocs(q)
+        .then((querySnapshot) => {
+            if (querySnapshot.empty) {
+                bookingList.innerHTML = "<p>No scheduled appointments found.</p>";
+                return;
+            }
 
-        let html = "";
-        querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            const studentName = escapeHTML(data.studentName || "N/A");
-            const bookingTime = escapeHTML(data.bookingTime || "N/A");
-            const counselor = escapeHTML(data.counselor || "N/A");
-            const notes = escapeHTML(data.notes || "None");
+            let html = "";
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                const studentName = data.studentName || "N/A";
+                const bookingTime = data.bookingTime || "N/A";
+                const counselor = data.counselor || "N/A";
+                const notes = data.notes || "None";
 
-            html += `
-                <div class="appointment-card">
-                    <h3>${studentName}</h3>
-                    <p><strong>Counselor:</strong> ${counselor}</p>
-                    <p><strong>Date & Time:</strong> ${bookingTime}</p>
-                    <p><strong>Notes:</strong> ${notes}</p>
-                </div>
-            `;
+                html += `
+                    <div class="appointment-card">
+                        <h3>${studentName}</h3>
+                        <p><strong>Counselor:</strong> ${counselor}</p>
+                        <p><strong>Date & Time:</strong> ${bookingTime}</p>
+                        <p><strong>Notes:</strong> ${notes}</p>
+                    </div>
+                `;
+            });
+            bookingList.innerHTML = html;
+        })
+        .catch((error) => {
+            console.error("Error loading appointments:", error);
+            bookingList.innerHTML = "<p>Unable to load appointments.</p>";
         });
-
-        bookingList.innerHTML = html;
-    }).catch((error) => {
-        console.error("Error loading appointments:", error);
-        bookingList.innerHTML = "<p>Unable to load appointments.</p>";
-    });
 }
 
 onAuthStateChanged(auth, (user) => {
+    const bookingList = document.getElementById("booking-list");
     if (user) {
         loadDashboard(user);
     } else {
-        document.getElementById("booking-list").innerHTML = "<p>Please log in to view your appointments.</p>";
+        if (bookingList) {
+            bookingList.innerHTML = "<p>Please log in to view your appointments.</p>";
+        }
     }
 });
 </script>
