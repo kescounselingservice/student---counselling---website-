@@ -32,7 +32,7 @@
         }
         .appointment-card h3 {
             margin-top: 0;
-            color: #c2185b;
+            color: #2185b;
         }
     </style>
 </head>
@@ -48,7 +48,7 @@
     import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
 
     const firebaseConfig = {
-        apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuftPDRTQpc6c-c6395",
+        apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuftPDRTQpc6-c6395",
         authDomain: "student-counselling-c6395.firebaseapp.com",
         projectId: "student-counselling-c6395",
         storageBucket: "student-counselling-c6395.appspot.com",
@@ -71,20 +71,19 @@
 
     async function loadDashboard() {
         const bookingList = document.getElementById("booking-list");
-        if (!bookingList) return;
-
-        const userEmail = localStorage.getItem('studentEmail');
+        
+        const userEmail = localStorage.getItem("userEmail");
         if (!userEmail) {
             bookingList.innerHTML = "<p>Please log in to view your appointments.</p>";
             return;
         }
 
         try {
-            const q = query(collection(db, "bookings"), where("studentEmail", "==", userEmail));
+            const q = query(collection(db, "appointments"), where("studentEmail", "==", userEmail));
             const querySnapshot = await getDocs(q);
 
             if (querySnapshot.empty) {
-                bookingList.innerHTML = "<p>You have no scheduled appointments.</p>";
+                bookingList.innerHTML = "<p>No scheduled appointments.</p>";
                 return;
             }
 
@@ -109,7 +108,7 @@
             bookingList.innerHTML = html;
         } catch (error) {
             console.error("Error loading appointments:", error);
-            bookingList.innerHTML = "<p>Unable to load appointments. Check console for details.</p>";
+            bookingList.innerHTML = "<p>Unable to load appointments. Please check console.</p>";
         }
     }
 
