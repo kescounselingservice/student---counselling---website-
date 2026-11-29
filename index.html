@@ -6,16 +6,16 @@
     <title>MindSpace - Access</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #fdf4f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+        body { background-color: #fdf4f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #4a4a4a; }
         header { background-color: #ffb5a7; padding: 20px; text-align: center; }
-        nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        nav a { padding: 10px 20px; color: #6d6875; text-decoration: none; font-weight: bold; background-color: #ffffff; border-radius: 20px; transition: background-color 0.3s; }
+        nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        nav a { padding: 10px 20px; color: #6d6875; text-decoration: none; font-weight: bold; border-radius: 5px; }
         nav a:hover { background-color: #fec8d8; }
-        .main-container { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; flex: 1; }
-        .portal { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; max-width: 400px; margin-bottom: 20px; }
-        h2 { margin-bottom: 10px; color: #333; text-align: center; }
+        .main-container { display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .portal { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 400px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { margin-bottom: 10px; color: #333; }
         .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; color: #666; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
         input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
         .btn-group { display: flex; gap: 10px; margin-top: 15px; }
         button { flex: 1; padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
@@ -26,6 +26,7 @@
 <body>
 
 <header>
+    <h1>MindSpace</h1>
     <nav>
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -48,8 +49,8 @@
                 <input type="password" id="studentPassword" required>
             </div>
             <div class="btn-group">
-                <button type="button" class="btn-login" onclick="handleStudentAuth('login')">Login</button>
-                <button type="button" class="btn-signup" onclick="handleStudentAuth('signup')">Sign Up</button>
+                <button type="button" class="btn-login" onclick="handleStudentAuth(false)">Login</button>
+                <button type="button" class="btn-signup" onclick="handleStudentAuth(true)">Sign Up</button>
             </div>
         </form>
     </div>
@@ -72,43 +73,62 @@
     </div>
 </div>
 
-<script>
-    function handleStudentAuth(action) {
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AizaSyA1P2U0ZDbStQIC5PTuft789...",
+        authDomain: "student-counselling-c6395.firebaseapp.com",
+        projectId: "student-counselling-c6395",
+        storageBucket: "student-counselling-c6395.appspot.com",
+        messagingSenderId: "095934254300",
+        appId: "1:95934254300:web:e4161f985aab9be..."
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            window.location.href = "dashboard.html";
+        }
+    });
+
+    window.handleStudentAuth = async function(isSignUp) {
         const email = document.getElementById('studentEmail').value;
         const password = document.getElementById('studentPassword').value;
         if (!email || !password) {
-            alert('Fill all fields.');
+            alert('Fill all fields');
             return;
         }
-        if (action === 'signup') {
-            localStorage.setItem('studentUser', JSON.stringify({ email, password }));
-            alert('Signed up! Now log in.');
-            document.getElementById('studentForm').reset();
-        } else {
-            const stored = JSON.parse(localStorage.getItem('studentUser'));
-            if (stored && stored.email === email && stored.password === password) {
-                localStorage.setItem('studentEmail', email);
-                window.location.href = 'book.html';
+        try {
+            if (isSignUp) {
+                await createUserWithEmailAndPassword(auth, email, password);
+                alert('Signed up! Now logged in.');
             } else {
-                alert('Invalid student credentials.');
+                await signInWithEmailAndPassword(auth, email, password);
             }
+        } catch (error) {
+            alert(error.message);
         }
-    }
+    };
 
-    function handleCounselorAuth() {
+    window.handleCounselorAuth = function() {
         const username = document.getElementById('counselorUsername').value;
         const password = document.getElementById('counselorPassword').value;
         if (!username || !password) {
-            alert('Fill all fields.');
+            alert('Fill all fields');
             return;
         }
-        if (username === 'VAINAVI MAM') {
-            window.location.href = 'counsellor.html';
+        if (username === "VAINAVI MAM" && password === "VAINAVI@123") {
+            window.location.href = "counsellor.html";
         } else {
-            alert('Invalid counselor credentials.');
+            alert('Invalid counselor credentials');
         }
-    }
+    };
 </script>
 
 </body>
 </html>
+
