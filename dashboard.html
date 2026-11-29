@@ -1,119 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - MindSpace</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fce4ec;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        h2 {
-            text-align: center;
-            color: #880e4f;
-        }
-        .appointment-card {
-            border: 1px solid #f8bbd0;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            background-color: #fff9f9;
-        }
-        .appointment-card h3 {
-            margin-top: 0;
-            color: #2185b;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <h2>My Appointments</h2>
-    <div id="booking-list">Loading your appointments...</div>
-</div>
-
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuftPDRTQpc6-c6395",
-        authDomain: "student-counselling-c6395.firebaseapp.com",
-        projectId: "student-counselling-c6395",
-        storageBucket: "student-counselling-c6395.appspot.com",
-        messagingSenderId: "095934254300",
-        appId: "1:95934254300:web:e4161f9857aab9be3985d1"
-    };
+const firebaseConfig = {
+  apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuft789...",
+  authDomain: "student-counselling-c6395.firebaseapp.com",
+  projectId: "student-counselling-c6395",
+  storageBucket: "student-counselling-c6395.appspot.com",
+  messagingSenderId: "095934254300",
+  appId: "1:95934254300:web:e4161f985aab9be..."
+};
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-    function escapeHTML(str) {
-        return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[ch]));
-    }
+function escapeHTML(str) {
+    return str.replace(/[&<>"']/g, function(m) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[m];
+    });
+}
 
-    async function loadDashboard() {
-        const bookingList = document.getElementById("booking-list");
-        
-        const userEmail = localStorage.getItem("userEmail");
-        if (!userEmail) {
-            bookingList.innerHTML = "<p>Please log in to view your appointments.</p>";
+function loadDashboard(user) {
+    const bookingList = document.getElementById("booking-list");
+    const q = query(collection(db, "appointments"), where("studentEmail", "==", user.email));
+    
+    getDocs(q).then((querySnapshot) => {
+        if (querySnapshot.empty) {
+            bookingList.innerHTML = "<p>No scheduled appointments found.</p>";
             return;
         }
 
-        try {
-            const q = query(collection(db, "appointments"), where("studentEmail", "==", userEmail));
-            const querySnapshot = await getDocs(q);
+        let html = "";
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            const studentName = escapeHTML(data.studentName || "N/A");
+            const bookingTime = escapeHTML(data.bookingTime || "N/A");
+            const counselor = escapeHTML(data.counselor || "N/A");
+            const notes = escapeHTML(data.notes || "None");
 
-            if (querySnapshot.empty) {
-                bookingList.innerHTML = "<p>No scheduled appointments.</p>";
-                return;
-            }
+            html += `
+                <div class="appointment-card">
+                    <h3>${studentName}</h3>
+                    <p><strong>Counselor:</strong> ${counselor}</p>
+                    <p><strong>Date & Time:</strong> ${bookingTime}</p>
+                    <p><strong>Notes:</strong> ${notes}</p>
+                </div>
+            `;
+        });
 
-            let html = "";
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                const studentName = escapeHTML(data.studentName || "Unknown");
-                const bookingTime = escapeHTML(data.bookingTime || "Not specified");
-                const counselor = escapeHTML(data.counselor || "Not specified");
-                const notes = escapeHTML(data.notes || "");
+        bookingList.innerHTML = html;
+    }).catch((error) => {
+        console.error("Error loading appointments:", error);
+        bookingList.innerHTML = "<p>Unable to load appointments.</p>";
+    });
+}
 
-                html += `
-                    <div class="appointment-card">
-                        <h3>${studentName}</h3>
-                        <p><strong>Counsellor:</strong> ${counselor}</p>
-                        <p><strong>Date & Time:</strong> ${bookingTime}</p>
-                        <p><strong>Notes:</strong> ${notes}</p>
-                    </div>
-                `;
-            });
-
-            bookingList.innerHTML = html;
-        } catch (error) {
-            console.error("Error loading appointments:", error);
-            bookingList.innerHTML = "<p>Unable to load appointments. Please check console.</p>";
-        }
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        loadDashboard(user);
+    } else {
+        document.getElementById("booking-list").innerHTML = "<p>Please log in to view your appointments.</p>";
     }
-
-    loadDashboard();
+});
 </script>
-
-</body>
-</html>
