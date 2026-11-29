@@ -123,7 +123,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         const loggedInUser = localStorage.getItem('studentEmail');
         if (!loggedInUser) {
-            alert('Please log in first to access the booking page.');
+            alert('Please log in first to access the booking form.');
             window.location.href = 'index.html';
             return;
         }
@@ -138,7 +138,7 @@
     import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js";
 
     const firebaseConfig = {
-        apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuftPDRTQpc6c-c6395",
+        apiKey: "AIzaSyA1P2U0ZDbStQIC5PTuftPDRTQpc6-c6395",
         authDomain: "student-counselling-c6395.firebaseapp.com",
         projectId: "student-counselling-c6395",
         storageBucket: "student-counselling-c6395.appspot.com",
@@ -168,7 +168,7 @@
             });
             alert('Booking request submitted!');
             form.reset();
-            window.location.href = './dashboard.html';
+            // window.location.href = './dashboard.html';
         } catch (error) {
             console.error("Error saving booking:", error);
             alert('Failed to save booking.');
