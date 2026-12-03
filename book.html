@@ -1,76 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Session - MindSpace</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Session - KES Counselling (MindSpace)</title>
+  <style>
+    :root {
+      --primary: #b5838d;
+      --primary-dark: #9a6872;
+      --bg: #fcf8f8;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #6c757d;
+      --border: #e5dce0;
+      --booked-bg: #f1f3f5;
+      --booked-text: #adb5bd;
+      --selected-bg: #b5838d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-bar a {
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .slot-btn {
+      padding: 12px 10px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .slot-btn:hover:not(:disabled) {
+      background: #f9eff1;
+    }
+    .slot-btn.selected {
+      background: var(--selected-bg);
+      color: #fff;
+      border-color: var(--selected-bg);
+    }
+    .slot-btn:disabled {
+      background: var(--booked-bg);
+      color: var(--booked-text);
+      border-color: #dee2e6;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status-note.error {
+      color: #c92a2a;
+      font-weight: 600;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    @media (max-width: 480px) {
+      .slots-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .slot-btn {
+        font-size: 0.82rem;
+        padding: 10px 6px;
+      }
+    }
+  </style>
 </head>
 <body>
+
+<div class="container">
+  <div class="nav-bar">
+    <a href="index.html">&larr; Home</a>
+    <a href="dashboard.html">My Dashboard</a>
+    <a href="counsellor.html">Counsellor Portal</a>
+  </div>
+
+  <div class="card">
     <h1>Book a Counselling Session</h1>
-    <form id="bookingForm">
-        <label for="studentName">Full Name</label>
-        <input type="text" id="studentName" required><br><br>
-        
-        <label for="studentEmail">Student Email</label>
-        <input type="email" id="studentEmail" required><br><br>
-        
-        <label for="counselorSelect">Select Counselor</label>
-        <select id="counselorSelect" required>
-            <option value="Vainavi Ma'am">Vainavi Ma'am</option>
-            <option value="Kinnari Ma'am">Kinnari Ma'am</option>
-        </select><br><br>
-        
-        <label for="bookingDate">Preferred Date & Time</label>
-        <input type="datetime-local" id="bookingDate" required><br><br>
-        
-        <label for="notes">Brief Note</label>
-        <textarea id="notes"></textarea><br><br>
-        
-        <button type="submit">Confirm Booking</button>
+    <form id="booking-form">
+      <label for="counsellor-select">1. Select Preferred Counsellor</label>
+      <select id="counsellor-select" required>
+        <option value="">-- Choose Counsellor --</option>
+      </select>
+
+      <label for="booking-date">2. Select Date (Monday – Saturday)</label>
+      <input type="date" id="booking-date" required />
+      <div id="date-message" class="status-note"></div>
+
+      <label>3. Select Available 1-Hour Slot</label>
+      <div id="slots-container" class="slots-grid">
+        <div class="status-note">Select a counsellor and date to view available slots.</div>
+      </div>
+
+      <label for="student-name">Your Full Name</label>
+      <input type="text" id="student-name" placeholder="Enter your full name" required />
+
+      <label for="student-email">College Email / Contact Email</label>
+      <input type="email" id="student-email" placeholder="you@example.com" required />
+
+      <label for="session-notes">Reason / Notes (Optional)</label>
+      <textarea id="session-notes" rows="3" placeholder="Briefly share what you would like to discuss..."></textarea>
+
+      <button type="submit" id="submit-btn" class="submit-btn" disabled>Confirm Booking</button>
     </form>
+  </div>
+</div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
-        import { getAuth } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs,
+    doc,
+    runTransaction,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AizaSyA1P2U0ZDbStQIC5PTuft789...",
-            authDomain: "student-counselling-c6395.firebaseapp.com",
-            projectId: "student-counselling-c6395",
-            storageBucket: "student-counselling-c6395.appspot.com",
-            messagingSenderId: "095934254300",
-            appId: "1:95934254300:web:e4161f985aab9be..."
-        };
+  const firebaseConfig = {
+    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXftUrDPTxT4YFYo",
+    authDomain: "student-counselling-c6395.firebaseapp.com",
+    projectId: "student-counselling-c6395",
+    storageBucket: "student-counselling-c6395.appspot.com",
+    messagingSenderId: "95930424300",
+    appId: "1:95930424300:web:e4161f9857aa39b6b797b9",
+    measurementId: "G-NYPXX2PXC9"
+  };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-        document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const user = auth.currentUser;
-            if (!user) {
-                alert("You must be logged in to book a session.");
-                return;
-            }
+  const FALLBACK_SCHEDULE = {
+    counsellors: [
+      {
+        id: "vainavi-kumta",
+        name: "Vainavi Ma'am",
+        fullName: "Vainavi Kumta",
+        role: "Counsellor & Project Supervisor",
+        workingDays: [1, 2, 3, 4, 5, 6],
+        slots: [
+          "10:00 AM - 11:00 AM",
+          "11:00 AM - 12:00 PM",
+          "12:00 PM - 01:00 PM",
+          "01:00 PM - 02:00 PM",
+          "02:00 PM - 03:00 PM",
+          "03:00 PM - 04:00 PM",
+          "04:00 PM - 05:00 PM"
+        ]
+      },
+      {
+        id: "kinnari-mehta",
+        name: "Kinnari Ma'am",
+        fullName: "Kinnari Mehta",
+        role: "Authorized Counsellor",
+        workingDays: [1, 2, 3, 4, 5, 6],
+        slots: [
+          "10:00 AM - 11:00 AM",
+          "11:00 AM - 12:00 PM",
+          "12:00 PM - 01:00 PM",
+          "01:00 PM - 02:00 PM",
+          "02:00 PM - 03:00 PM",
+          "03:00 PM - 04:00 PM",
+          "04:00 PM - 05:00 PM"
+        ]
+      }
+    ]
+  };
 
-            try {
-                await addDoc(collection(db, "appointments"), {
-                    studentId: user.uid,
-                    studentEmail: document.getElementById('studentEmail').value,
-                    counselorName: document.getElementById('counselorSelect').value,
-                    bookingDate: document.getElementById('bookingDate').value,
-                    notes: document.getElementById('notes').value,
-                    status: "Scheduled"
-                });
-                alert("Booking request submitted!");
-                window.location.href = "./dashboard.html";
-            } catch (error) {
-                console.error("Error booking session:", error);
-                alert("Failed to book session. Please try again.");
-            }
+  let scheduleData = FALLBACK_SCHEDULE;
+  let selectedSlot = "";
+
+  const counsellorSelect = document.getElementById("counsellor-select");
+  const dateInput = document.getElementById("booking-date");
+  const dateMessage = document.getElementById("date-message");
+  const slotsContainer = document.getElementById("slots-container");
+  const submitBtn = document.getElementById("submit-btn");
+  const bookingForm = document.getElementById("booking-form");
+
+  // Prevent past date selection
+  const todayStr = new Date().toISOString().split("T")[0];
+  dateInput.min = todayStr;
+
+  async function initSchedule() {
+    try {
+      const res = await fetch("./Schedule.json");
+      if (res.ok) {
+        scheduleData = await res.json();
+      }
+    } catch (e) {
+      console.warn("Using default schedule fallback:", e);
+    }
+
+    scheduleData.counsellors.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = `${c.fullName || c.name} (${c.role})`;
+      counsellorSelect.appendChild(opt);
+    });
+  }
+
+  function getDayOfWeek(dateString) {
+    const [year, month, day] = dateString.split("-").map(Number);
+    return new Date(year, month - 1, day).getDay(); // 0 = Sunday, 1-6 = Mon-Sat
+  }
+
+  async function renderAvailableSlots() {
+    selectedSlot = "";
+    submitBtn.disabled = true;
+    dateMessage.textContent = "";
+    dateMessage.className = "status-note";
+
+    const counsellorName = counsellorSelect.value;
+    const dateVal = dateInput.value;
+
+    if (!counsellorName || !dateVal) {
+      slotsContainer.innerHTML = '<div class="status-note">Select a counsellor and date to view available slots.</div>';
+      return;
+    }
+
+    const counsellorObj = scheduleData.counsellors.find((c) => c.name === counsellorName);
+    const dayIndex = getDayOfWeek(dateVal);
+
+    // Sunday or non-working day check
+    if (dayIndex === 0 || !counsellorObj.workingDays.includes(dayIndex)) {
+      dateMessage.textContent = "Sundays are unavailable by default. Please choose a date between Monday and Saturday.";
+      dateMessage.classList.add("error");
+      slotsContainer.innerHTML = "";
+      return;
+    }
+
+    slotsContainer.innerHTML = '<div class="status-note">Checking live availability...</div>';
+
+    try {
+      // Match all existing name variations in Firestore so historical & new bookings never collide
+      const nameAliases = counsellorName === "Kinnari Ma'am"
+        ? ["Kinnari Ma'am", "Kinnari ma'am", "Kinnari Mehta"]
+        : ["Vainavi Ma'am", "Vainavi ma'am", "Vainavi Kumta"];
+
+      const q = query(
+        collection(db, "bookings"),
+        where("counselor", "in", nameAliases),
+        where("bookingDate", "==", dateVal)
+      );
+
+      const snapshot = await getDocs(q);
+      const unavailableSlots = new Set();
+
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data.status !== "declined" && data.status !== "cancelled") {
+          if (data.timeSlot) unavailableSlots.add(data.timeSlot);
+          if (data.bookingTime) unavailableSlots.add(data.bookingTime);
+        }
+      });
+
+      slotsContainer.innerHTML = "";
+
+      counsellorObj.slots.forEach((slot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        const isTaken = unavailableSlots.has(slot);
+
+        btn.textContent = isTaken ? `${slot} (Booked)` : slot;
+        btn.disabled = isTaken;
+
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedSlot = slot;
+          submitBtn.disabled = false;
         });
-    </script>
+
+        slotsContainer.appendChild(btn);
+      });
+    } catch (error) {
+      console.error("Error loading availability:", error);
+      slotsContainer.innerHTML = '<div class="status-note error">Could not verify slot availability. Please refresh and try again.</div>';
+    }
+  }
+
+  counsellorSelect.addEventListener("change", renderAvailableSlots);
+  dateInput.addEventListener("change", renderAvailableSlots);
+
+  bookingForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!selectedSlot) {
+      alert("Please select an available 1-hour slot.");
+      return;
+    }
+
+    const counsellorName = counsellorSelect.value;
+    const dateVal = dateInput.value;
+    const studentName = document.getElementById("student-name").value.trim();
+    const studentEmail = document.getElementById("student-email").value.trim();
+    const notes = document.getElementById("session-notes").value.trim();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Securing your slot...";
+
+    // Deterministic lock document ID prevents race-condition double bookings
+    const cleanCounsellor = counsellorName.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const cleanSlot = selectedSlot.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const lockId = `${cleanCounsellor}_${dateVal}_${cleanSlot}`;
+    const bookingRef = doc(db, "bookings", lockId);
+
+    try {
+      await runTransaction(db, async (transaction) => {
+        const existingDoc = await transaction.get(bookingRef);
+        if (existingDoc.exists()) {
+          const existingData = existingDoc.data();
+          if (existingData.status !== "declined" && existingData.status !== "cancelled") {
+            throw new Error("SLOT_TAKEN");
+          }
+        }
+
+        transaction.set(bookingRef, {
+          counselor: counsellorName,
+          bookingDate: dateVal,
+          timeSlot: selectedSlot,
+          bookingTime: `${dateVal} | ${selectedSlot}`,
+          studentName,
+          studentEmail,
+          notes: notes || "None",
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+      });
+
+      alert(`Session booked with ${counsellorName} on ${dateVal} (${selectedSlot}).`);
+      bookingForm.reset();
+      selectedSlot = "";
+      slotsContainer.innerHTML = '<div class="status-note">Select a counsellor and date to view available slots.</div>';
+    } catch (err) {
+      if (err.message === "SLOT_TAKEN") {
+        alert("Sorry, someone just booked this slot! Please pick another available time.");
+        await renderAvailableSlots();
+      } else {
+        console.error("Booking error:", err);
+        alert("Failed to complete booking. Please check your connection and try again.");
+      }
+    } finally {
+      submitBtn.textContent = "Confirm Booking";
+      submitBtn.disabled = !selectedSlot;
+    }
+  });
+
+  initSchedule();
+</script>
 </body>
 </html>
