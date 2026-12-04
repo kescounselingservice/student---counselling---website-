@@ -116,6 +116,82 @@
     .card h3 { font-size: 1.18rem; font-weight: 800; }
     .card p { color: var(--text-muted); font-size: 0.92rem; }
 
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--primary);
+    }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .cal-scroll { width: 100%; overflow-x: auto; padding-bottom: 4px; }
+    .cal-matrix {
+      display: grid;
+      grid-template-columns: minmax(98px, 1fr) repeat(3, minmax(112px, 1fr));
+      gap: 10px;
+      min-width: 440px;
+    }
+    .cal-head {
+      background: var(--pill-purple-bg);
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 11px 10px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      text-align: center;
+    }
+    .cal-time-cell {
+      background: #f5f0fa;
+      color: var(--text-main);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cal-slot-cell {
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 11px 8px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: transform 0.12s ease;
+    }
+    .cal-slot-cell:active { transform: scale(0.97); }
+    .cal-slot-cell.is-available {
+      background: #e6f4fb;
+      color: var(--text-main);
+    }
+    .cal-slot-cell.is-blocked {
+      background: #efe6fa;
+      color: var(--text-main);
+    }
+    .cal-slot-cell.is-booked {
+      background: #fce7f3;
+      color: #9d174d;
+      cursor: not-allowed;
+    }
+    .cal-status-label { font-weight: 800; font-size: 0.86rem; }
+    .cal-hint-label { font-weight: 600; font-size: 0.76rem; color: var(--text-muted); }
+
+    .demo-reset-card {
+      background: #f3f2fb;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
@@ -359,10 +435,38 @@
         </div>
       </div>
 
-      <div id="cTab-cal" class="card" style="display:none;">
-        <h3>Independent Availability Calendar (Mon–Sat, 10 AM – 5 PM)</h3>
-        <div class="field" style="max-width:250px;"><label>Date</label><input type="date" id="cCalDate" onchange="renderCCal()" /></div>
-        <div class="slot-grid" id="cCalGrid"></div>
+      <div id="cTab-cal" style="display:none;">
+        <div class="card">
+          <div class="eyebrow">Interactive Calendar Grid View</div>
+          <h3>Slot availability manager</h3>
+          <p>
+            Tap any <strong>Available</strong> or <strong>Blocked</strong> slot to toggle availability. Updates sync directly with the Student Book a Session form. (Mon–Sat, 10:00 AM – 5:00 PM)
+          </p>
+
+          <div class="legend-row">
+            <span class="badge badge-blue">Available</span>
+            <span class="badge badge-pink">Booked</span>
+            <span class="badge badge-purple">Blocked</span>
+          </div>
+
+          <div class="form-grid" style="max-width:440px;">
+            <div class="field" style="margin-bottom:4px;">
+              <label>Starting Date (Mon–Sat)</label>
+              <input type="date" id="cCalDate" onchange="renderCCal()" />
+            </div>
+          </div>
+
+          <div class="cal-scroll">
+            <div class="cal-matrix" id="cCalMatrix"></div>
+          </div>
+        </div>
+
+        <div class="demo-reset-card">
+          <p style="margin:0;">
+            <strong style="color:var(--text-main);">Shared State &amp; Demo Data Controls</strong> All votes, bookings, calendar slots, and polls persist automatically via local browser storage.
+          </p>
+          <button type="button" class="btn btn-card btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+        </div>
       </div>
 
       <div id="cTab-stats" class="card" style="display:none;">
@@ -460,10 +564,29 @@
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
     function todayISO() { return new Date().toISOString().split("T")[0]; }
+
+    function parseDateParts(dStr) {
+      const [y, m, d] = dStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+    function formatDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+    function formatShortDayHeader(dStr) {
+      const dt = parseDateParts(dStr);
+      const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return `${days[dt.getDay()]} ${dt.getDate()} ${months[dt.getMonth()]}`;
+    }
+    function formatShortSlotLabel(slotStr) {
+      return slotStr.split(" – ")[0].replace(/^0/, "");
+    }
     function isSunday(dStr) {
       if (!dStr) return false;
-      const [y, m, d] = dStr.split("-").map(Number);
-      return new Date(y, m - 1, d).getDay() === 0;
+      return parseDateParts(dStr).getDay() === 0;
     }
 
     let currentUser = getStore("currentUser", null);
@@ -765,31 +888,97 @@
       else renderSSessions();
     }
 
-    function renderCCal() {
-      const d = document.getElementById("cCalDate").value;
-      const g = document.getElementById("cCalGrid");
-      if (!d || isSunday(d)) {
-        g.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Sundays are closed.</p>`;
-        return;
+    function getThreeDayWindow(startStr) {
+      const base = startStr ? parseDateParts(startStr) : parseDateParts(todayISO());
+      const days = [];
+      let cursor = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+      let safety = 0;
+      while (days.length < 3 && safety < 14) {
+        if (cursor.getDay() !== 0) {
+          days.push(formatDateISO(cursor));
+        }
+        cursor.setDate(cursor.getDate() + 1);
+        safety++;
       }
+      return days;
+    }
+
+    function renderCCal() {
+      const startVal = document.getElementById("cCalDate").value || todayISO();
+      const matrix = document.getElementById("cCalMatrix");
+      const dayColumns = getThreeDayWindow(startVal);
+      const appts = getStore("appointments", []);
       const blockedMap = getStore("blockedSlots", {});
-      const blocked = blockedMap[`${currentUser.name}_${d}`] || [];
-      g.innerHTML = SLOTS.map(s => {
-        const b = blocked.includes(s);
-        return `<button class="slot-btn ${b ? "booked" : ""}" onclick="flipSlot('${d}','${s}')">${s}<br><small>${b ? "Blocked" : "Available"}</small></button>`;
-      }).join("");
+
+      let html = `<div class="cal-head">Time Slot</div>`;
+      html += dayColumns.map(dStr => `<div class="cal-head">${formatShortDayHeader(dStr)}</div>`).join("");
+
+      SLOTS.forEach(slotStr => {
+        html += `<div class="cal-time-cell">${formatShortSlotLabel(slotStr)}</div>`;
+        dayColumns.forEach(dStr => {
+          const isBooked = appts.some(a =>
+            a.counsellor === currentUser.name &&
+            a.date === dStr &&
+            a.slot === slotStr &&
+            a.status !== "Cancelled"
+          );
+          const blockedList = blockedMap[`${currentUser.name}_${dStr}`] || [];
+          const isBlocked = blockedList.includes(slotStr);
+
+          if (isBooked) {
+            html += `
+              <button type="button" class="cal-slot-cell is-booked" disabled title="Booked by student">
+                <span class="cal-status-label">Booked</span>
+                <span class="cal-hint-label">Session set</span>
+              </button>`;
+          } else if (isBlocked) {
+            html += `
+              <button type="button" class="cal-slot-cell is-blocked" onclick="flipSlot('${dStr}','${slotStr}')">
+                <span class="cal-status-label">Blocked</span>
+                <span class="cal-hint-label">Tap to open</span>
+              </button>`;
+          } else {
+            html += `
+              <button type="button" class="cal-slot-cell is-available" onclick="flipSlot('${dStr}','${slotStr}')">
+                <span class="cal-status-label">Available</span>
+                <span class="cal-hint-label">Tap to block</span>
+              </button>`;
+          }
+        });
+      });
+
+      matrix.innerHTML = html;
     }
 
     function flipSlot(d, s) {
       const blockedMap = getStore("blockedSlots", {});
       const k = `${currentUser.name}_${d}`;
       let list = blockedMap[k] || [];
-      if (list.includes(s)) list = list.filter(x => x !== s);
-      else list.push(s);
+      if (list.includes(s)) {
+        list = list.filter(x => x !== s);
+        showToast(`${formatShortSlotLabel(s)} opened on ${formatShortDayHeader(d)}.`);
+      } else {
+        list.push(s);
+        showToast(`${formatShortSlotLabel(s)} blocked on ${formatShortDayHeader(d)}.`);
+      }
       blockedMap[k] = list;
       setStore("blockedSlots", blockedMap);
       renderCCal();
-      showToast("Calendar updated.");
+    }
+
+    function resetDemoData() {
+      const prefix = "kes_";
+      const keepSession = currentUser;
+      Object.keys(localStorage)
+        .filter(k => k.startsWith(prefix) && k !== "kes_currentUser")
+        .forEach(k => localStorage.removeItem(k));
+      setStore("polls", DEFAULT_POLLS);
+      setStore("currentUser", keepSession);
+      showToast("Demo bookings, blocks, and poll votes reset.");
+      renderCAppts();
+      renderCCal();
+      renderCStats();
+      renderPolls("counPolls");
     }
 
     function renderCStats() {
@@ -797,8 +986,7 @@
       const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const counts = [0, 0, 0, 0, 0, 0];
       mine.forEach(a => {
-        const [y, m, d] = a.date.split("-").map(Number);
-        const idx = new Date(y, m - 1, d).getDay();
+        const idx = parseDateParts(a.date).getDay();
         if (idx >= 1 && idx <= 6) counts[idx - 1]++;
       });
       const max = Math.max(...counts, 1);
