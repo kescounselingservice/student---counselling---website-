@@ -415,8 +415,8 @@
     ];
 
     const COUNSELLORS = {
-      "vainavi@kes.edu.in": { name: "Vainavi Kumta Ma’am", pass: "Vainavi@KES2026" },
-      "kinnari@kes.edu.in": { name: "Kinnari Mehta Ma’am", pass: "Kinnari@KES2026" }
+      "vainavi@kes.edu.in": { name: "Vainavi Kumta Ma’am", pass: "+918169583603akayda" },
+      "kinnari@kes.edu.in": { name: "Kinnari Mehta Ma’am", pass: "+91 7021198239akayda" }
     };
 
     const DEFAULT_POLLS = [
@@ -538,7 +538,7 @@
       const pass = document.getElementById("sPass").value;
       const staff = COUNSELLORS[email];
       if (!staff || pass !== staff.pass) {
-        return showToast(`Invalid staff password. (Password: ${staff.pass})`);
+        return showToast("Incorrect staff password.");
       }
       currentUser = { role: "counsellor", email, name: staff.name };
       setStore("currentUser", currentUser);
