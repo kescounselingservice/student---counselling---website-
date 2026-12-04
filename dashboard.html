@@ -13,18 +13,20 @@
       --bg-page: #f8f7fc;
       --surface: #ffffff;
       --text-main: #1b1729;
-      --text-muted: #58526e;
+      --text-muted: #6c6680;
       --primary: #7426b8;
       --primary-pink: #b31b76;
       --grad-primary: linear-gradient(135deg, #7426b8 0%, #b31b76 100%);
       --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
-      --pill-purple-bg: #f3e8ff;
+      --pill-purple-bg: #f1ebfa;
       --pill-purple-text: #7426b8;
       --pill-pink-bg: #fce7f3;
       --pill-pink-text: #be185d;
-      --pill-blue-bg: #e0f2fe;
-      --pill-blue-text: #0369a1;
-      --border-soft: #ece8f5;
+      --pill-blue-bg: #e2f2fc;
+      --pill-blue-text: #3b82b6;
+      --pill-amber-bg: #fef3d6;
+      --pill-amber-text: #a17418;
+      --border-soft: #e6e0f2;
       --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
       --radius-xl: 28px;
       --radius-lg: 22px;
@@ -90,10 +92,10 @@
     .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
     .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
     .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+    .badge-amber { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
     .badge-green { background: #dcfce7; color: #15803d; }
-    .badge-amber { background: #fef3c7; color: #b45309; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
     .dash-banner {
       background: var(--grad-hero); border-radius: var(--radius-xl); padding: 22px 20px;
       border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 20px;
@@ -109,79 +111,198 @@
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .card {
-      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      background: var(--surface); border-radius: var(--radius-lg); padding: 22px;
       box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
       display: flex; flex-direction: column; gap: 12px;
     }
     .card h3 { font-size: 1.18rem; font-weight: 800; }
     .card p { color: var(--text-muted); font-size: 0.92rem; }
 
-    .eyebrow {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--primary);
+    /* Reference Calendar System */
+    .cal-helper {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-top: 2px;
     }
-    .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-    .cal-scroll { width: 100%; overflow-x: auto; padding-bottom: 4px; }
-    .cal-matrix {
-      display: grid;
-      grid-template-columns: minmax(98px, 1fr) repeat(3, minmax(112px, 1fr));
+    .week-nav-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      min-width: 440px;
+      margin: 12px 0 10px;
     }
-    .cal-head {
-      background: var(--pill-purple-bg);
+    .week-pill-btn {
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: #f5f1fc;
       color: var(--text-main);
-      border-radius: 16px;
-      padding: 11px 10px;
-      font-weight: 800;
-      font-size: 0.84rem;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .week-pill-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .status-legend-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 14px;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .legend-chip.approved {
+      background: #f3ecfc;
+      color: var(--primary);
+    }
+    .legend-chip.pending {
+      background: var(--pill-amber-bg);
+      color: var(--pill-amber-text);
+    }
+    .legend-chip.rescheduled {
+      background: var(--pill-blue-bg);
+      color: var(--pill-blue-text);
+    }
+    .legend-chip.blocked {
+      background: #f1ebfa;
+      color: var(--text-muted);
+    }
+
+    .ref-cal-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ref-cal-grid {
+      display: grid;
+      grid-template-columns: 92px repeat(7, minmax(112px, 1fr));
+      gap: 10px;
+      min-width: 720px;
+    }
+    .ref-col-head {
+      background: #f3ecfc;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 8px;
       text-align: center;
-    }
-    .cal-time-cell {
-      background: #f5f0fa;
-      color: var(--text-main);
-      border-radius: 16px;
-      padding: 12px 10px;
       font-weight: 700;
       font-size: 0.82rem;
+      line-height: 1.3;
+    }
+    .ref-col-head span.day-sub {
+      display: block;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .ref-time-label {
+      background: #f3ecfc;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
     }
-    .cal-slot-cell {
-      border: 1.5px solid transparent;
-      border-radius: 16px;
-      padding: 11px 8px;
+    .ref-slot-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      min-height: 62px;
+      padding: 8px 10px;
       font-family: inherit;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       gap: 2px;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .ref-slot-card:active { transform: scale(0.98); }
+    .ref-slot-card.state-available {
+      background: #ffffff;
+      border-color: var(--border-soft);
+    }
+    .ref-slot-card.state-available .slot-main {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .ref-slot-card.state-blocked {
+      background: #efe7fa;
+      border-color: #dfd0f5;
+      align-items: center;
       text-align: center;
-      transition: transform 0.12s ease;
     }
-    .cal-slot-cell:active { transform: scale(0.97); }
-    .cal-slot-cell.is-available {
-      background: #e6f4fb;
+    .ref-slot-card.state-blocked .slot-main {
       color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.88rem;
     }
-    .cal-slot-cell.is-blocked {
-      background: #efe6fa;
-      color: var(--text-main);
+    .ref-slot-card.state-blocked .slot-sub {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
     }
-    .cal-slot-cell.is-booked {
-      background: #fce7f3;
-      color: #9d174d;
-      cursor: not-allowed;
+    .ref-slot-card.state-approved {
+      background: #f5effd;
+      border-color: #c9a8f2;
     }
-    .cal-status-label { font-weight: 800; font-size: 0.86rem; }
-    .cal-hint-label { font-weight: 600; font-size: 0.76rem; color: var(--text-muted); }
+    .ref-slot-card.state-approved .slot-main {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .ref-slot-card.state-pending {
+      background: #fef8e7;
+      border-color: #f3d285;
+    }
+    .ref-slot-card.state-pending .slot-main {
+      color: var(--pill-amber-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .ref-slot-card.state-rescheduled {
+      background: #ebf5fc;
+      border-color: #a9d5f2;
+    }
+    .ref-slot-card.state-rescheduled .slot-main {
+      color: #1d6fa5;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    .slot-sub {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.74rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
 
-    .demo-reset-card {
-      background: #f3f2fb;
+    .demo-reset-box {
+      background: #f4f3fa;
       border-radius: var(--radius-lg);
       padding: 20px;
       border: 1px solid var(--border-soft);
@@ -190,6 +311,12 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
+    }
+    .appt-highlight {
+      outline: 2.5px solid var(--primary);
+      background: #faf5ff !important;
+      border-radius: 14px;
+      padding: 12px !important;
     }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
@@ -422,10 +549,10 @@
       </div>
 
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchCTab('appts', this)">📋 Appointments</button>
-        <button class="tab-btn" onclick="switchCTab('cal', this)">🗓 Schedule Calendar</button>
-        <button class="tab-btn" onclick="switchCTab('stats', this)">📈 Weekly Stats</button>
-        <button class="tab-btn" onclick="switchCTab('polls', this)">🗳 Polls</button>
+        <button class="tab-btn active" id="cTabBtn-appts" onclick="switchCTab('appts', this)">📋 Appointments</button>
+        <button class="tab-btn" id="cTabBtn-cal" onclick="switchCTab('cal', this)">🗓 Schedule Calendar</button>
+        <button class="tab-btn" id="cTabBtn-stats" onclick="switchCTab('stats', this)">📈 Weekly Stats</button>
+        <button class="tab-btn" id="cTabBtn-polls" onclick="switchCTab('polls', this)">🗳 Polls</button>
       </div>
 
       <div id="cTab-appts">
@@ -437,33 +564,31 @@
 
       <div id="cTab-cal" style="display:none;">
         <div class="card">
-          <div class="eyebrow">Interactive Calendar Grid View</div>
-          <h3>Slot availability manager</h3>
-          <p>
-            Tap any <strong>Available</strong> or <strong>Blocked</strong> slot to toggle availability. Updates sync directly with the Student Book a Session form. (Mon–Sat, 10:00 AM – 5:00 PM)
+          <p class="cal-helper">
+            Tap any slot to toggle availability; click a booked slot to jump directly to that student's request.
           </p>
 
-          <div class="legend-row">
-            <span class="badge badge-blue">Available</span>
-            <span class="badge badge-pink">Booked</span>
-            <span class="badge badge-purple">Blocked</span>
+          <div class="week-nav-row" role="group" aria-label="Week navigation">
+            <button type="button" class="week-pill-btn" id="btnPrevWeek" onclick="shiftWeek(-1)">Previous Week</button>
+            <button type="button" class="week-pill-btn active" id="btnCurrWeek" onclick="shiftWeek(0)">Current Week</button>
+            <button type="button" class="week-pill-btn" id="btnNextWeek" onclick="shiftWeek(1)">Next Week</button>
           </div>
 
-          <div class="form-grid" style="max-width:440px;">
-            <div class="field" style="margin-bottom:4px;">
-              <label>Starting Date (Mon–Sat)</label>
-              <input type="date" id="cCalDate" onchange="renderCCal()" />
-            </div>
+          <div class="status-legend-wrap">
+            <span class="legend-chip approved">Approved Session</span>
+            <span class="legend-chip pending">Pending Request</span>
+            <span class="legend-chip rescheduled">Rescheduled</span>
+            <span class="legend-chip blocked">Blocked / Unavailable</span>
           </div>
 
-          <div class="cal-scroll">
-            <div class="cal-matrix" id="cCalMatrix"></div>
+          <div class="ref-cal-scroll">
+            <div class="ref-cal-grid" id="cCalGrid"></div>
           </div>
         </div>
 
-        <div class="demo-reset-card">
+        <div class="demo-reset-box">
           <p style="margin:0;">
-            <strong style="color:var(--text-main);">Shared State &amp; Demo Data Controls</strong> All votes, bookings, calendar slots, and polls persist automatically via local browser storage.
+            <strong style="color:var(--text-main);">Shared State &amp; Demo Data Controls</strong> All votes, bookings, calendar slots, and polls persist automatically via the platform state store.
           </p>
           <button type="button" class="btn btn-card btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
         </div>
@@ -563,8 +688,10 @@
     }
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
-    function todayISO() { return new Date().toISOString().split("T")[0]; }
-
+    function todayISO() {
+      const now = new Date();
+      return formatDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+    }
     function parseDateParts(dStr) {
       const [y, m, d] = dStr.split("-").map(Number);
       return new Date(y, m - 1, d);
@@ -575,13 +702,16 @@
       const d = String(dateObj.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
     }
-    function formatShortDayHeader(dStr) {
+    function formatDayAndDate(dStr) {
       const dt = parseDateParts(dStr);
       const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      return `${days[dt.getDay()]} ${dt.getDate()} ${months[dt.getMonth()]}`;
+      return {
+        dayName: days[dt.getDay()],
+        monthDay: `${months[dt.getMonth()]} ${dt.getDate()}`
+      };
     }
-    function formatShortSlotLabel(slotStr) {
+    function formatStartLabel(slotStr) {
       return slotStr.split(" – ")[0].replace(/^0/, "");
     }
     function isSunday(dStr) {
@@ -592,6 +722,7 @@
     let currentUser = getStore("currentUser", null);
     let chosenSlot = "";
     let resId = null;
+    let weekOffset = 0;
 
     function setAuthView(mode) {
       ["formStuLogin", "formStuSignup", "formStaffLogin"].forEach(id => document.getElementById(id).style.display = "none");
@@ -686,9 +817,9 @@
         return;
       }
       if (currentUser.role === "counsellor") {
+        weekOffset = 0;
         document.getElementById("counDash").style.display = "block";
         document.getElementById("counGreeting").textContent = currentUser.name;
-        document.getElementById("cCalDate").value = todayISO();
         renderCAppts();
         renderCCal();
         renderCStats();
@@ -716,7 +847,7 @@
       ["appts", "cal", "stats", "polls"].forEach(x => document.getElementById("cTab-" + x).style.display = "none");
       document.querySelectorAll("#counDash .tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("cTab-" + t).style.display = "block";
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
     }
 
     function renderDSlots() {
@@ -767,11 +898,11 @@
         division: currentUser.division || "",
         rollNo: currentUser.rollNo || "",
         studentId: currentUser.studentId || "",
-        counsellor, type, date, slot: chosenSlot, note, status: "Confirmed"
+        counsellor, type, date, slot: chosenSlot, note, status: "Pending"
       });
       setStore("appointments", appts);
       document.getElementById("dNote").value = "";
-      showToast("Session booked!");
+      showToast("Session request submitted!");
       renderDSlots();
       renderSSessions();
     }
@@ -828,7 +959,7 @@
       const past = mine.filter(a => a.status === "Completed" || a.status === "Cancelled");
 
       document.getElementById("counUpcoming").innerHTML = up.length ? up.map(a => `
-        <div style="padding:12px 0; border-bottom:1px solid var(--border-soft);">
+        <div id="appt-row-${a.id}" style="padding:12px 0; border-bottom:1px solid var(--border-soft); transition:background 0.25s ease;">
           <div style="display:flex; justify-content:space-between; gap:8px;">
             <strong>${a.studentName} (${a.studentClass}-${a.division}, Roll ${a.rollNo})</strong>
             <span class="badge badge-amber">${a.status}</span>
@@ -837,7 +968,7 @@
           <div style="font-size:0.82rem; color:var(--text-muted);">📞 ${a.studentMobile} • ✉️ ${a.studentEmail}</div>
           ${a.note ? `<div style="background:#f8f5ff; padding:8px; border-radius:10px; margin-top:6px; font-size:0.84rem;">${a.note}</div>` : ""}
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-            <button class="btn btn-success btn-sm" onclick="setStatus('${a.id}','Accepted')">Accept</button>
+            <button class="btn btn-success btn-sm" onclick="setStatus('${a.id}','Accepted')">Approve</button>
             <button class="btn btn-card btn-sm" onclick="openResModal('${a.id}','${a.date}')">Reschedule</button>
             <button class="btn btn-soft btn-sm" onclick="setStatus('${a.id}','Completed')">Complete</button>
             <button class="btn btn-danger btn-sm" onclick="setStatus('${a.id}','Cancelled')">Cancel</button>
@@ -845,11 +976,23 @@
         </div>`).join("") : "<p>No upcoming appointments.</p>";
 
       document.getElementById("counPast").innerHTML = past.length ? past.map(a => `
-        <div style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
+        <div id="appt-row-${a.id}" style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
           <span class="badge ${a.status === "Completed" ? "badge-green" : "badge-pink"}">${a.status}</span>
           <div style="font-weight:700; margin-top:4px;">${a.studentName} (${a.studentClass})</div>
           <div style="font-size:0.83rem; color:var(--text-muted);">${a.date} • ${a.slot}</div>
         </div>`).join("") : "<p>No previous sessions.</p>";
+    }
+
+    function jumpToAppt(apptId) {
+      const tabBtn = document.getElementById("cTabBtn-appts");
+      switchCTab("appts", tabBtn);
+      setTimeout(() => {
+        const el = document.getElementById("appt-row-" + apptId);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("appt-highlight");
+        setTimeout(() => el.classList.remove("appt-highlight"), 2400);
+      }, 60);
     }
 
     function setStatus(id, st) {
@@ -859,6 +1002,7 @@
       setStore("appointments", appts);
       showToast("Status: " + st);
       renderCAppts();
+      renderCCal();
       renderCStats();
     }
 
@@ -884,86 +1028,116 @@
       setStore("appointments", appts);
       closeResModal();
       showToast("Session rescheduled!");
-      if (currentUser.role === "counsellor") renderCAppts();
-      else renderSSessions();
+      if (currentUser.role === "counsellor") {
+        renderCAppts();
+        renderCCal();
+      } else {
+        renderSSessions();
+      }
     }
 
-    function getThreeDayWindow(startStr) {
-      const base = startStr ? parseDateParts(startStr) : parseDateParts(todayISO());
-      const days = [];
-      let cursor = new Date(base.getFullYear(), base.getMonth(), base.getDate());
-      let safety = 0;
-      while (days.length < 3 && safety < 14) {
-        if (cursor.getDay() !== 0) {
-          days.push(formatDateISO(cursor));
-        }
-        cursor.setDate(cursor.getDate() + 1);
-        safety++;
+    function shiftWeek(target) {
+      if (target === 0) weekOffset = 0;
+      else weekOffset += target;
+
+      document.getElementById("btnPrevWeek").classList.toggle("active", weekOffset < 0);
+      document.getElementById("btnCurrWeek").classList.toggle("active", weekOffset === 0);
+      document.getElementById("btnNextWeek").classList.toggle("active", weekOffset > 0);
+      renderCCal();
+    }
+
+    function getWeekDates(offset) {
+      const base = parseDateParts(todayISO());
+      const dayOfWeek = base.getDay(); // 0=Sun, 1=Mon...
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(base.getFullYear(), base.getMonth(), base.getDate() + diffToMonday + offset * 7);
+      const dates = [];
+      for (let i = 0; i < 7; i++) {
+        dates.push(formatDateISO(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)));
       }
-      return days;
+      return dates;
+    }
+
+    function getBookingVisualState(status) {
+      const s = (status || "").toLowerCase();
+      if (s.includes("resched")) return { cls: "state-rescheduled", label: "Rescheduled" };
+      if (s.includes("accept") || s.includes("confirm") || s.includes("approv") || s.includes("complet")) {
+        return { cls: "state-approved", label: "Approved" };
+      }
+      return { cls: "state-pending", label: "Pending" };
     }
 
     function renderCCal() {
-      const startVal = document.getElementById("cCalDate").value || todayISO();
-      const matrix = document.getElementById("cCalMatrix");
-      const dayColumns = getThreeDayWindow(startVal);
+      const grid = document.getElementById("cCalGrid");
+      const weekDates = getWeekDates(weekOffset);
       const appts = getStore("appointments", []);
       const blockedMap = getStore("blockedSlots", {});
 
-      let html = `<div class="cal-head">Time Slot</div>`;
-      html += dayColumns.map(dStr => `<div class="cal-head">${formatShortDayHeader(dStr)}</div>`).join("");
+      let html = `<div class="ref-col-head">Time Slot</div>`;
+      html += weekDates.map(dStr => {
+        const info = formatDayAndDate(dStr);
+        return `<div class="ref-col-head">${info.dayName}<span class="day-sub">${info.monthDay}</span></div>`;
+      }).join("");
 
       SLOTS.forEach(slotStr => {
-        html += `<div class="cal-time-cell">${formatShortSlotLabel(slotStr)}</div>`;
-        dayColumns.forEach(dStr => {
-          const isBooked = appts.some(a =>
+        html += `<div class="ref-time-label">${formatStartLabel(slotStr)}</div>`;
+        weekDates.forEach(dStr => {
+          const matchedAppt = appts.find(a =>
             a.counsellor === currentUser.name &&
             a.date === dStr &&
             a.slot === slotStr &&
             a.status !== "Cancelled"
           );
+
+          if (matchedAppt) {
+            const st = getBookingVisualState(matchedAppt.status);
+            html += `
+              <button type="button" class="ref-slot-card ${st.cls}" onclick="jumpToAppt('${matchedAppt.id}')" title="Click to open student request">
+                <span class="slot-main">${st.label}</span>
+                <span class="slot-sub">${matchedAppt.studentName}</span>
+              </button>`;
+            return;
+          }
+
           const blockedList = blockedMap[`${currentUser.name}_${dStr}`] || [];
           const isBlocked = blockedList.includes(slotStr);
 
-          if (isBooked) {
+          if (isBlocked) {
             html += `
-              <button type="button" class="cal-slot-cell is-booked" disabled title="Booked by student">
-                <span class="cal-status-label">Booked</span>
-                <span class="cal-hint-label">Session set</span>
-              </button>`;
-          } else if (isBlocked) {
-            html += `
-              <button type="button" class="cal-slot-cell is-blocked" onclick="flipSlot('${dStr}','${slotStr}')">
-                <span class="cal-status-label">Blocked</span>
-                <span class="cal-hint-label">Tap to open</span>
+              <button type="button" class="ref-slot-card state-blocked" onclick="flipSlot('${dStr}','${slotStr}')">
+                <span class="slot-main">Blocked</span>
+                <span class="slot-sub">Click to open</span>
               </button>`;
           } else {
             html += `
-              <button type="button" class="cal-slot-cell is-available" onclick="flipSlot('${dStr}','${slotStr}')">
-                <span class="cal-status-label">Available</span>
-                <span class="cal-hint-label">Tap to block</span>
+              <button type="button" class="ref-slot-card state-available" onclick="flipSlot('${dStr}','${slotStr}')">
+                <span class="slot-main">Available</span>
               </button>`;
           }
         });
       });
 
-      matrix.innerHTML = html;
+      grid.innerHTML = html;
     }
 
     function flipSlot(d, s) {
       const blockedMap = getStore("blockedSlots", {});
       const k = `${currentUser.name}_${d}`;
       let list = blockedMap[k] || [];
+      const info = formatDayAndDate(d);
       if (list.includes(s)) {
         list = list.filter(x => x !== s);
-        showToast(`${formatShortSlotLabel(s)} opened on ${formatShortDayHeader(d)}.`);
+        showToast(`${formatStartLabel(s)} opened on ${info.dayName} ${info.monthDay}.`);
       } else {
         list.push(s);
-        showToast(`${formatShortSlotLabel(s)} blocked on ${formatShortDayHeader(d)}.`);
+        showToast(`${formatStartLabel(s)} blocked on ${info.dayName} ${info.monthDay}.`);
       }
       blockedMap[k] = list;
       setStore("blockedSlots", blockedMap);
       renderCCal();
+      if (document.getElementById("dDate") && document.getElementById("dDate").value === d) {
+        renderDSlots();
+      }
     }
 
     function resetDemoData() {
@@ -974,7 +1148,11 @@
         .forEach(k => localStorage.removeItem(k));
       setStore("polls", DEFAULT_POLLS);
       setStore("currentUser", keepSession);
-      showToast("Demo bookings, blocks, and poll votes reset.");
+      weekOffset = 0;
+      document.getElementById("btnPrevWeek").classList.remove("active");
+      document.getElementById("btnCurrWeek").classList.add("active");
+      document.getElementById("btnNextWeek").classList.remove("active");
+      showToast("Demo data reset.");
       renderCAppts();
       renderCCal();
       renderCStats();
