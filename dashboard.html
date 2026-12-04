@@ -1,66 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard - MindSpace</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard - KES Counselling (MindSpace)</title>
+  <style>
+    :root {
+      --primary: #b5838d;
+      --primary-dark: #9a6872;
+      --bg: #fcf8f8;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #6c757d;
+      --border: #e5dce0;
+      --pending-bg: #fff3bf;
+      --pending-text: #d9480f;
+      --confirmed-bg: #d3f9d8;
+      --confirmed-text: #2b8a3e;
+      --declined-bg: #ffe3e3;
+      --declined-text: #c92a2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-bar a {
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 16px;
+    }
+    h1 {
+      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 18px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="email"] {
+      flex: 1 1 220px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+    .btn-secondary {
+      background: #f1f3f5;
+      color: var(--text);
+    }
+    .booking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .booking-title {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .status-pending {
+      background: var(--pending-bg);
+      color: var(--pending-text);
+    }
+    .status-confirmed, .status-accepted, .status-approved {
+      background: var(--confirmed-bg);
+      color: var(--confirmed-text);
+    }
+    .status-declined, .status-cancelled {
+      background: var(--declined-bg);
+      color: var(--declined-text);
+    }
+    .meta-line {
+      margin: 5px 0;
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Student Dashboard</h1>
-    <div id="booking-list">Loading appointments...</div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+<div class="container">
+  <div class="nav-bar">
+    <a href="index.html">&larr; Home</a>
+    <a href="book.html">Book a Session</a>
+    <a href="counsellor.html">Counsellor Portal</a>
+  </div>
 
-        const firebaseConfig = {
-            apiKey: "AizaSyA1P2U0ZDbStQIC5PTuft789...",
-            authDomain: "student-counselling-c6395.firebaseapp.com",
-            projectId: "student-counselling-c6395",
-            storageBucket: "student-counselling-c6395.appspot.com",
-            messagingSenderId: "095934254300",
-            appId: "1:95934254300:web:e4161f985aab9be..."
-        };
+  <div class="card">
+    <h1>My Counselling Bookings</h1>
+    <p class="subtitle">Check your scheduled 1-hour sessions (Mon – Sat, 10:00 AM – 5:00 PM)</p>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
+    <div class="filter-row">
+      <input
+        type="email"
+        id="filter-email"
+        placeholder="Enter your email to filter your sessions..."
+        aria-label="Filter by student email"
+      />
+      <button type="button" id="search-btn" class="btn btn-primary">Find My Sessions</button>
+      <button type="button" id="show-all-btn" class="btn btn-secondary">Show All</button>
+    </div>
+  </div>
 
-        async function loadDashboard(user) {
-            const bookingList = document.getElementById('booking-list');
-            if (!bookingList) return;
+  <div id="bookings-container">
+    <div class="card empty-state">Loading sessions...</div>
+  </div>
+</div>
 
-            try {
-                const q = query(collection(db, "appointments"), where("studentId", "==", user.uid));
-                const querySnapshot = await getDocs(q);
-                
-                if (querySnapshot.empty) {
-                    bookingList.innerHTML = "<p>No appointments found.</p>";
-                    return;
-                }
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    query,
+    where,
+    getDocs,
+    orderBy
+  } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-                let html = "<h3>Your Appointments</h3><ul>";
-                querySnapshot.forEach((doc) => {
-                    const data = doc.data();
-                    html += `<li>${data.counselorName} - ${data.date} at ${data.time} (${data.status})</li>`;
-                });
-                html += "</ul>";
-                bookingList.innerHTML = html;
-            } catch (error) {
-                console.error("Error loading appointments:", error);
-                bookingList.innerHTML = "<p>Error loading your appointments.</p>";
-            }
+  const firebaseConfig = {
+    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXftUrDPTxT4YFYo",
+    authDomain: "student-counselling-c6395.firebaseapp.com",
+    projectId: "student-counselling-c6395",
+    storageBucket: "student-counselling-c6395.appspot.com",
+    messagingSenderId: "95930424300",
+    appId: "1:95930424300:web:e4161f9857aa39b6b797b9",
+    measurementId: "G-NYPXX2PXC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const bookingsContainer = document.getElementById("bookings-container");
+  const filterEmailInput = document.getElementById("filter-email");
+  const searchBtn = document.getElementById("search-btn");
+  const showAllBtn = document.getElementById("show-all-btn");
+
+  function getStatusClass(status) {
+    const normalized = (status || "pending").toLowerCase();
+    if (["confirmed", "accepted", "approved"].includes(normalized)) return "status-confirmed";
+    if (["declined", "cancelled"].includes(normalized)) return "status-declined";
+    return "status-pending";
+  }
+
+  function formatSchedule(item) {
+    if (item.bookingDate && item.timeSlot) {
+      return `${item.bookingDate} | ${item.timeSlot}`;
+    }
+    return item.bookingTime || item.timeSlot || item.bookingDate || "Not specified";
+  }
+
+  async function loadBookings(emailFilter = "") {
+    bookingsContainer.innerHTML = '<div class="card empty-state">Loading sessions...</div>';
+
+    try {
+      const bookingsRef = collection(db, "bookings");
+      const trimmedEmail = emailFilter.trim();
+
+      const q = trimmedEmail
+        ? query(bookingsRef, where("studentEmail", "==", trimmedEmail))
+        : query(bookingsRef);
+
+      const snapshot = await getDocs(q);
+      const items = [];
+
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        // Exclude counsellor manual blocks from student booking dashboard
+        if (data.status !== "blocked") {
+          items.push({ id: docSnap.id, ...data });
         }
+      });
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                loadDashboard(user);
-            } else {
-                window.location.href = "login.html";
-            }
-        });
-    </script>
+      if (items.length === 0) {
+        bookingsContainer.innerHTML = `
+          <div class="card empty-state">
+            ${trimmedEmail
+              ? `No sessions found for <strong>${trimmedEmail}</strong>.`
+              : "No student bookings found yet."}
+          </div>
+        `;
+        return;
+      }
+
+      bookingsContainer.innerHTML = "";
+
+      items.forEach((session) => {
+        const statusText = session.status || "pending";
+        const badgeClass = getStatusClass(statusText);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <div class="booking-header">
+            <h2 class="booking-title">${session.counselor || "Counsellor"}</h2>
+            <span class="status-badge ${badgeClass}">${statusText}</span>
+          </div>
+          <p class="meta-line"><strong>Date &amp; 1-Hour Slot:</strong> ${formatSchedule(session)}</p>
+          <p class="meta-line"><strong>Student:</strong> ${session.studentName || "N/A"} (${session.studentEmail || "N/A"})</p>
+          <p class="meta-line"><strong>Notes:</strong> ${session.notes || "None"}</p>
+        `;
+
+        bookingsContainer.appendChild(card);
+      });
+    } catch (error) {
+      console.error("Error loading dashboard bookings:", error);
+      bookingsContainer.innerHTML = `
+        <div class="card empty-state">
+          Could not load bookings right now. Please check your connection and try again.
+        </div>
+      `;
+    }
+  }
+
+  searchBtn.addEventListener("click", () => {
+    loadBookings(filterEmailInput.value);
+  });
+
+  filterEmailInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      loadBookings(filterEmailInput.value);
+    }
+  });
+
+  showAllBtn.addEventListener("click", () => {
+    filterEmailInput.value = "";
+    loadBookings("");
+  });
+
+  loadBookings();
+</script>
 </body>
 </html>
-
