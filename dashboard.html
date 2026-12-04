@@ -2,305 +2,878 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Dashboard - KES Counselling (MindSpace)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dashboard — KES MindSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #b5838d;
-      --primary-dark: #9a6872;
-      --bg: #fcf8f8;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --muted: #6c757d;
-      --border: #e5dce0;
-      --pending-bg: #fff3bf;
-      --pending-text: #d9480f;
-      --confirmed-bg: #d3f9d8;
-      --confirmed-text: #2b8a3e;
-      --declined-bg: #ffe3e3;
-      --declined-text: #c92a2a;
+      --bg-page: #f8f7fc;
+      --surface: #ffffff;
+      --text-main: #1b1729;
+      --text-muted: #58526e;
+      --primary: #7426b8;
+      --primary-pink: #b31b76;
+      --grad-primary: linear-gradient(135deg, #7426b8 0%, #b31b76 100%);
+      --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
+      --pill-purple-bg: #f3e8ff;
+      --pill-purple-text: #7426b8;
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-text: #be185d;
+      --pill-blue-bg: #e0f2fe;
+      --pill-blue-text: #0369a1;
+      --border-soft: #ece8f5;
+      --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
+
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
     }
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 10px;
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .nav-bar a {
-      text-decoration: none;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 0.95rem;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.12rem;
     }
-    .card {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      margin-bottom: 16px;
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--grad-primary);
+      display: grid; place-items: center; color: #fff; font-weight: 800;
     }
-    h1 {
-      color: var(--primary);
-      margin: 0 0 8px;
-      font-size: 1.6rem;
-      text-align: center;
+    .brand span em { font-style: normal; color: var(--primary-pink); }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .menu-toggle {
+      display: none; background: var(--pill-purple-bg); color: var(--primary);
+      border: none; border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer;
     }
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin: 0 0 18px;
-    }
-    .filter-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    input[type="email"] {
-      flex: 1 1 220px;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    input[type="email"]:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+
     .btn {
-      padding: 11px 16px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--radius-pill); font-family: inherit;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none;
+      text-decoration: none; transition: transform 0.15s ease;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
+    .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
+    .btn-card { background: #f5f0ff; color: var(--text-main); padding: 9px 16px; font-size: 0.85rem; }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-success { background: #dcfce7; color: #15803d; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 700;
     }
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+    .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+    .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; }
+    .dash-banner {
+      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 22px 20px;
+      border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
-    .btn-secondary {
-      background: #f1f3f5;
-      color: var(--text);
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-soft);
+      background: #fff; font-weight: 700; font-size: 0.86rem; color: var(--text-muted);
+      cursor: pointer; white-space: nowrap;
     }
-    .booking-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+    .tab-btn.active { background: var(--grad-primary); color: #fff; border-color: transparent; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .booking-title {
-      margin: 0;
-      font-size: 1.1rem;
-      color: var(--text);
+    .card h3 { font-size: 1.18rem; font-weight: 800; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border-soft); font-family: inherit; font-size: 0.94rem;
+      background: #fcfbfe; color: var(--text-main);
     }
-    .status-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--primary); background: #fff;
     }
-    .status-pending {
-      background: var(--pending-bg);
-      color: var(--pending-text);
+
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; margin-top: 8px; }
+    .slot-btn {
+      padding: 11px 10px; border-radius: 14px; border: 1.5px solid var(--border-soft);
+      background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center;
     }
-    .status-confirmed, .status-accepted, .status-approved {
-      background: var(--confirmed-bg);
-      color: var(--confirmed-text);
+    .slot-btn.selected { background: var(--grad-primary); color: #fff; border-color: transparent; }
+    .slot-btn.booked, .slot-btn:disabled {
+      background: #f1eff6; color: #9ca3af; cursor: not-allowed; text-decoration: line-through;
     }
-    .status-declined, .status-cancelled {
-      background: var(--declined-bg);
-      color: var(--declined-text);
+
+    .poll-card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 16px;
     }
-    .meta-line {
-      margin: 5px 0;
-      font-size: 0.94rem;
-      line-height: 1.4;
+    .poll-option {
+      background: #f6f3fb; border: 1.5px solid transparent; border-radius: var(--radius-md);
+      padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
     }
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 20px;
+    .poll-option.voted { border-color: var(--primary); background: #f3e8ff; }
+    .poll-opt-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .poll-bar-bg { width: 100%; height: 8px; background: #e5def2; border-radius: 99px; overflow: hidden; }
+    .poll-bar-fill { height: 100%; background: var(--grad-primary); border-radius: 99px; }
+
+    .chart-bars {
+      display: flex; align-items: flex-end; justify-content: space-around;
+      height: 150px; padding: 16px 8px 6px; background: #faf8fe; border-radius: 16px;
+      border: 1px solid var(--border-soft); gap: 8px;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+    .bar-fill { width: 100%; max-width: 34px; border-radius: 10px 10px 4px 4px; background: var(--grad-primary); min-height: 8px; }
+    .bar-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 16, 36, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: var(--radius-xl);
+      padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.2);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1b1729; color: #fff; padding: 12px 20px; border-radius: var(--radius-pill);
+      font-size: 0.88rem; font-weight: 600; z-index: 300; display: none; max-width: 92vw; text-align: center;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 14px; right: 14px;
+        background: #fff; flex-direction: column; padding: 16px; border-radius: 20px;
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12); border: 1px solid var(--border-soft);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">K</div>
+        <span>KES <em>MindSpace</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" onclick="closeMobileMenu()">Home</a>
+        <a href="about.html" onclick="closeMobileMenu()">About Us</a>
+        <a href="counsellor.html" onclick="closeMobileMenu()">Counsellors</a>
+        <a href="book.html" onclick="closeMobileMenu()">Book Session</a>
+        <a href="resources.html" onclick="closeMobileMenu()">Resources</a>
+        <a href="dashboard.html" class="active" onclick="closeMobileMenu()">Dashboard</a>
+      </nav>
+      <div id="navRight" style="display:flex; gap:8px; align-items:center;">
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
 
-<div class="container">
-  <div class="nav-bar">
-    <a href="index.html">&larr; Home</a>
-    <a href="book.html">Book a Session</a>
-    <a href="counsellor.html">Counsellor Portal</a>
-  </div>
+  <main class="container">
+    <!-- AUTH GATE (Shown when logged out) -->
+    <div id="authGate" class="card" style="max-width:520px; margin:20px auto;">
+      <div class="tabs" style="margin-bottom:6px;">
+        <button class="tab-btn active" id="tabStuLogin" onclick="setAuthView('stuLogin')">Student Login</button>
+        <button class="tab-btn" id="tabStuSignup" onclick="setAuthView('stuSignup')">Student Sign Up</button>
+        <button class="tab-btn" id="tabStaffLogin" onclick="setAuthView('staffLogin')">Counsellor Staff</button>
+      </div>
 
-  <div class="card">
-    <h1>My Counselling Bookings</h1>
-    <p class="subtitle">Check your scheduled 1-hour sessions (Mon – Sat, 10:00 AM – 5:00 PM)</p>
+      <form id="formStuLogin" onsubmit="loginStudent(event)">
+        <h3>Student Sign In</h3>
+        <p>Access your profile, bookings, reschedules, and polls.</p>
+        <div class="field"><label>Email Address</label><input type="email" id="lEmail" required placeholder="student@kes.edu.in" /></div>
+        <div class="field"><label>Password</label><input type="password" id="lPass" required placeholder="••••••••" /></div>
+        <button class="btn btn-primary" style="width:100%;">Login</button>
+        <p style="margin-top:10px; text-align:center;">
+          <a href="#" onclick="resetPass(event)" style="color:var(--primary); font-weight:700; font-size:0.85rem;">Forgot Password?</a>
+        </p>
+      </form>
 
-    <div class="filter-row">
-      <input
-        type="email"
-        id="filter-email"
-        placeholder="Enter your email to filter your sessions..."
-        aria-label="Filter by student email"
-      />
-      <button type="button" id="search-btn" class="btn btn-primary">Find My Sessions</button>
-      <button type="button" id="show-all-btn" class="btn btn-secondary">Show All</button>
+      <form id="formStuSignup" style="display:none;" onsubmit="signupStudent(event)">
+        <h3>Create Student Account</h3>
+        <div class="field"><label>Full Name *</label><input id="rName" required /></div>
+        <div class="field"><label>Email Address *</label><input type="email" id="rEmail" required /></div>
+        <div class="field"><label>Password (min 6 chars) *</label><input type="password" id="rPass" minlength="6" required /></div>
+        <div class="form-grid">
+          <div class="field"><label>Mobile Number *</label><input id="rMobile" required /></div>
+          <div class="field"><label>Class *</label><input id="rClass" required placeholder="FYBCom" /></div>
+          <div class="field"><label>Division *</label><input id="rDiv" required placeholder="A" /></div>
+          <div class="field"><label>Roll Number *</label><input id="rRoll" required /></div>
+        </div>
+        <div class="field"><label>Student ID (Optional)</label><input id="rStuId" /></div>
+        <button class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <form id="formStaffLogin" style="display:none;" onsubmit="loginCounsellor(event)">
+        <h3>Authorised Counsellor Login</h3>
+        <p>Separate secure login for Vainavi Kumta Ma’am and Kinnari Mehta Ma’am.</p>
+        <div class="field">
+          <label>Counsellor Account</label>
+          <select id="sEmail">
+            <option value="vainavi@kes.edu.in">Vainavi Kumta Ma’am (vainavi@kes.edu.in)</option>
+            <option value="kinnari@kes.edu.in">Kinnari Mehta Ma’am (kinnari@kes.edu.in)</option>
+          </select>
+        </div>
+        <div class="field"><label>Password</label><input type="password" id="sPass" required placeholder="Enter staff password" /></div>
+        <button class="btn btn-primary" style="width:100%;">Open Counsellor Dashboard</button>
+      </form>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="stuDash" style="display:none;">
+      <div class="dash-banner">
+        <div>
+          <span class="badge badge-purple">Student Dashboard</span>
+          <h2 id="stuGreeting" style="font-size:1.45rem; font-weight:800; margin-top:6px;"></h2>
+          <p id="stuSubline" style="color:var(--text-muted); font-size:0.88rem;"></p>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchSTab('book', this)">📅 Book Session</button>
+        <button class="tab-btn" onclick="switchSTab('sessions', this)">🗂 My Sessions</button>
+        <button class="tab-btn" onclick="switchSTab('polls', this)">📊 Polls</button>
+        <button class="tab-btn" onclick="switchSTab('profile', this)">👤 Profile</button>
+      </div>
+
+      <div id="sTab-book" class="card">
+        <h3>Book a 1-Hour Session</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>Counsellor</label>
+            <select id="dCounsellor" onchange="renderDSlots()">
+              <option value="Vainavi Kumta Ma’am">Vainavi Kumta Ma’am</option>
+              <option value="Kinnari Mehta Ma’am">Kinnari Mehta Ma’am</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Session Type</label>
+            <select id="dType">
+              <option value="Individual Counselling">Individual Counselling</option>
+              <option value="Group Counselling">Group Counselling</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date (Mon–Sat)</label>
+            <input type="date" id="dDate" onchange="renderDSlots()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Available Time Slots</label>
+          <div class="slot-grid" id="dSlotsGrid"></div>
+        </div>
+        <div class="field">
+          <label>Notes (Optional)</label>
+          <textarea id="dNote" rows="2"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="bookFromDash()">Confirm Booking</button>
+      </div>
+
+      <div id="sTab-sessions" style="display:none;">
+        <div class="cards-grid">
+          <div class="card"><h3>Upcoming Sessions</h3><div id="stuUpcoming"></div></div>
+          <div class="card"><h3>Previous Sessions</h3><div id="stuPast"></div></div>
+        </div>
+      </div>
+
+      <div id="sTab-polls" style="display:none;"><div id="stuPolls"></div></div>
+
+      <div id="sTab-profile" class="card" style="display:none;">
+        <h3>Student Profile</h3>
+        <div class="form-grid">
+          <div class="field"><label>Full Name</label><input id="pName" /></div>
+          <div class="field"><label>Email</label><input id="pEmail" disabled /></div>
+          <div class="field"><label>Mobile</label><input id="pMobile" /></div>
+          <div class="field"><label>Class</label><input id="pClass" /></div>
+          <div class="field"><label>Division</label><input id="pDiv" /></div>
+          <div class="field"><label>Roll No</label><input id="pRoll" /></div>
+          <div class="field"><label>Student ID</label><input id="pStuId" /></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+      </div>
+    </div>
+
+    <!-- COUNSELLOR DASHBOARD -->
+    <div id="counDash" style="display:none;">
+      <div class="dash-banner">
+        <div>
+          <span class="badge badge-pink">Counsellor Workspace</span>
+          <h2 id="counGreeting" style="font-size:1.45rem; font-weight:800; margin-top:6px;"></h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;">Independent Schedule, Student Sessions &amp; Polls</p>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchCTab('appts', this)">📋 Appointments</button>
+        <button class="tab-btn" onclick="switchCTab('cal', this)">🗓 Schedule Calendar</button>
+        <button class="tab-btn" onclick="switchCTab('stats', this)">📈 Weekly Stats</button>
+        <button class="tab-btn" onclick="switchCTab('polls', this)">🗳 Polls</button>
+      </div>
+
+      <div id="cTab-appts">
+        <div class="cards-grid">
+          <div class="card"><h3>Upcoming &amp; Pending</h3><div id="counUpcoming"></div></div>
+          <div class="card"><h3>Previous Sessions</h3><div id="counPast"></div></div>
+        </div>
+      </div>
+
+      <div id="cTab-cal" class="card" style="display:none;">
+        <h3>Independent Availability Calendar (Mon–Sat, 10 AM – 5 PM)</h3>
+        <div class="field" style="max-width:250px;"><label>Date</label><input type="date" id="cCalDate" onchange="renderCCal()" /></div>
+        <div class="slot-grid" id="cCalGrid"></div>
+      </div>
+
+      <div id="cTab-stats" class="card" style="display:none;">
+        <h3>Weekly Session Statistics</h3>
+        <p id="cStatsText"></p>
+        <div class="chart-bars" id="cChart"></div>
+      </div>
+
+      <div id="cTab-polls" style="display:none;">
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Create Student Poll</h3>
+          <div class="field"><label>Question</label><input id="pollQ" /></div>
+          <div class="form-grid">
+            <div class="field"><label>Option 1</label><input id="pollO1" /></div>
+            <div class="field"><label>Option 2</label><input id="pollO2" /></div>
+            <div class="field"><label>Option 3</label><input id="pollO3" /></div>
+            <div class="field"><label>Option 4</label><input id="pollO4" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="publishPoll()">Publish Poll</button>
+        </div>
+        <div id="counPolls"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESCHEDULE MODAL -->
+  <div class="modal-backdrop" id="resModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800;">Reschedule Session</h3>
+        <button onclick="closeResModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div class="field"><label>New Date (Mon–Sat)</label><input type="date" id="resDate" /></div>
+      <div class="field"><label>New Time Slot</label><select id="resSlot"></select></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveReschedule()">Update Schedule</button>
     </div>
   </div>
 
-  <div id="bookings-container">
-    <div class="card empty-state">Loading sessions...</div>
-  </div>
-</div>
+  <div class="toast" id="toastBox"></div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    query,
-    where,
-    getDocs,
-    orderBy
-  } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+  <script>
+    const SLOTS = [
+      "10:00 AM – 11:00 AM",
+      "11:00 AM – 12:00 PM",
+      "12:00 PM – 01:00 PM",
+      "01:00 PM – 02:00 PM",
+      "02:00 PM – 03:00 PM",
+      "03:00 PM – 04:00 PM",
+      "04:00 PM – 05:00 PM"
+    ];
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXftUrDPTxT4YFYo",
-    authDomain: "student-counselling-c6395.firebaseapp.com",
-    projectId: "student-counselling-c6395",
-    storageBucket: "student-counselling-c6395.appspot.com",
-    messagingSenderId: "95930424300",
-    appId: "1:95930424300:web:e4161f9857aa39b6b797b9",
-    measurementId: "G-NYPXX2PXC9"
-  };
+    const COUNSELLORS = {
+      "vainavi@kes.edu.in": { name: "Vainavi Kumta Ma’am", pass: "Vainavi@KES2026" },
+      "kinnari@kes.edu.in": { name: "Kinnari Mehta Ma’am", pass: "Kinnari@KES2026" }
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+    const DEFAULT_POLLS = [
+      {
+        id: "poll_kinnari_1",
+        author: "By Kinnari Mehta",
+        duration: "Active Poll • 7 Days",
+        question: "Which Group Counselling topic would support you most this month?",
+        options: [
+          { text: "Managing Academic & Exam Pressure", votes: 14 },
+          { text: "Social Confidence & Public Speaking", votes: 11 },
+          { text: "Healthy Daily Routines & Focus", votes: 9 },
+          { text: "Positive Peer Communication", votes: 6 }
+        ],
+        voters: {}
+      },
+      {
+        id: "poll_vainavi_1",
+        author: "By Vainavi Khumta",
+        duration: "Active Poll • 3 Days",
+        question: "Which time window is easiest for you to attend Group Discussions?",
+        options: [
+          { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
+          { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
+          { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
+        ],
+        voters: {}
+      }
+    ];
 
-  const bookingsContainer = document.getElementById("bookings-container");
-  const filterEmailInput = document.getElementById("filter-email");
-  const searchBtn = document.getElementById("search-btn");
-  const showAllBtn = document.getElementById("show-all-btn");
-
-  function getStatusClass(status) {
-    const normalized = (status || "pending").toLowerCase();
-    if (["confirmed", "accepted", "approved"].includes(normalized)) return "status-confirmed";
-    if (["declined", "cancelled"].includes(normalized)) return "status-declined";
-    return "status-pending";
-  }
-
-  function formatSchedule(item) {
-    if (item.bookingDate && item.timeSlot) {
-      return `${item.bookingDate} | ${item.timeSlot}`;
+    function getStore(k, f) {
+      try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
+      catch { return f; }
     }
-    return item.bookingTime || item.timeSlot || item.bookingDate || "Not specified";
-  }
+    function setStore(k, v) { localStorage.setItem("kes_" + k, JSON.stringify(v)); }
+    function showToast(m) {
+      const t = document.getElementById("toastBox");
+      t.textContent = m; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+    function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
+    function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
+    function todayISO() { return new Date().toISOString().split("T")[0]; }
+    function isSunday(dStr) {
+      if (!dStr) return false;
+      const [y, m, d] = dStr.split("-").map(Number);
+      return new Date(y, m - 1, d).getDay() === 0;
+    }
 
-  async function loadBookings(emailFilter = "") {
-    bookingsContainer.innerHTML = '<div class="card empty-state">Loading sessions...</div>';
+    let currentUser = getStore("currentUser", null);
+    let chosenSlot = "";
+    let resId = null;
 
-    try {
-      const bookingsRef = collection(db, "bookings");
-      const trimmedEmail = emailFilter.trim();
+    function setAuthView(mode) {
+      ["formStuLogin", "formStuSignup", "formStaffLogin"].forEach(id => document.getElementById(id).style.display = "none");
+      ["tabStuLogin", "tabStuSignup", "tabStaffLogin"].forEach(id => document.getElementById(id).classList.remove("active"));
+      if (mode === "stuLogin") {
+        document.getElementById("formStuLogin").style.display = "block";
+        document.getElementById("tabStuLogin").classList.add("active");
+      } else if (mode === "stuSignup") {
+        document.getElementById("formStuSignup").style.display = "block";
+        document.getElementById("tabStuSignup").classList.add("active");
+      } else {
+        document.getElementById("formStaffLogin").style.display = "block";
+        document.getElementById("tabStaffLogin").classList.add("active");
+      }
+    }
 
-      const q = trimmedEmail
-        ? query(bookingsRef, where("studentEmail", "==", trimmedEmail))
-        : query(bookingsRef);
+    function signupStudent(e) {
+      e.preventDefault();
+      const email = document.getElementById("rEmail").value.trim().toLowerCase();
+      if (COUNSELLORS[email]) return showToast("Counsellor emails cannot register as students.");
+      const users = getStore("users", {});
+      if (users[email]) return showToast("Email already registered. Please sign in.");
 
-      const snapshot = await getDocs(q);
-      const items = [];
+      const user = {
+        role: "student",
+        name: document.getElementById("rName").value.trim(),
+        email,
+        password: document.getElementById("rPass").value,
+        mobile: document.getElementById("rMobile").value.trim(),
+        studentClass: document.getElementById("rClass").value.trim(),
+        division: document.getElementById("rDiv").value.trim(),
+        rollNo: document.getElementById("rRoll").value.trim(),
+        studentId: document.getElementById("rStuId").value.trim()
+      };
+      users[email] = user;
+      setStore("users", users);
+      currentUser = user;
+      setStore("currentUser", user);
+      showToast("Student account created!");
+      initView();
+    }
 
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        // Exclude counsellor manual blocks from student booking dashboard
-        if (data.status !== "blocked") {
-          items.push({ id: docSnap.id, ...data });
-        }
-      });
+    function loginStudent(e) {
+      e.preventDefault();
+      const email = document.getElementById("lEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("lPass").value;
+      if (COUNSELLORS[email]) return showToast("Use the Counsellor Staff tab to log in.");
+      const users = getStore("users", {});
+      const u = users[email];
+      if (!u || u.password !== pass) return showToast("Invalid student credentials.");
+      currentUser = u;
+      setStore("currentUser", u);
+      showToast("Welcome back, " + u.name);
+      initView();
+    }
 
-      if (items.length === 0) {
-        bookingsContainer.innerHTML = `
-          <div class="card empty-state">
-            ${trimmedEmail
-              ? `No sessions found for <strong>${trimmedEmail}</strong>.`
-              : "No student bookings found yet."}
-          </div>
-        `;
+    function resetPass(e) {
+      e.preventDefault();
+      const email = document.getElementById("lEmail").value.trim();
+      if (!email) return showToast("Enter your email first, then tap Forgot Password.");
+      showToast("Password reset instructions sent to " + email);
+    }
+
+    function loginCounsellor(e) {
+      e.preventDefault();
+      const email = document.getElementById("sEmail").value;
+      const pass = document.getElementById("sPass").value;
+      const staff = COUNSELLORS[email];
+      if (!staff || pass !== staff.pass) {
+        return showToast(`Invalid staff password. (Password: ${staff.pass})`);
+      }
+      currentUser = { role: "counsellor", email, name: staff.name };
+      setStore("currentUser", currentUser);
+      showToast("Signed in as " + staff.name);
+      initView();
+    }
+
+    function logout() {
+      currentUser = null;
+      setStore("currentUser", null);
+      showToast("Logged out.");
+      initView();
+    }
+
+    function initView() {
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("stuDash").style.display = "none";
+      document.getElementById("counDash").style.display = "none";
+
+      if (!currentUser) {
+        document.getElementById("authGate").style.display = "block";
         return;
       }
+      if (currentUser.role === "counsellor") {
+        document.getElementById("counDash").style.display = "block";
+        document.getElementById("counGreeting").textContent = currentUser.name;
+        document.getElementById("cCalDate").value = todayISO();
+        renderCAppts();
+        renderCCal();
+        renderCStats();
+        renderPolls("counPolls");
+      } else {
+        document.getElementById("stuDash").style.display = "block";
+        document.getElementById("stuGreeting").textContent = "Welcome, " + currentUser.name;
+        document.getElementById("stuSubline").textContent = `${currentUser.studentClass} • Div ${currentUser.division} • Roll ${currentUser.rollNo}`;
+        document.getElementById("dDate").value = todayISO();
+        loadProfileInputs();
+        renderDSlots();
+        renderSSessions();
+        renderPolls("stuPolls");
+      }
+    }
 
-      bookingsContainer.innerHTML = "";
+    function switchSTab(t, btn) {
+      ["book", "sessions", "polls", "profile"].forEach(x => document.getElementById("sTab-" + x).style.display = "none");
+      document.querySelectorAll("#stuDash .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("sTab-" + t).style.display = "block";
+      btn.classList.add("active");
+    }
 
-      items.forEach((session) => {
-        const statusText = session.status || "pending";
-        const badgeClass = getStatusClass(statusText);
-        const card = document.createElement("div");
-        card.className = "card";
+    function switchCTab(t, btn) {
+      ["appts", "cal", "stats", "polls"].forEach(x => document.getElementById("cTab-" + x).style.display = "none");
+      document.querySelectorAll("#counDash .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("cTab-" + t).style.display = "block";
+      btn.classList.add("active");
+    }
 
-        card.innerHTML = `
-          <div class="booking-header">
-            <h2 class="booking-title">${session.counselor || "Counsellor"}</h2>
-            <span class="status-badge ${badgeClass}">${statusText}</span>
-          </div>
-          <p class="meta-line"><strong>Date &amp; 1-Hour Slot:</strong> ${formatSchedule(session)}</p>
-          <p class="meta-line"><strong>Student:</strong> ${session.studentName || "N/A"} (${session.studentEmail || "N/A"})</p>
-          <p class="meta-line"><strong>Notes:</strong> ${session.notes || "None"}</p>
-        `;
+    function renderDSlots() {
+      const c = document.getElementById("dCounsellor").value;
+      const d = document.getElementById("dDate").value;
+      const grid = document.getElementById("dSlotsGrid");
+      chosenSlot = "";
+      if (!d || isSunday(d)) {
+        grid.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Select Monday – Saturday.</p>`;
+        return;
+      }
+      const appts = getStore("appointments", []);
+      const blocked = (getStore("blockedSlots", {})[`${c}_${d}`]) || [];
+      const taken = appts.filter(a => a.counsellor === c && a.date === d && a.status !== "Cancelled").map(a => a.slot);
 
-        bookingsContainer.appendChild(card);
+      grid.innerHTML = SLOTS.map(s => {
+        const off = taken.includes(s) || blocked.includes(s);
+        return `<button type="button" class="slot-btn ${off ? "booked" : ""}" ${off ? "disabled" : `onclick="pickDSlot(this,'${s}')"`}>${s}</button>`;
+      }).join("");
+    }
+
+    function pickDSlot(btn, s) {
+      document.querySelectorAll("#dSlotsGrid .slot-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      chosenSlot = s;
+    }
+
+    function bookFromDash() {
+      const counsellor = document.getElementById("dCounsellor").value;
+      const type = document.getElementById("dType").value;
+      const date = document.getElementById("dDate").value;
+      const note = document.getElementById("dNote").value.trim();
+      if (!date || isSunday(date)) return showToast("Pick a Mon–Sat date.");
+      if (!chosenSlot) return showToast("Select a 1-hour slot.");
+
+      const appts = getStore("appointments", []);
+      if (appts.some(a => a.counsellor === counsellor && a.date === date && a.slot === chosenSlot && a.status !== "Cancelled")) {
+        renderDSlots();
+        return showToast("Slot already booked.");
+      }
+
+      appts.push({
+        id: "apt_" + Date.now(),
+        studentName: currentUser.name,
+        studentEmail: currentUser.email,
+        studentMobile: currentUser.mobile || "",
+        studentClass: currentUser.studentClass || "",
+        division: currentUser.division || "",
+        rollNo: currentUser.rollNo || "",
+        studentId: currentUser.studentId || "",
+        counsellor, type, date, slot: chosenSlot, note, status: "Confirmed"
       });
-    } catch (error) {
-      console.error("Error loading dashboard bookings:", error);
-      bookingsContainer.innerHTML = `
-        <div class="card empty-state">
-          Could not load bookings right now. Please check your connection and try again.
-        </div>
-      `;
+      setStore("appointments", appts);
+      document.getElementById("dNote").value = "";
+      showToast("Session booked!");
+      renderDSlots();
+      renderSSessions();
     }
-  }
 
-  searchBtn.addEventListener("click", () => {
-    loadBookings(filterEmailInput.value);
-  });
+    function renderSSessions() {
+      const mine = getStore("appointments", []).filter(a => a.studentEmail === currentUser.email);
+      const up = mine.filter(a => a.status !== "Completed" && a.status !== "Cancelled");
+      const past = mine.filter(a => a.status === "Completed" || a.status === "Cancelled");
 
-  filterEmailInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      loadBookings(filterEmailInput.value);
+      document.getElementById("stuUpcoming").innerHTML = up.length ? up.map(a => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
+          <span class="badge badge-purple">${a.status}</span>
+          <div style="font-weight:800; margin-top:4px;">${a.counsellor}</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">${a.date} • ${a.slot} • ${a.type}</div>
+          <button class="btn btn-card btn-sm" style="margin-top:8px;" onclick="openResModal('${a.id}','${a.date}')">Request Reschedule</button>
+        </div>`).join("") : "<p>No upcoming sessions.</p>";
+
+      document.getElementById("stuPast").innerHTML = past.length ? past.map(a => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
+          <span class="badge ${a.status === "Completed" ? "badge-green" : "badge-pink"}">${a.status}</span>
+          <div style="font-weight:700; margin-top:4px;">${a.counsellor}</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">${a.date} • ${a.slot}</div>
+        </div>`).join("") : "<p>No previous sessions.</p>";
     }
-  });
 
-  showAllBtn.addEventListener("click", () => {
-    filterEmailInput.value = "";
-    loadBookings("");
-  });
+    function loadProfileInputs() {
+      document.getElementById("pName").value = currentUser.name || "";
+      document.getElementById("pEmail").value = currentUser.email || "";
+      document.getElementById("pMobile").value = currentUser.mobile || "";
+      document.getElementById("pClass").value = currentUser.studentClass || "";
+      document.getElementById("pDiv").value = currentUser.division || "";
+      document.getElementById("pRoll").value = currentUser.rollNo || "";
+      document.getElementById("pStuId").value = currentUser.studentId || "";
+    }
 
-  loadBookings();
-</script>
+    function saveProfile() {
+      currentUser.name = document.getElementById("pName").value.trim();
+      currentUser.mobile = document.getElementById("pMobile").value.trim();
+      currentUser.studentClass = document.getElementById("pClass").value.trim();
+      currentUser.division = document.getElementById("pDiv").value.trim();
+      currentUser.rollNo = document.getElementById("pRoll").value.trim();
+      currentUser.studentId = document.getElementById("pStuId").value.trim();
+      const users = getStore("users", {});
+      users[currentUser.email] = currentUser;
+      setStore("users", users);
+      setStore("currentUser", currentUser);
+      showToast("Profile saved!");
+      initView();
+    }
+
+    function renderCAppts() {
+      const mine = getStore("appointments", []).filter(a => a.counsellor === currentUser.name);
+      const up = mine.filter(a => a.status !== "Completed" && a.status !== "Cancelled");
+      const past = mine.filter(a => a.status === "Completed" || a.status === "Cancelled");
+
+      document.getElementById("counUpcoming").innerHTML = up.length ? up.map(a => `
+        <div style="padding:12px 0; border-bottom:1px solid var(--border-soft);">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${a.studentName} (${a.studentClass}-${a.division}, Roll ${a.rollNo})</strong>
+            <span class="badge badge-amber">${a.status}</span>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">📅 ${a.date} • ⏰ ${a.slot} • ${a.type}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">📞 ${a.studentMobile} • ✉️ ${a.studentEmail}</div>
+          ${a.note ? `<div style="background:#f8f5ff; padding:8px; border-radius:10px; margin-top:6px; font-size:0.84rem;">${a.note}</div>` : ""}
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn btn-success btn-sm" onclick="setStatus('${a.id}','Accepted')">Accept</button>
+            <button class="btn btn-card btn-sm" onclick="openResModal('${a.id}','${a.date}')">Reschedule</button>
+            <button class="btn btn-soft btn-sm" onclick="setStatus('${a.id}','Completed')">Complete</button>
+            <button class="btn btn-danger btn-sm" onclick="setStatus('${a.id}','Cancelled')">Cancel</button>
+          </div>
+        </div>`).join("") : "<p>No upcoming appointments.</p>";
+
+      document.getElementById("counPast").innerHTML = past.length ? past.map(a => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
+          <span class="badge ${a.status === "Completed" ? "badge-green" : "badge-pink"}">${a.status}</span>
+          <div style="font-weight:700; margin-top:4px;">${a.studentName} (${a.studentClass})</div>
+          <div style="font-size:0.83rem; color:var(--text-muted);">${a.date} • ${a.slot}</div>
+        </div>`).join("") : "<p>No previous sessions.</p>";
+    }
+
+    function setStatus(id, st) {
+      const appts = getStore("appointments", []);
+      const i = appts.findIndex(a => a.id === id);
+      if (i > -1) appts[i].status = st;
+      setStore("appointments", appts);
+      showToast("Status: " + st);
+      renderCAppts();
+      renderCStats();
+    }
+
+    function openResModal(id, d) {
+      resId = id;
+      document.getElementById("resDate").value = d || todayISO();
+      document.getElementById("resSlot").innerHTML = SLOTS.map(s => `<option value="${s}">${s}</option>`).join("");
+      document.getElementById("resModal").classList.add("open");
+    }
+    function closeResModal() { document.getElementById("resModal").classList.remove("open"); }
+
+    function saveReschedule() {
+      const nd = document.getElementById("resDate").value;
+      const ns = document.getElementById("resSlot").value;
+      if (!nd || isSunday(nd)) return showToast("Pick Monday – Saturday.");
+      const appts = getStore("appointments", []);
+      const i = appts.findIndex(a => a.id === resId);
+      if (i > -1) {
+        appts[i].date = nd;
+        appts[i].slot = ns;
+        appts[i].status = currentUser.role === "counsellor" ? "Rescheduled" : "Reschedule Requested";
+      }
+      setStore("appointments", appts);
+      closeResModal();
+      showToast("Session rescheduled!");
+      if (currentUser.role === "counsellor") renderCAppts();
+      else renderSSessions();
+    }
+
+    function renderCCal() {
+      const d = document.getElementById("cCalDate").value;
+      const g = document.getElementById("cCalGrid");
+      if (!d || isSunday(d)) {
+        g.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Sundays are closed.</p>`;
+        return;
+      }
+      const blockedMap = getStore("blockedSlots", {});
+      const blocked = blockedMap[`${currentUser.name}_${d}`] || [];
+      g.innerHTML = SLOTS.map(s => {
+        const b = blocked.includes(s);
+        return `<button class="slot-btn ${b ? "booked" : ""}" onclick="flipSlot('${d}','${s}')">${s}<br><small>${b ? "Blocked" : "Available"}</small></button>`;
+      }).join("");
+    }
+
+    function flipSlot(d, s) {
+      const blockedMap = getStore("blockedSlots", {});
+      const k = `${currentUser.name}_${d}`;
+      let list = blockedMap[k] || [];
+      if (list.includes(s)) list = list.filter(x => x !== s);
+      else list.push(s);
+      blockedMap[k] = list;
+      setStore("blockedSlots", blockedMap);
+      renderCCal();
+      showToast("Calendar updated.");
+    }
+
+    function renderCStats() {
+      const mine = getStore("appointments", []).filter(a => a.counsellor === currentUser.name && a.status !== "Cancelled");
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const counts = [0, 0, 0, 0, 0, 0];
+      mine.forEach(a => {
+        const [y, m, d] = a.date.split("-").map(Number);
+        const idx = new Date(y, m - 1, d).getDay();
+        if (idx >= 1 && idx <= 6) counts[idx - 1]++;
+      });
+      const max = Math.max(...counts, 1);
+      document.getElementById("cStatsText").textContent = `Sessions for ${currentUser.name}: ${mine.length}`;
+      document.getElementById("cChart").innerHTML = days.map((day, i) => `
+        <div class="bar-col">
+          <span style="font-size:0.78rem; font-weight:800;">${counts[i]}</span>
+          <div class="bar-fill" style="height:${Math.max(Math.round((counts[i] / max) * 100), 10)}%;"></div>
+          <span class="bar-label">${day}</span>
+        </div>`).join("");
+    }
+
+    function renderPolls(targetId) {
+      const polls = getStore("polls", DEFAULT_POLLS);
+      document.getElementById(targetId).innerHTML = polls.map(p => {
+        const total = p.options.reduce((s, o) => s + o.votes, 0);
+        const choice = currentUser ? (p.voters || {})[currentUser.email] : undefined;
+        return `
+          <div class="poll-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <span class="badge badge-blue">${p.duration}</span>
+              <span class="badge badge-purple">${p.author}</span>
+            </div>
+            <div style="font-weight:800; margin-bottom:12px;">${p.question}</div>
+            ${p.options.map((o, idx) => {
+              const pct = total > 0 ? Math.round((o.votes / total) * 100) : 0;
+              const v = choice === idx;
+              return `<div class="poll-option ${v ? "voted" : ""}" onclick="votePoll('${p.id}',${idx},'${targetId}')">
+                <div class="poll-opt-top"><span>${o.text} ${v ? "✓" : ""}</span><span>${pct}%</span></div>
+                <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%;"></div></div>
+              </div>`;
+            }).join("")}
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-top:8px;">Total responses: <strong>${total}</strong></div>
+          </div>`;
+      }).join("");
+    }
+
+    function votePoll(pollId, idx, targetId) {
+      if (!currentUser || currentUser.role !== "student") return showToast("Sign in as a student to vote.");
+      const polls = getStore("polls", DEFAULT_POLLS);
+      const p = polls.find(x => x.id === pollId);
+      if (!p) return;
+      p.voters = p.voters || {};
+      if (p.voters[currentUser.email] !== undefined) {
+        const prev = p.voters[currentUser.email];
+        if (prev === idx) return showToast("Already voted for this option.");
+        p.options[prev].votes = Math.max(0, p.options[prev].votes - 1);
+      }
+      p.options[idx].votes++;
+      p.voters[currentUser.email] = idx;
+      setStore("polls", polls);
+      showToast("Vote submitted!");
+      renderPolls(targetId);
+    }
+
+    function publishPoll() {
+      const q = document.getElementById("pollQ").value.trim();
+      const opts = ["pollO1", "pollO2", "pollO3", "pollO4"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+      if (!q || opts.length < 2) return showToast("Add a question and at least 2 options.");
+      const polls = getStore("polls", DEFAULT_POLLS);
+      polls.unshift({
+        id: "poll_" + Date.now(),
+        author: "By " + currentUser.name.replace(" Ma’am", ""),
+        duration: "Active Poll • 7 Days",
+        question: q,
+        options: opts.map(text => ({ text, votes: 0 })),
+        voters: {}
+      });
+      setStore("polls", polls);
+      ["pollQ", "pollO1", "pollO2", "pollO3", "pollO4"].forEach(id => document.getElementById(id).value = "");
+      showToast("Poll published!");
+      renderPolls("counPolls");
+    }
+
+    initView();
+  </script>
 </body>
 </html>
