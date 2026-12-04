@@ -1,74 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resources - MindSpace</title>
-    <style>
-        body {
-            background-color: #fdf4f5;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #4a4a4a;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        header {
-            background-color: #ffb5a7;
-            padding: 20px;
-            text-align: center;
-        }
-        nav a {
-            margin: 0 15px;
-            color: #6d6875;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        main {
-            flex: 1;
-            padding: 40px 20px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        h1 {
-            color: #b5838d;
-        }
-        .resource-card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        h3 {
-            color: #6d6875;
-            margin-top: 0;
-        }
-        footer {
-            background-color: #f4a261;
-            text-align: center;
-            padding: 10px;
-            font-size: 0.8rem;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Well-being Resources — KES MindSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8f7fc;
+      --surface: #ffffff;
+      --text-main: #1b1729;
+      --text-muted: #58526e;
+      --primary: #7426b8;
+      --primary-pink: #b31b76;
+      --grad-primary: linear-gradient(135deg, #7426b8 0%, #b31b76 100%);
+      --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
+      --pill-purple-bg: #f3e8ff;
+      --pill-purple-text: #7426b8;
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-text: #be185d;
+      --pill-blue-bg: #e0f2fe;
+      --pill-blue-text: #0369a1;
+      --border-soft: #ece8f5;
+      --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.12rem;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--grad-primary);
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+    }
+    .brand span em { font-style: normal; color: var(--primary-pink); }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .menu-toggle {
+      display: none; background: var(--pill-purple-bg); color: var(--primary);
+      border: none; border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--radius-pill); font-family: inherit;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none;
+      text-decoration: none; transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
+    .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+    .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+    .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    .banner {
+      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 26px 22px;
+      border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 24px;
+    }
+    .banner h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 800; margin-top: 8px; }
+    .banner h1 span { color: var(--primary-pink); }
+    .banner p { color: var(--text-muted); margin-top: 8px; font-size: 0.96rem; max-width: 720px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card h2 { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
+    .card p { color: var(--text-muted); font-size: 0.93rem; }
+    .card ul { padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 14px; right: 14px;
+        background: #fff; flex-direction: column; padding: 16px; border-radius: 20px;
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12); border: 1px solid var(--border-soft);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+    }
+  </style>
 </head>
 <body>
-    <main>
-        <h1>Counseling & Wellness Resources</h1>
-        <div class="resource-card">
-            <h3>Stress Management Guide</h3>
-            <p>Practical tips and breathing exercises to help manage academic pressure and daily anxiety.</p>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">K</div>
+        <span>KES <em>MindSpace</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" onclick="closeMobileMenu()">Home</a>
+        <a href="about.html" onclick="closeMobileMenu()">About Us</a>
+        <a href="counsellor.html" onclick="closeMobileMenu()">Counsellors</a>
+        <a href="book.html" onclick="closeMobileMenu()">Book Session</a>
+        <a href="resources.html" class="active" onclick="closeMobileMenu()">Resources</a>
+        <a href="dashboard.html" onclick="closeMobileMenu()">Dashboard</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="book.html" class="btn btn-primary btn-sm">Book Session</a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <span class="badge badge-blue">Self-Care &amp; Student Guides</span>
+      <h1>Student Well-being <span>Resources</span></h1>
+      <p>
+        Practical everyday habits to support focus, emotional balance, and confidence alongside one-on-one or group counselling at KES Shroff College.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <span class="badge badge-purple">Academics</span>
+          <h2>Managing Exam &amp; Study Pressure</h2>
+          <ul>
+            <li>Break study targets into focused 40–50 minute blocks with short breaks.</li>
+            <li>Prioritise high-weightage topics first instead of cramming everything at once.</li>
+            <li>Protect regular sleep so memory and concentration stay sharp.</li>
+          </ul>
         </div>
-        <div class="resource-card">
-            <h3>Emergency Contacts</h3>
-            <p>Important helplines and immediate support services available 24/7 for students in distress.</p>
+        <div><a href="book.html?type=Individual%20Counselling" class="btn btn-soft btn-sm">Talk to a Counsellor</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-pink">Confidence</span>
+          <h2>Social &amp; Speaking Comfort</h2>
+          <ul>
+            <li>Start small—share one point in class or a peer group discussion.</li>
+            <li>Focus on being clear and genuine rather than speaking perfectly.</li>
+            <li>Join group sessions to practise communication in a supportive space.</li>
+          </ul>
         </div>
-        <div class="resource-card">
-            <h3>Self-Care Workshop Slides</h3>
-            <p>Downloadable materials from our monthly wellness workshops covering sleep hygiene and mindfulness.</p>
+        <div><a href="book.html?type=Group%20Counselling" class="btn btn-soft btn-sm">Explore Group Sessions</a></div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-blue">Daily Balance</span>
+          <h2>Healthy Routines &amp; Calm</h2>
+          <ul>
+            <li>Pair regular meals, hydration, and movement with your daily study routine.</li>
+            <li>Take a slow 2-minute breathing pause when feeling overwhelmed.</li>
+            <li>Reach out early—you do not have to carry heavy stress alone.</li>
+          </ul>
         </div>
-    </main>
+        <div><a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
+    function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
+  </script>
 </body>
 </html>
