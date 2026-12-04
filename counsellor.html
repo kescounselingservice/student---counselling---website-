@@ -28,6 +28,7 @@
       --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
       --radius-xl: 28px;
       --radius-lg: 22px;
+      --radius-md: 16px;
       --radius-pill: 999px;
     }
 
@@ -77,7 +78,10 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
     .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
+    .btn-card { background: #f5f0ff; color: var(--text-main); padding: 9px 16px; font-size: 0.84rem; }
     .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+    .btn-success { background: #dcfce7; color: #15803d; }
 
     .badge {
       display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
@@ -86,11 +90,14 @@
     .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
     .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
     .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
 
-    .container { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
     .banner {
       background: var(--grad-hero); border-radius: var(--radius-xl); padding: 24px 20px;
       border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
     .banner h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-top: 8px; }
     .banner h1 span { color: var(--primary-pink); }
@@ -100,7 +107,7 @@
     .card {
       background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
       box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
     .coun-top { display: flex; align-items: center; gap: 14px; }
     .avatar {
@@ -108,9 +115,67 @@
       color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem;
       border: 2px solid #e9d5ff; flex-shrink: 0;
     }
-    .card h2 { font-size: 1.25rem; font-weight: 800; }
+    .card h2, .card h3 { font-size: 1.2rem; font-weight: 800; }
     .card p { color: var(--text-muted); font-size: 0.93rem; }
     .slot-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-soft);
+      background: #fff; font-weight: 700; font-size: 0.86rem; color: var(--text-muted);
+      cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--grad-primary); color: #fff; border-color: transparent; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid var(--border-soft); font-family: inherit; font-size: 0.94rem;
+      background: #fcfbfe; color: var(--text-main);
+    }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; margin-top: 8px; }
+    .slot-btn {
+      padding: 11px 10px; border-radius: 14px; border: 1.5px solid var(--border-soft);
+      background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center;
+    }
+    .slot-btn.booked { background: #f1eff6; color: #9ca3af; }
+
+    .chart-bars {
+      display: flex; align-items: flex-end; justify-content: space-around;
+      height: 150px; padding: 16px 8px 6px; background: #faf8fe; border-radius: 16px;
+      border: 1px solid var(--border-soft); gap: 8px;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+    .bar-fill { width: 100%; max-width: 34px; border-radius: 10px 10px 4px 4px; background: var(--grad-primary); min-height: 8px; }
+    .bar-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+
+    .poll-card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 14px;
+    }
+    .poll-opt-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin: 8px 0 5px; }
+    .poll-bar-bg { width: 100%; height: 8px; background: #e5def2; border-radius: 99px; overflow: hidden; }
+    .poll-bar-fill { height: 100%; background: var(--grad-primary); border-radius: 99px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(20, 16, 36, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 430px; border-radius: var(--radius-xl);
+      padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.2);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1b1729; color: #fff; padding: 12px 20px; border-radius: var(--radius-pill);
+      font-size: 0.88rem; font-weight: 600; z-index: 300; display: none; max-width: 92vw; text-align: center;
+    }
+    .toast.show { display: block; }
 
     @media (max-width: 780px) {
       .nav-links {
@@ -138,84 +203,465 @@
         <a href="resources.html" onclick="closeMobileMenu()">Resources</a>
         <a href="dashboard.html" onclick="closeMobileMenu()">Dashboard</a>
       </nav>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <a href="dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+      <div id="headerActions" style="display:flex; gap:8px; align-items:center;">
+        <button class="btn btn-primary btn-sm" onclick="openStaffModal()">Counsellor Login</button>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="banner">
-      <span class="badge badge-purple">Verified KES Shroff College Staff</span>
-      <h1>Meet Our <span>Counsellors</span></h1>
-      <p>Both counsellors maintain independent schedules from Monday to Saturday, 10:00 AM to 5:00 PM, with one-hour sessions.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
+    <!-- PUBLIC COUNSELLOR PROFILES -->
+    <div id="publicCounsellorsView">
+      <div class="banner">
         <div>
-          <div class="coun-top">
-            <div class="avatar">VK</div>
-            <div>
-              <span class="badge badge-purple">Counsellor &amp; Supervisor</span>
-              <h2 style="margin-top:4px;">Vainavi Kumta Ma’am</h2>
+          <span class="badge badge-purple">Verified KES Shroff College Staff</span>
+          <h1>Meet Our <span>Counsellors</span></h1>
+          <p>Independent schedules Monday to Saturday, 10:00 AM – 5:00 PM, with one-hour sessions.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openStaffModal()">Counsellor Staff Login</button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div>
+            <div class="coun-top">
+              <div class="avatar">VK</div>
+              <div>
+                <span class="badge badge-purple">Counsellor &amp; Supervisor</span>
+                <h2 style="margin-top:4px;">Vainavi Kumta Ma’am</h2>
+              </div>
+            </div>
+            <p style="margin-top:14px;">
+              Supports students with emotional well-being, academic and exam stress, personal transitions, and confidential one-on-one or group counselling.
+            </p>
+            <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
+            <div class="slot-tags">
+              <span class="badge badge-blue">10–11 AM</span>
+              <span class="badge badge-blue">11–12 PM</span>
+              <span class="badge badge-blue">12–1 PM</span>
+              <span class="badge badge-blue">1–2 PM</span>
+              <span class="badge badge-blue">2–3 PM</span>
+              <span class="badge badge-blue">3–4 PM</span>
+              <span class="badge badge-blue">4–5 PM</span>
             </div>
           </div>
-          <p style="margin-top:14px;">
-            Supports students with emotional well-being, academic and exam stress, personal transitions, and confidential one-on-one or group counselling.
-          </p>
-          <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
-          <div class="slot-tags">
-            <span class="badge badge-blue">10–11 AM</span>
-            <span class="badge badge-blue">11–12 PM</span>
-            <span class="badge badge-blue">12–1 PM</span>
-            <span class="badge badge-blue">1–2 PM</span>
-            <span class="badge badge-blue">2–3 PM</span>
-            <span class="badge badge-blue">3–4 PM</span>
-            <span class="badge badge-blue">4–5 PM</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="book.html?counsellor=Vainavi%20Kumta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Vainavi Ma’am</a>
+            <button class="btn btn-soft btn-sm" onclick="openStaffModal('vainavi@kes.edu.in')">Vainavi Ma’am Portal</button>
           </div>
         </div>
+
+        <div class="card">
+          <div>
+            <div class="coun-top">
+              <div class="avatar">KM</div>
+              <div>
+                <span class="badge badge-pink">Verified Counsellor</span>
+                <h2 style="margin-top:4px;">Kinnari Mehta Ma’am</h2>
+              </div>
+            </div>
+            <p style="margin-top:14px;">
+              Helps students build self-confidence, healthy daily routines, peer communication skills, and stress resilience through individual and group sessions.
+            </p>
+            <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
+            <div class="slot-tags">
+              <span class="badge badge-blue">10–11 AM</span>
+              <span class="badge badge-blue">11–12 PM</span>
+              <span class="badge badge-blue">12–1 PM</span>
+              <span class="badge badge-blue">1–2 PM</span>
+              <span class="badge badge-blue">2–3 PM</span>
+              <span class="badge badge-blue">3–4 PM</span>
+              <span class="badge badge-blue">4–5 PM</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="book.html?counsellor=Kinnari%20Mehta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Kinnari Ma’am</a>
+            <button class="btn btn-soft btn-sm" onclick="openStaffModal('kinnari@kes.edu.in')">Kinnari Ma’am Portal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNED-IN COUNSELLOR PORTAL -->
+    <div id="counsellorPortalView" style="display:none;">
+      <div class="banner">
+        <div>
+          <span class="badge badge-pink">Authorised Counsellor Workspace</span>
+          <h1 id="portalTitle" style="margin-top:6px;">Counsellor Portal</h1>
+          <p>Independent Schedule, Student Sessions, Weekly Statistics &amp; Polls</p>
+        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="book.html?counsellor=Vainavi%20Kumta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Vainavi Ma’am</a>
-          <a href="dashboard.html" class="btn btn-soft btn-sm">Staff Login</a>
+          <button class="btn btn-soft btn-sm" onclick="showPublicProfiles()">Profiles</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutStaff()">Logout</button>
         </div>
       </div>
 
-      <div class="card">
-        <div>
-          <div class="coun-top">
-            <div class="avatar">KM</div>
-            <div>
-              <span class="badge badge-pink">Verified Counsellor</span>
-              <h2 style="margin-top:4px;">Kinnari Mehta Ma’am</h2>
-            </div>
-          </div>
-          <p style="margin-top:14px;">
-            Helps students build self-confidence, healthy daily routines, peer communication skills, and stress resilience through individual and group sessions.
-          </p>
-          <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
-          <div class="slot-tags">
-            <span class="badge badge-blue">10–11 AM</span>
-            <span class="badge badge-blue">11–12 PM</span>
-            <span class="badge badge-blue">12–1 PM</span>
-            <span class="badge badge-blue">1–2 PM</span>
-            <span class="badge badge-blue">2–3 PM</span>
-            <span class="badge badge-blue">3–4 PM</span>
-            <span class="badge badge-blue">4–5 PM</span>
-          </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchPTab('appts', this)">📋 Appointments</button>
+        <button class="tab-btn" onclick="switchPTab('cal', this)">🗓 Schedule Calendar</button>
+        <button class="tab-btn" onclick="switchPTab('stats', this)">📈 Weekly Stats</button>
+        <button class="tab-btn" onclick="switchPTab('polls', this)">🗳 Polls</button>
+      </div>
+
+      <div id="pTab-appts">
+        <div class="cards-grid">
+          <div class="card"><h3>Upcoming &amp; Pending</h3><div id="pUpcoming"></div></div>
+          <div class="card"><h3>Previous Sessions</h3><div id="pPast"></div></div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="book.html?counsellor=Kinnari%20Mehta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Kinnari Ma’am</a>
-          <a href="dashboard.html" class="btn btn-soft btn-sm">Staff Login</a>
+      </div>
+
+      <div id="pTab-cal" class="card" style="display:none;">
+        <h3>Independent Availability Calendar (Mon–Sat, 10 AM – 5 PM)</h3>
+        <div class="field" style="max-width:250px;"><label>Date</label><input type="date" id="pCalDate" onchange="renderPCal()" /></div>
+        <div class="slot-grid" id="pCalGrid"></div>
+      </div>
+
+      <div id="pTab-stats" class="card" style="display:none;">
+        <h3>Weekly Session Statistics</h3>
+        <p id="pStatsText"></p>
+        <div class="chart-bars" id="pChart"></div>
+      </div>
+
+      <div id="pTab-polls" style="display:none;">
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Publish Student Poll</h3>
+          <div class="field"><label>Question</label><input id="pPollQ" /></div>
+          <div class="form-grid">
+            <div class="field"><label>Option 1</label><input id="pPollO1" /></div>
+            <div class="field"><label>Option 2</label><input id="pPollO2" /></div>
+            <div class="field"><label>Option 3</label><input id="pPollO3" /></div>
+            <div class="field"><label>Option 4</label><input id="pPollO4" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="publishPPoll()">Publish Poll</button>
         </div>
+        <div id="pPollsList"></div>
       </div>
     </div>
   </main>
 
+  <!-- STAFF LOGIN MODAL -->
+  <div class="modal-backdrop" id="staffModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800;">Counsellor Staff Login</h3>
+        <button onclick="closeStaffModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <form onsubmit="staffLogin(event)">
+        <div class="field">
+          <label>Counsellor Account</label>
+          <select id="mEmail">
+            <option value="vainavi@kes.edu.in">Vainavi Kumta Ma’am (vainavi@kes.edu.in)</option>
+            <option value="kinnari@kes.edu.in">Kinnari Mehta Ma’am (kinnari@kes.edu.in)</option>
+          </select>
+        </div>
+        <div class="field"><label>Password</label><input type="password" id="mPass" required placeholder="Enter counsellor password" /></div>
+        <button class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESCHEDULE MODAL -->
+  <div class="modal-backdrop" id="resModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800;">Reschedule Session</h3>
+        <button onclick="closeResModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div class="field"><label>New Date (Mon–Sat)</label><input type="date" id="pResDate" /></div>
+      <div class="field"><label>New Time Slot</label><select id="pResSlot"></select></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="savePReschedule()">Save Schedule</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
   <script>
+    const SLOTS = [
+      "10:00 AM – 11:00 AM",
+      "11:00 AM – 12:00 PM",
+      "12:00 PM – 01:00 PM",
+      "01:00 PM – 02:00 PM",
+      "02:00 PM – 03:00 PM",
+      "03:00 PM – 04:00 PM",
+      "04:00 PM – 05:00 PM"
+    ];
+
+    const COUNSELLORS = {
+      "vainavi@kes.edu.in": { name: "Vainavi Kumta Ma’am", pass: "+918169583603akayda" },
+      "kinnari@kes.edu.in": { name: "Kinnari Mehta Ma’am", pass: "+91 7021198239akayda" }
+    };
+
+    const DEFAULT_POLLS = [
+      {
+        id: "poll_kinnari_1",
+        author: "By Kinnari Mehta",
+        duration: "Active Poll • 7 Days",
+        question: "Which Group Counselling topic would support you most this month?",
+        options: [
+          { text: "Managing Academic & Exam Pressure", votes: 14 },
+          { text: "Social Confidence & Public Speaking", votes: 11 },
+          { text: "Healthy Daily Routines & Focus", votes: 9 },
+          { text: "Positive Peer Communication", votes: 6 }
+        ],
+        voters: {}
+      },
+      {
+        id: "poll_vainavi_1",
+        author: "By Vainavi Khumta",
+        duration: "Active Poll • 3 Days",
+        question: "Which time window is easiest for you to attend Group Discussions?",
+        options: [
+          { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
+          { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
+          { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
+        ],
+        voters: {}
+      }
+    ];
+
+    function getStore(k, f) {
+      try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
+      catch { return f; }
+    }
+    function setStore(k, v) { localStorage.setItem("kes_" + k, JSON.stringify(v)); }
+    function showToast(m) {
+      const t = document.getElementById("toastBox");
+      t.textContent = m; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
+    function todayISO() { return new Date().toISOString().split("T")[0]; }
+    function isSunday(dStr) {
+      if (!dStr) return false;
+      const [y, m, d] = dStr.split("-").map(Number);
+      return new Date(y, m - 1, d).getDay() === 0;
+    }
+
+    let currentUser = getStore("currentUser", null);
+    let editApptId = null;
+
+    function openStaffModal(preselectEmail) {
+      if (preselectEmail) document.getElementById("mEmail").value = preselectEmail;
+      document.getElementById("staffModal").classList.add("open");
+    }
+    function closeStaffModal() { document.getElementById("staffModal").classList.remove("open"); }
+
+    function staffLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("mEmail").value;
+      const pass = document.getElementById("mPass").value;
+      const staff = COUNSELLORS[email];
+      if (!staff || pass !== staff.pass) return showToast("Incorrect counsellor password.");
+      currentUser = { role: "counsellor", email, name: staff.name };
+      setStore("currentUser", currentUser);
+      closeStaffModal();
+      showToast("Signed in as " + staff.name);
+      syncPortal();
+    }
+
+    function logoutStaff() {
+      currentUser = null;
+      setStore("currentUser", null);
+      showToast("Logged out.");
+      showPublicProfiles();
+    }
+
+    function showPublicProfiles() {
+      document.getElementById("publicCounsellorsView").style.display = "block";
+      document.getElementById("counsellorPortalView").style.display = "none";
+      updateHeader();
+    }
+
+    function syncPortal() {
+      updateHeader();
+      if (!currentUser || currentUser.role !== "counsellor") {
+        showPublicProfiles();
+        return;
+      }
+      document.getElementById("publicCounsellorsView").style.display = "none";
+      document.getElementById("counsellorPortalView").style.display = "block";
+      document.getElementById("portalTitle").innerHTML = `<span>${currentUser.name}</span>`;
+      document.getElementById("pCalDate").value = todayISO();
+      renderPAppts();
+      renderPCal();
+      renderPStats();
+      renderPPolls();
+    }
+
+    function updateHeader() {
+      const box = document.getElementById("headerActions");
+      if (currentUser && currentUser.role === "counsellor") {
+        box.innerHTML = `
+          <button class="btn btn-danger btn-sm" onclick="logoutStaff()">Logout</button>
+          <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <button class="btn btn-primary btn-sm" onclick="openStaffModal()">Counsellor Login</button>
+          <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        `;
+      }
+    }
+
+    function switchPTab(t, btn) {
+      ["appts", "cal", "stats", "polls"].forEach(x => document.getElementById("pTab-" + x).style.display = "none");
+      document.querySelectorAll("#counsellorPortalView .tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("pTab-" + t).style.display = "block";
+      btn.classList.add("active");
+    }
+
+    function renderPAppts() {
+      const mine = getStore("appointments", []).filter(a => a.counsellor === currentUser.name);
+      const up = mine.filter(a => a.status !== "Completed" && a.status !== "Cancelled");
+      const past = mine.filter(a => a.status === "Completed" || a.status === "Cancelled");
+
+      document.getElementById("pUpcoming").innerHTML = up.length ? up.map(a => `
+        <div style="padding:12px 0; border-bottom:1px solid var(--border-soft);">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${a.studentName} (${a.studentClass}-${a.division}, Roll ${a.rollNo})</strong>
+            <span class="badge badge-amber">${a.status}</span>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">📅 ${a.date} • ⏰ ${a.slot} • ${a.type}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">📞 ${a.studentMobile} • ✉️ ${a.studentEmail}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn btn-success btn-sm" onclick="setPStatus('${a.id}','Accepted')">Accept</button>
+            <button class="btn btn-card btn-sm" onclick="openPResModal('${a.id}','${a.date}')">Reschedule</button>
+            <button class="btn btn-soft btn-sm" onclick="setPStatus('${a.id}','Completed')">Complete</button>
+            <button class="btn btn-danger btn-sm" onclick="setPStatus('${a.id}','Cancelled')">Cancel</button>
+          </div>
+        </div>`).join("") : "<p>No upcoming appointments.</p>";
+
+      document.getElementById("pPast").innerHTML = past.length ? past.map(a => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
+          <span class="badge ${a.status === "Completed" ? "badge-green" : "badge-pink"}">${a.status}</span>
+          <div style="font-weight:700; margin-top:4px;">${a.studentName} (${a.studentClass})</div>
+          <div style="font-size:0.83rem; color:var(--text-muted);">${a.date} • ${a.slot}</div>
+        </div>`).join("") : "<p>No previous sessions.</p>";
+    }
+
+    function setPStatus(id, st) {
+      const appts = getStore("appointments", []);
+      const i = appts.findIndex(a => a.id === id);
+      if (i > -1) appts[i].status = st;
+      setStore("appointments", appts);
+      showToast("Status: " + st);
+      renderPAppts();
+      renderPStats();
+    }
+
+    function openPResModal(id, d) {
+      editApptId = id;
+      document.getElementById("pResDate").value = d || todayISO();
+      document.getElementById("pResSlot").innerHTML = SLOTS.map(s => `<option value="${s}">${s}</option>`).join("");
+      document.getElementById("resModal").classList.add("open");
+    }
+    function closeResModal() { document.getElementById("resModal").classList.remove("open"); }
+
+    function savePReschedule() {
+      const nd = document.getElementById("pResDate").value;
+      const ns = document.getElementById("pResSlot").value;
+      if (!nd || isSunday(nd)) return showToast("Pick Monday – Saturday.");
+      const appts = getStore("appointments", []);
+      const i = appts.findIndex(a => a.id === editApptId);
+      if (i > -1) {
+        appts[i].date = nd;
+        appts[i].slot = ns;
+        appts[i].status = "Rescheduled";
+      }
+      setStore("appointments", appts);
+      closeResModal();
+      showToast("Schedule updated.");
+      renderPAppts();
+    }
+
+    function renderPCal() {
+      const d = document.getElementById("pCalDate").value;
+      const g = document.getElementById("pCalGrid");
+      if (!d || isSunday(d)) {
+        g.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Sundays are closed.</p>`;
+        return;
+      }
+      const blockedMap = getStore("blockedSlots", {});
+      const blocked = blockedMap[`${currentUser.name}_${d}`] || [];
+      g.innerHTML = SLOTS.map(s => {
+        const b = blocked.includes(s);
+        return `<button class="slot-btn ${b ? "booked" : ""}" onclick="flipPSlot('${d}','${s}')">${s}<br><small>${b ? "Blocked" : "Available"}</small></button>`;
+      }).join("");
+    }
+
+    function flipPSlot(d, s) {
+      const blockedMap = getStore("blockedSlots", {});
+      const k = `${currentUser.name}_${d}`;
+      let list = blockedMap[k] || [];
+      if (list.includes(s)) list = list.filter(x => x !== s);
+      else list.push(s);
+      blockedMap[k] = list;
+      setStore("blockedSlots", blockedMap);
+      renderPCal();
+      showToast("Availability updated.");
+    }
+
+    function renderPStats() {
+      const mine = getStore("appointments", []).filter(a => a.counsellor === currentUser.name && a.status !== "Cancelled");
+      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const counts = [0, 0, 0, 0, 0, 0];
+      mine.forEach(a => {
+        const [y, m, d] = a.date.split("-").map(Number);
+        const idx = new Date(y, m - 1, d).getDay();
+        if (idx >= 1 && idx <= 6) counts[idx - 1]++;
+      });
+      const max = Math.max(...counts, 1);
+      document.getElementById("pStatsText").textContent = `Sessions for ${currentUser.name}: ${mine.length}`;
+      document.getElementById("pChart").innerHTML = days.map((day, i) => `
+        <div class="bar-col">
+          <span style="font-size:0.78rem; font-weight:800;">${counts[i]}</span>
+          <div class="bar-fill" style="height:${Math.max(Math.round((counts[i] / max) * 100), 10)}%;"></div>
+          <span class="bar-label">${day}</span>
+        </div>`).join("");
+    }
+
+    function renderPPolls() {
+      const polls = getStore("polls", DEFAULT_POLLS);
+      document.getElementById("pPollsList").innerHTML = polls.map(p => {
+        const total = p.options.reduce((s, o) => s + o.votes, 0);
+        return `
+          <div class="poll-card">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <span class="badge badge-blue">${p.duration}</span>
+              <span class="badge badge-purple">${p.author}</span>
+            </div>
+            <div style="font-weight:800; margin-top:8px;">${p.question}</div>
+            ${p.options.map(o => {
+              const pct = total > 0 ? Math.round((o.votes / total) * 100) : 0;
+              return `<div class="poll-opt-top"><span>${o.text}</span><span>${pct}% (${o.votes})</span></div>
+                <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%;"></div></div>`;
+            }).join("")}
+          </div>`;
+      }).join("");
+    }
+
+    function publishPPoll() {
+      const q = document.getElementById("pPollQ").value.trim();
+      const opts = ["pPollO1", "pPollO2", "pPollO3", "pPollO4"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+      if (!q || opts.length < 2) return showToast("Enter a question and at least 2 options.");
+      const polls = getStore("polls", DEFAULT_POLLS);
+      polls.unshift({
+        id: "poll_" + Date.now(),
+        author: "By " + currentUser.name.replace(" Ma’am", ""),
+        duration: "Active Poll • 7 Days",
+        question: q,
+        options: opts.map(text => ({ text, votes: 0 })),
+        voters: {}
+      });
+      setStore("polls", polls);
+      ["pPollQ", "pPollO1", "pPollO2", "pPollO3", "pPollO4"].forEach(id => document.getElementById(id).value = "");
+      showToast("Poll published!");
+      renderPPolls();
+    }
+
+    syncPortal();
   </script>
 </body>
 </html>
