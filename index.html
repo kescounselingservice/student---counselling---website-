@@ -1,556 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MindSpace — KES Shroff College • Student Counselling</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpace - KES Counselling & Support</title>
   <style>
     :root {
-      --bg-page: #f4f2f8;
-      --surface: #ffffff;
-      --text-primary: #1e1b2e;
-      --text-secondary: #5c5770;
-      --magenta: #b81d77;
-      --magenta-light: #fce7f3;
-      --purple-active: #6d3eb3;
-      --purple-pill-bg: #f1eaf9;
-      --mint-bg: #e6f7f3;
-      --mint-text: #115e59;
-      --border-subtle: #e5e1ee;
-      --shadow-card: 0 4px 20px rgba(30, 27, 46, 0.05);
+      --primary: #b5838d;
+      --primary-dark: #9a6872;
+      --bg: #fcf8f8;
+      --card: #ffffff;
+      --text: #2b2d42;
+      --muted: #6c757d;
+      --border: #e5dce0;
+      --green: #28a745;
+      --red: #dc3545;
+      --booked-bg: #f1f3f5;
+      --booked-text: #adb5bd;
     }
-
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      background-color: var(--bg);
+      color: var(--text);
     }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      padding: 16px 14px 40px;
+    header {
+      background: var(--card);
+      padding: 1rem 2rem;
       display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* --- 1. TOP HEADER CARD --- */
-    .header-card {
-      background: var(--surface);
-      border-radius: 24px;
-      padding: 18px 18px 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background-color: var(--magenta-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-logo svg {
-      width: 24px;
-      height: 24px;
-      fill: var(--magenta);
-    }
-
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Segmented Portal Switcher */
-    .portal-switcher {
-      background: var(--purple-pill-bg);
-      border-radius: 999px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-    }
-
-    .portal-btn {
-      border: none;
-      background: transparent;
-      border-radius: 999px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #4a445d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .portal-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .portal-btn.active {
-      background: var(--magenta);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(184, 29, 119, 0.28);
-    }
-
-    /* Menu Toggle Pill Button */
-    .menu-toggle-row {
-      display: flex;
-      align-items: center;
-    }
-
-    .menu-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1.5px solid #d5cee3;
-      background: var(--surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .menu-toggle-btn:hover {
-      background: #faf8fd;
-      border-color: #b7accf;
-    }
-
-    .menu-toggle-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: var(--text-primary);
-    }
-
-    /* --- 2. COLLAPSIBLE NAVIGATION DRAWER CARD --- */
-    .nav-drawer-wrapper {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.25s ease;
-      opacity: 1;
-    }
-
-    .nav-drawer-wrapper.collapsed {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .nav-drawer-inner {
-      overflow: hidden;
-    }
-
-    .nav-card {
-      background: var(--surface);
-      border-radius: 24px;
-      padding: 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-link {
-      width: 100%;
-      border: none;
-      background: transparent;
-      border-radius: 999px;
-      padding: 13px 18px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #38334a;
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .nav-link:hover:not(.active) {
-      background: #f6f3fb;
-    }
-
-    .nav-link.active {
-      background: var(--purple-active);
-      color: #ffffff;
-    }
-
-    .nav-badge {
-      min-width: 24px;
-      height: 24px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--magenta-light);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
-
-    .nav-link.active .nav-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+    .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      transition: color 0.3s;
     }
-
-    /* --- 3. HERO SECTION PREVIEW CARD --- */
-    .hero-card {
-      background: linear-gradient(155deg, #f8eafa 0%, #f0f6fc 55%, #ffffff 100%);
-      border-radius: 24px;
-      padding: 24px 20px 26px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+    nav button:hover, nav button.active { color: var(--primary); }
+    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    .card {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
     }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+    h1, h2 { color: var(--primary); }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
     }
-
-    .tag-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+    button.submit-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      width: 100%;
     }
-
-    .tag-pink {
-      background: var(--magenta-light);
-      color: #831843;
+    button.submit-btn:hover { background: var(--primary-dark); }
+    .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 1rem; }
+    .slot-btn {
+      padding: 1rem;
+      border: 1px solid var(--primary);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
     }
-
-    .tag-mint {
-      background: var(--mint-bg);
-      color: var(--mint-text);
-    }
-
-    .hero-title {
-      font-size: 1.75rem;
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .hero-title span {
-      color: var(--magenta);
-    }
-
-    .hero-desc {
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
+    .slot-btn.selected { background: var(--primary); color: white; }
+    .slot-btn:disabled { background: var(--booked-bg); color: var(--booked-text); border-color: var(--booked-text); cursor: not-allowed; }
+    .tab-group { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+    .tab-btn { flex: 1; padding: 1rem; border: 1px solid var(--primary); background: white; font-weight: bold; cursor: pointer; border-radius: 6px; }
+    .tab-btn.active { background: var(--primary); color: white; }
+    .appointment-card { background: white; border-left: 5px solid var(--primary); padding: 1rem; margin-bottom: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.8rem; font-weight: bold; }
+    .status-pending { background: #fff3bf; color: #856404; }
+    .status-confirmed { background: #d4edda; color: #155724; }
+    .status-declined { background: #f8d7da; color: #721c24; }
+    .status-blocked { background: #e2e3e5; color: #383d41; }
+    .action-btn { padding: 0.5rem 1rem; border: none; border-radius: 4px; color: white; cursor: pointer; margin-right: 0.5rem; }
+    .btn-success { background: var(--green); }
+    .btn-danger { background: var(--red); }
+    .poll-option { border: 1px solid var(--border); padding: 1rem; margin-bottom: 0.5rem; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; }
+    .poll-option:hover { background: #fafafa; }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <!-- 1. Top Header Card -->
-    <header class="header-card">
-      <div class="brand-row">
-        <div class="brand-logo" aria-hidden="true">
-          <!-- Heart Pin Icon -->
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.65c-1.45-1.32-2.7-2.46-2.7-3.85 0-.96.75-1.7 1.7-1.7.54 0 1.06.25 1.4.65.34-.4.86-.65 1.4-.65.95 0 1.7.74 1.7 1.7 0 1.39-1.25 2.53-2.7 3.85l-.4.35-.4-.35z" />
-          </svg>
-        </div>
-        <div class="brand-text">
-          <h1>MindSpace</h1>
-          <p>KES Shroff College &bull; Student Counselling</p>
-        </div>
-      </div>
 
-      <!-- Segmented Portal Switcher -->
-      <div class="portal-switcher" role="tablist" aria-label="Select Portal">
-        <button class="portal-btn active" data-portal="student" role="tab" aria-selected="true">
-          <!-- Sparkles Icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
-            <path d="M20 3v4"/><path d="M22 5h-4"/>
-          </svg>
-          Student Portal
-        </button>
-        <button class="portal-btn" data-portal="counsellor" role="tab" aria-selected="false">
-          <!-- Dashboard Grid Icon -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="7" height="7" x="3" y="3" rx="1"/>
-            <rect width="7" height="7" x="14" y="3" rx="1"/>
-            <rect width="7" height="7" x="14" y="14" rx="1"/>
-            <rect width="7" height="7" x="3" y="14" rx="1"/>
-          </svg>
-          Counsellor Dashboard
-        </button>
-      </div>
+<header>
+  <div class="logo">MindSpace</div>
+  <nav>
+    <button class="nav-link active" onclick="switchPage('home', this)">Home</button>
+    <button class="nav-link" onclick="switchPage('book', this)">Book a Session</button>
+    <button class="nav-link" onclick="switchPage('counsellor', this)">Counsellor Portal</button>
+    <button class="nav-link" onclick="switchPage('dashboard', this)">My Bookings</button>
+    <button class="nav-link" onclick="switchPage('polls', this)">Student Polls</button>
+  </nav>
+</header>
 
-      <!-- Menu Toggle Button -->
-      <div class="menu-toggle-row">
-        <button id="menuToggleBtn" class="menu-toggle-btn" aria-expanded="true" aria-controls="navDrawer">
-          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-          <span>Menu</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- 2. Collapsible Navigation Drawer -->
-    <div id="navDrawer" class="nav-drawer-wrapper">
-      <div class="nav-drawer-inner">
-        <nav class="nav-card" aria-label="Main Navigation">
-          <ul id="navList" class="nav-list">
-            <!-- Populated dynamically via JS -->
-          </ul>
-        </nav>
-      </div>
+<div class="container">
+  <!-- Home Section -->
+  <section id="home" class="page-section active">
+    <div class="card">
+      <h1>Welcome to MindSpace</h1>
+      <p>Your safe and confidential space for student counselling at KES Shroff College. Connect with our dedicated counsellors to support your well-being.</p>
+      <h3>Available Counsellors</h3>
+      <ul>
+        <li><strong>Vainavi Ma'am</strong> - Counsellor &amp; Project Supervisor</li>
+        <li><strong>Kinnari Ma'am</strong> - Authorized Counsellor</li>
+      </ul>
+      <button class="submit-btn" onclick="switchPage('book')">Book Your Session Now</button>
     </div>
+  </section>
 
-    <!-- 3. Hero Preview Card -->
-    <main class="hero-card" id="heroSection">
-      <div class="hero-tags">
-        <span class="tag-pill tag-pink">KES Shroff College</span>
-        <span class="tag-pill tag-mint">Safe &amp; Confidential</span>
+  <!-- Booking Section -->
+  <section id="book" class="page-section">
+    <div class="card">
+      <h1>Book a Counselling Session</h1>
+      <form id="booking-form">
+        <label>Select Counsellor</label>
+        <select id="book-counsellor" required>
+          <option value="Vainavi Ma'am">Vainavi Ma'am</option>
+          <option value="Kinnari Ma'am">Kinnari Ma'am</option>
+        </select>
+
+        <label>Select Date (Monday - Saturday)</label>
+        <input type="date" id="book-date" required>
+
+        <label>Select 1-Hour Time Slot</label>
+        <div id="slots-container" class="slots-grid">Select a date to load slots.</div>
+
+        <label>Full Name</label>
+        <input type="text" id="student-name" required>
+
+        <label>College Email</label>
+        <input type="email" id="student-email" required>
+
+        <label>Notes / Reason for Visit (Optional)</label>
+        <textarea id="session-notes" rows="3"></textarea>
+
+        <button type="submit" id="book-submit" class="submit-btn" disabled>Confirm Booking</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Counsellor Portal Section -->
+  <section id="counsellor" class="page-section">
+    <div class="card">
+      <h1>Counsellor Portal</h1>
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchCounsellor(this, 'Vainavi Ma\'am')">Vainavi Ma'am</button>
+        <button class="tab-btn" onclick="switchCounsellor(this, 'Kinnari Ma\'am')">Kinnari Ma'am</button>
       </div>
-      <h2 class="hero-title" id="heroTitle">
-        A supportive space for your <span>well-being.</span>
-      </h2>
-      <p class="hero-desc" id="heroDesc">
-        MindSpace is KES Shroff College’s student-friendly counselling platform. Request individual or group counselling sessions, explore campus wellness resources, and connect safely with our support team.
-      </p>
-    </main>
-  </div>
 
-  <script>
-    // Navigation data for both Student Portal and Counsellor Dashboard
-    const portalData = {
-      student: [
-        {
-          id: 'home',
-          label: 'Home',
-          badge: null,
-          titleHTML: 'A supportive space for your <span>well-being.</span>',
-          desc: 'MindSpace is KES Shroff College’s student-friendly counselling platform. Request individual or group counselling sessions, explore campus wellness resources, and connect safely with our support team.'
-        },
-        {
-          id: 'about',
-          label: 'About Us',
-          badge: null,
-          titleHTML: 'Dedicated to student <span>mental health.</span>',
-          desc: 'Learn about KES Shroff College’s confidential counselling initiative, our campus wellness mission, and how we support students through academic and personal challenges.'
-        },
-        {
-          id: 'services',
-          label: 'Our Services',
-          badge: null,
-          titleHTML: 'Tailored guidance &amp; <span>support programs.</span>',
-          desc: 'Explore one-on-one counselling, stress management workshops, peer support circles, and career guidance sessions available free of charge for all students.'
-        },
-        {
-          id: 'counsellors',
-          label: 'Meet Our Counsellors',
-          badge: null,
-          titleHTML: 'Experienced &amp; empathetic <span>professionals.</span>',
-          desc: 'Get to know our certified campus counsellors, their areas of specialization, and their available consultation hours at KES Shroff College.'
-        },
-        {
-          id: 'book',
-          label: 'Book a Session',
-          badge: null,
-          titleHTML: 'Schedule a confidential <span>appointment.</span>',
-          desc: 'Choose a preferred date, time slot, and session mode (in-person on campus or online) to book a private session with a counsellor.'
-        },
-        {
-          id: 'bookings',
-          label: 'My Bookings',
-          badge: 1,
-          titleHTML: 'Your upcoming &amp; past <span>sessions.</span>',
-          desc: 'You currently have 1 confirmed counselling session scheduled. View session details, reschedule, or join your online meeting link here.'
-        },
-        {
-          id: 'polls',
-          label: 'Student Polls',
-          badge: 2,
-          titleHTML: 'Share your voice on <span>campus wellness.</span>',
-          desc: 'You have 2 active wellness polls waiting for your feedback. Help shape upcoming workshops and student support initiatives at KES Shroff College.'
-        },
-        {
-          id: 'contact',
-          label: 'Contact Us',
-          badge: null,
-          titleHTML: 'Reach out anytime you <span>need support.</span>',
-          desc: 'Find the Counselling Room location on campus, office hours, emergency helpline numbers, and direct contact details for immediate assistance.'
-        }
-      ],
-      counsellor: [
-        {
-          id: 'overview',
-          label: 'Dashboard Overview',
-          badge: null,
-          titleHTML: 'Counsellor workspace &amp; <span>daily schedule.</span>',
-          desc: 'Review today’s upcoming student appointments, active wellness alerts, and weekly counselling metrics across KES Shroff College.'
-        },
-        {
-          id: 'requests',
-          label: 'Session Requests',
-          badge: 3,
-          titleHTML: 'Pending student <span>session requests.</span>',
-          desc: 'You have 3 new student counselling requests awaiting slot confirmation and counsellor assignment.'
-        },
-        {
-          id: 'schedule',
-          label: 'My Schedule',
-          badge: null,
-          titleHTML: 'Manage your weekly <span>availability.</span>',
-          desc: 'Update your on-campus office hours, block unavailable slots, and manage recurring group workshop timings.'
-        },
-        {
-          id: 'records',
-          label: 'Student Notes',
-          badge: null,
-          titleHTML: 'Encrypted &amp; confidential <span>session logs.</span>',
-          desc: 'Access authorized follow-up notes and wellness progress trackers in compliance with college privacy guidelines.'
-        },
-        {
-          id: 'poll-manager',
-          label: 'Manage Polls',
-          badge: 2,
-          titleHTML: 'Active student wellness <span>surveys &amp; polls.</span>',
-          desc: 'Monitor real-time student responses from 2 active campus polls or publish new mental health check-in surveys.'
-        }
-      ]
-    };
+      <label>Select Date to Manage</label>
+      <input type="date" id="counsellor-date">
 
-    let currentPortal = 'student';
-    let activeItemId = 'home';
+      <h2>Daily Schedule &amp; Slot Manager</h2>
+      <div id="counsellor-slots-container">Select a date to view schedule.</div>
 
-    const navList = document.getElementById('navList');
-    const menuToggleBtn = document.getElementById('menuToggleBtn');
-    const navDrawer = document.getElementById('navDrawer');
-    const portalBtns = document.querySelectorAll('.portal-btn');
-    const heroTitle = document.getElementById('heroTitle');
-    const heroDesc = document.getElementById('heroDesc');
+      <h2>All Student Requests</h2>
+      <div id="counsellor-requests-container">Loading requests...</div>
+    </div>
+  </section>
 
-    // Render Menu Items
-    function renderMenu() {
-      const items = portalData[currentPortal];
-      navList.innerHTML = '';
+  <!-- Dashboard Section -->
+  <section id="dashboard" class="page-section">
+    <div class="card">
+      <h1>My Bookings</h1>
+      <label>Enter Your Email to View Appointments</label>
+      <div style="display: flex; gap: 10px;">
+        <input type="email" id="dash-email" placeholder="student@email.com">
+        <button class="submit-btn" style="margin-top:0; width: auto;" onclick="loadDashboardBookings()">Search</button>
+      </div>
+      <div id="dash-results" style="margin-top: 2rem;"></div>
+    </div>
+  </section>
 
-      items.forEach((item) => {
-        const li = document.createElement('li');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `nav-link ${item.id === activeItemId ? 'active' : ''}`;
-        btn.innerHTML = `
-          <span>${item.label}</span>
-          ${item.badge !== null ? `<span class="nav-badge">${item.badge}</span>` : ''}
-        `;
+  <!-- Polls Section -->
+  <section id="polls" class="page-section">
+    <div class="card">
+      <h1>Student Wellness Polls</h1>
+      <div id="polls-container">Loading polls...</div>
+    </div>
+  </section>
+</div>
 
-        btn.addEventListener('click', () => {
-          activeItemId = item.id;
-          heroTitle.innerHTML = item.titleHTML;
-          heroDesc.textContent = item.desc;
-          renderMenu();
-        });
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+  import { getFirestore, collection, query, where, getDocs, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
-        li.appendChild(btn);
-        navList.appendChild(li);
-      });
-    }
-
-    // Toggle Menu Open/Close
-    menuToggleBtn.addEventListener('click', () => {
-      const isCollapsed = navDrawer.classList.toggle('collapsed');
-      menuToggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
-    });
-
-    // Switch Between Student Portal & Counsellor Dashboard
-    portalBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selectedPortal = btn.dataset.portal;
-        if (selectedPortal === currentPortal) return;
-
-        currentPortal = selectedPortal;
-        portalBtns.forEach((b) => {
-          const isActive = b.dataset.portal === currentPortal;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-selected', String(isActive));
-        });
-
-        // Set first item of the selected portal as active
-        const firstItem = portalData[currentPortal][0];
-        activeItemId = firstItem.id;
-        heroTitle.innerHTML = firstItem.titleHTML;
-        heroDesc.textContent = firstItem.desc;
-
-        // Ensure menu opens when switching portals
-        navDrawer.classList.remove('collapsed');
-        menuToggleBtn.setAttribute('aria-expanded', 'true');
-
-        renderMenu();
-      });
-    });
-
-    // Initial render
-    renderMenu();
-  </script>
-</body>
-</html>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXft
