@@ -2,419 +2,220 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Counsellor Portal - KES Counselling (MindSpace)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Counsellors — KES MindSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #b5838d;
-      --primary-dark: #9a6872;
-      --bg: #fcf8f8;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --muted: #6c757d;
-      --border: #e5dce0;
-      --green: #28a745;
-      --red: #dc3545;
-      --amber: #e67700;
+      --bg-page: #f8f7fc;
+      --surface: #ffffff;
+      --text-main: #1b1729;
+      --text-muted: #58526e;
+      --primary: #7426b8;
+      --primary-pink: #b31b76;
+      --grad-primary: linear-gradient(135deg, #7426b8 0%, #b31b76 100%);
+      --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
+      --pill-purple-bg: #f3e8ff;
+      --pill-purple-text: #7426b8;
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-text: #be185d;
+      --pill-blue-bg: #e0f2fe;
+      --pill-blue-text: #0369a1;
+      --border-soft: #ece8f5;
+      --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
+
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
     }
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 10px;
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .nav-bar a {
-      text-decoration: none;
-      color: var(--primary-dark);
-      font-weight: 600;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.12rem;
     }
-    h1 {
-      color: var(--primary);
-      text-align: center;
-      margin: 8px 0 18px;
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--grad-primary);
+      display: grid; place-items: center; color: #fff; font-weight: 800;
     }
-    .counsellor-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+    .brand span em { font-style: normal; color: var(--primary-pink); }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .menu-toggle {
+      display: none; background: var(--pill-purple-bg); color: var(--primary);
+      border: none; border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer;
     }
-    .tab-btn {
-      padding: 14px;
-      border: 2px solid var(--primary);
-      background: #fff;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 1rem;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-    .controls-card, .appointment-card, .slot-row {
-      background: var(--card);
-      padding: 18px;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-      margin-bottom: 14px;
-    }
-    .controls-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      align-items: end;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.9rem;
-    }
-    input[type="date"], select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .section-title {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      margin: 22px 0 10px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 6px;
-    }
-    .slot-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 18px;
-    }
-    .slot-time {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .badge-free { background: #e6fcf5; color: #0ca678; }
-    .badge-booked { background: #fff3bf; color: #d9480f; }
-    .badge-confirmed { background: #d3f9d8; color: #2b8a3e; }
-    .badge-blocked { background: #f1f3f5; color: #495057; }
+
     .btn {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--radius-pill); font-family: inherit;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none;
+      text-decoration: none; transition: transform 0.15s ease;
     }
-    .btn-accept { background-color: var(--green); color: white; margin-right: 6px; }
-    .btn-decline { background-color: var(--red); color: white; }
-    .btn-block { background-color: #495057; color: white; }
-    .btn-unblock { background-color: var(--primary); color: white; }
-    .sunday-banner {
-      background: #fff5f5;
-      color: #c92a2a;
-      padding: 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      text-align: center;
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
+    .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 700;
     }
-    @media (max-width: 600px) {
-      .controls-grid {
-        grid-template-columns: 1fr;
+    .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+    .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+    .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+
+    .container { max-width: 1060px; margin: 0 auto; padding: 24px 16px 64px; }
+    .banner {
+      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 24px 20px;
+      border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 24px;
+    }
+    .banner h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-top: 8px; }
+    .banner h1 span { color: var(--primary-pink); }
+    .banner p { color: var(--text-muted); margin-top: 6px; font-size: 0.95rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .coun-top { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 58px; height: 58px; border-radius: 50%; background: var(--grad-hero);
+      color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 1.2rem;
+      border: 2px solid #e9d5ff; flex-shrink: 0;
+    }
+    .card h2 { font-size: 1.25rem; font-weight: 800; }
+    .card p { color: var(--text-muted); font-size: 0.93rem; }
+    .slot-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none; position: absolute; top: 66px; left: 14px; right: 14px;
+        background: #fff; flex-direction: column; padding: 16px; border-radius: 20px;
+        box-shadow: 0 16px 35px rgba(0,0,0,0.12); border: 1px solid var(--border-soft);
       }
-      .slot-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
     }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <div class="nav-bar">
-    <a href="index.html">&larr; Home</a>
-    <a href="book.html">Student Booking Page</a>
-  </div>
-
-  <h1>Counsellor Calendar &amp; Portal</h1>
-
-  <!-- Independent Counsellor Switcher -->
-  <div class="counsellor-tabs">
-    <button type="button" class="tab-btn active" data-counsellor="Vainavi Ma'am">Vainavi Ma'am Calendar</button>
-    <button type="button" class="tab-btn" data-counsellor="Kinnari Ma'am">Kinnari Ma'am Calendar</button>
-  </div>
-
-  <!-- Date Filter for Daily Hourly Calendar -->
-  <div class="controls-card">
-    <div class="controls-grid">
-      <div>
-        <label for="calendar-date">Select Calendar Date (Mon – Sat)</label>
-        <input type="date" id="calendar-date" />
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">K</div>
+        <span>KES <em>MindSpace</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" onclick="closeMobileMenu()">Home</a>
+        <a href="about.html" onclick="closeMobileMenu()">About Us</a>
+        <a href="counsellor.html" class="active" onclick="closeMobileMenu()">Counsellors</a>
+        <a href="book.html" onclick="closeMobileMenu()">Book Session</a>
+        <a href="resources.html" onclick="closeMobileMenu()">Resources</a>
+        <a href="dashboard.html" onclick="closeMobileMenu()">Dashboard</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
       </div>
-      <div>
-        <label>Working Hours</label>
-        <div style="padding: 10px 0; font-weight: 600; color: var(--muted);">
-          10:00 AM – 5:00 PM (7 Hourly Slots | Sun Closed)
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner">
+      <span class="badge badge-purple">Verified KES Shroff College Staff</span>
+      <h1>Meet Our <span>Counsellors</span></h1>
+      <p>Both counsellors maintain independent schedules from Monday to Saturday, 10:00 AM to 5:00 PM, with one-hour sessions.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div>
+          <div class="coun-top">
+            <div class="avatar">VK</div>
+            <div>
+              <span class="badge badge-purple">Counsellor &amp; Supervisor</span>
+              <h2 style="margin-top:4px;">Vainavi Kumta Ma’am</h2>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Supports students with emotional well-being, academic and exam stress, personal transitions, and confidential one-on-one or group counselling.
+          </p>
+          <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
+          <div class="slot-tags">
+            <span class="badge badge-blue">10–11 AM</span>
+            <span class="badge badge-blue">11–12 PM</span>
+            <span class="badge badge-blue">12–1 PM</span>
+            <span class="badge badge-blue">1–2 PM</span>
+            <span class="badge badge-blue">2–3 PM</span>
+            <span class="badge badge-blue">3–4 PM</span>
+            <span class="badge badge-blue">4–5 PM</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="book.html?counsellor=Vainavi%20Kumta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Vainavi Ma’am</a>
+          <a href="dashboard.html" class="btn btn-soft btn-sm">Staff Login</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="coun-top">
+            <div class="avatar">KM</div>
+            <div>
+              <span class="badge badge-pink">Verified Counsellor</span>
+              <h2 style="margin-top:4px;">Kinnari Mehta Ma’am</h2>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Helps students build self-confidence, healthy daily routines, peer communication skills, and stress resilience through individual and group sessions.
+          </p>
+          <p style="margin-top:10px; font-size:0.86rem;"><strong>Schedule:</strong> Monday – Saturday (10:00 AM – 5:00 PM)</p>
+          <div class="slot-tags">
+            <span class="badge badge-blue">10–11 AM</span>
+            <span class="badge badge-blue">11–12 PM</span>
+            <span class="badge badge-blue">12–1 PM</span>
+            <span class="badge badge-blue">1–2 PM</span>
+            <span class="badge badge-blue">2–3 PM</span>
+            <span class="badge badge-blue">3–4 PM</span>
+            <span class="badge badge-blue">4–5 PM</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="book.html?counsellor=Kinnari%20Mehta%20Ma%E2%80%99am" class="btn btn-primary btn-sm">Book with Kinnari Ma’am</a>
+          <a href="dashboard.html" class="btn btn-soft btn-sm">Staff Login</a>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <!-- Daily 7-Slot Schedule Manager -->
-  <h2 class="section-title" id="daily-heading">Daily Schedule</h2>
-  <div id="daily-schedule-list">Loading calendar...</div>
-
-  <!-- All Upcoming Appointments for Selected Counsellor -->
-  <h2 class="section-title" id="all-appointments-heading">All Appointments</h2>
-  <div id="appointment-list">Loading appointments...</div>
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    query,
-    where,
-    getDocs,
-    doc,
-    setDoc,
-    deleteDoc,
-    updateDoc
-  } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXftUrDPTxT4YFYo",
-    authDomain: "student-counselling-c6395.firebaseapp.com",
-    projectId: "student-counselling-c6395",
-    storageBucket: "student-counselling-c6395.appspot.com",
-    messagingSenderId: "95930424300",
-    appId: "1:95930424300:web:e4161f9857aa39b6b797b9",
-    measurementId: "G-NYPXX2PXC9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  const HOURLY_SLOTS = [
-    "10:00 AM - 11:00 AM",
-    "11:00 AM - 12:00 PM",
-    "12:00 PM - 01:00 PM",
-    "01:00 PM - 02:00 PM",
-    "02:00 PM - 03:00 PM",
-    "03:00 PM - 04:00 PM",
-    "04:00 PM - 05:00 PM"
-  ];
-
-  let activeCounsellor = "Vainavi Ma'am";
-
-  const tabButtons = document.querySelectorAll(".tab-btn");
-  const calendarDateInput = document.getElementById("calendar-date");
-  const dailyScheduleList = document.getElementById("daily-schedule-list");
-  const appointmentList = document.getElementById("appointment-list");
-  const dailyHeading = document.getElementById("daily-heading");
-  const allAppointmentsHeading = document.getElementById("all-appointments-heading");
-
-  // Default to today (or Monday if today is Sunday)
-  const today = new Date();
-  if (today.getDay() === 0) {
-    today.setDate(today.getDate() + 1);
-  }
-  calendarDateInput.value = today.toISOString().split("T")[0];
-
-  function getAliases(name) {
-    return name === "Kinnari Ma'am"
-      ? ["Kinnari Ma'am", "Kinnari ma'am", "Kinnari Mehta"]
-      : ["Vainavi Ma'am", "Vainavi ma'am", "Vainavi Kumta"];
-  }
-
-  function isSunday(dateStr) {
-    const [y, m, d] = dateStr.split("-").map(Number);
-    return new Date(y, m - 1, d).getDay() === 0;
-  }
-
-  async function refreshPortal() {
-    const selectedDate = calendarDateInput.value;
-    dailyHeading.textContent = `${activeCounsellor} — Schedule for ${selectedDate}`;
-    allAppointmentsHeading.textContent = `${activeCounsellor} — All Student Bookings`;
-
-    dailyScheduleList.innerHTML = "<p>Loading schedule...</p>";
-    appointmentList.innerHTML = "<p>Loading appointments...</p>";
-
-    try {
-      const q = query(
-        collection(db, "bookings"),
-        where("counselor", "in", getAliases(activeCounsellor))
-      );
-      const snapshot = await getDocs(q);
-
-      const allDocs = [];
-      snapshot.forEach((docSnap) => {
-        allDocs.push({ id: docSnap.id, ...docSnap.data() });
-      });
-
-      // 1. Render Daily 7-Slot Calendar View
-      if (isSunday(selectedDate)) {
-        dailyScheduleList.innerHTML = `<div class="sunday-banner">Sunday is unavailable by default. Please select Monday to Saturday.</div>`;
-      } else {
-        dailyScheduleList.innerHTML = "";
-        const dayBookings = allDocs.filter(
-          (item) => item.bookingDate === selectedDate && item.status !== "declined" && item.status !== "cancelled"
-        );
-
-        HOURLY_SLOTS.forEach((slot) => {
-          const match = dayBookings.find((b) => b.timeSlot === slot || b.bookingTime === slot);
-          const row = document.createElement("div");
-          row.className = "slot-row";
-
-          if (!match) {
-            row.innerHTML = `
-              <div>
-                <div class="slot-time">${slot}</div>
-                <span class="badge badge-free">Available</span>
-              </div>
-              <div>
-                <button class="btn btn-block" onclick="toggleBlockSlot('${selectedDate}', '${slot}', true)">Block Slot</button>
-              </div>
-            `;
-          } else if (match.status === "blocked") {
-            row.innerHTML = `
-              <div>
-                <div class="slot-time">${slot}</div>
-                <span class="badge badge-blocked">Blocked by Counsellor</span>
-              </div>
-              <div>
-                <button class="btn btn-unblock" onclick="toggleBlockSlot('${selectedDate}', '${slot}', false, '${match.id}')">Unblock Slot</button>
-              </div>
-            `;
-          } else {
-            const badgeClass = match.status === "confirmed" ? "badge-confirmed" : "badge-booked";
-            row.innerHTML = `
-              <div>
-                <div class="slot-time">${slot}</div>
-                <div style="margin: 4px 0;"><strong>Student:</strong> ${match.studentName || "N/A"} (${match.studentEmail || "N/A"})</div>
-                <span class="badge ${badgeClass}">${match.status || "pending"}</span>
-              </div>
-              <div>
-                ${match.status !== "confirmed" ? `<button class="btn btn-accept" onclick="updateStatus('${match.id}', 'confirmed')">Accept</button>` : ""}
-                <button class="btn btn-decline" onclick="updateStatus('${match.id}', 'declined')">Decline / Free Slot</button>
-              </div>
-            `;
-          }
-
-          dailyScheduleList.appendChild(row);
-        });
-      }
-
-      // 2. Render All Student Appointments (excluding manual counsellor blocks)
-      const studentBookings = allDocs.filter((item) => item.status !== "blocked");
-      appointmentList.innerHTML = "";
-
-      if (studentBookings.length === 0) {
-        appointmentList.innerHTML = `<p>No student appointments found for ${activeCounsellor}.</p>`;
-        return;
-      }
-
-      studentBookings.forEach((session) => {
-        const card = document.createElement("div");
-        card.className = "appointment-card";
-        card.innerHTML = `
-          <h3 style="margin-top:0;">Student: ${session.studentName || "N/A"}</h3>
-          <p><strong>Counsellor:</strong> ${session.counselor || activeCounsellor}</p>
-          <p><strong>Email:</strong> ${session.studentEmail || "N/A"}</p>
-          <p><strong>Date &amp; Slot:</strong> ${session.bookingTime || `${session.bookingDate || ""} ${session.timeSlot || ""}`}</p>
-          <p><strong>Status:</strong> <span id="status-${session.id}">${session.status || "pending"}</span></p>
-          <p><strong>Notes:</strong> ${session.notes || "None"}</p>
-          <div>
-            <button class="btn btn-accept" onclick="updateStatus('${session.id}', 'confirmed')">Accept</button>
-            <button class="btn btn-decline" onclick="updateStatus('${session.id}', 'declined')">Decline</button>
-          </div>
-        `;
-        appointmentList.appendChild(card);
-      });
-    } catch (error) {
-      console.error("Error loading counsellor portal:", error);
-      dailyScheduleList.innerHTML = "<p>Error loading schedule. Please check your connection.</p>";
-      appointmentList.innerHTML = "<p>Error loading appointments.</p>";
-    }
-  }
-
-  window.updateStatus = async (docId, newStatus) => {
-    try {
-      const docRef = doc(db, "bookings", docId);
-      await updateDoc(docRef, { status: newStatus });
-      alert(`Appointment marked as ${newStatus}.`);
-      await refreshPortal();
-    } catch (error) {
-      console.error("Error updating status:", error);
-      alert("Failed to update status.");
-    }
-  };
-
-  window.toggleBlockSlot = async (dateStr, slot, shouldBlock, existingDocId = null) => {
-    try {
-      if (shouldBlock) {
-        const cleanCounsellor = activeCounsellor.toLowerCase().replace(/[^a-z0-9]/g, "");
-        const cleanSlot = slot.toLowerCase().replace(/[^a-z0-9]/g, "");
-        const lockId = `${cleanCounsellor}_${dateStr}_${cleanSlot}`;
-
-        await setDoc(doc(db, "bookings", lockId), {
-          counselor: activeCounsellor,
-          bookingDate: dateStr,
-          timeSlot: slot,
-          bookingTime: `${dateStr} | ${slot}`,
-          studentName: "Blocked by Counsellor",
-          status: "blocked"
-        });
-      } else if (existingDocId) {
-        await deleteDoc(doc(db, "bookings", existingDocId));
-      }
-      await refreshPortal();
-    } catch (error) {
-      console.error("Error toggling slot availability:", error);
-      alert("Could not update slot availability.");
-    }
-  };
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCounsellor = btn.dataset.counsellor;
-      refreshPortal();
-    });
-  });
-
-  calendarDateInput.addEventListener("change", refreshPortal);
-
-  refreshPortal();
-</script>
+  <script>
+    function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
+    function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
+  </script>
 </body>
 </html>
