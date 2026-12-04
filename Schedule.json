@@ -1,35 +1,75 @@
 {
+  "platform": "KES MindSpace",
+  "college": "KES Shroff College",
+  "workingDays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "workingHours": {
+    "start": "10:00 AM",
+    "end": "05:00 PM",
+    "sessionDurationMinutes": 60
+  },
+  "timeSlots": [
+    "10:00 AM – 11:00 AM",
+    "11:00 AM – 12:00 PM",
+    "12:00 PM – 01:00 PM",
+    "01:00 PM – 02:00 PM",
+    "02:00 PM – 03:00 PM",
+    "03:00 PM – 04:00 PM",
+    "04:00 PM – 05:00 PM"
+  ],
   "counsellors": [
     {
       "id": "vainavi-kumta",
-      "name": "Vainavi Ma'am",
-      "fullName": "Vainavi Kumta",
+      "name": "Vainavi Kumta Ma’am",
+      "shortCode": "VK",
+      "email": "vainavi@kes.edu.in",
       "role": "Counsellor & Project Supervisor",
-      "workingDays": [1, 2, 3, 4, 5, 6],
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "slots": [
-        "10:00 AM - 11:00 AM",
-        "11:00 AM - 12:00 PM",
-        "12:00 PM - 01:00 PM",
-        "01:00 PM - 02:00 PM",
-        "02:00 PM - 03:00 PM",
-        "03:00 PM - 04:00 PM",
-        "04:00 PM - 05:00 PM"
+        "10:00 AM – 11:00 AM",
+        "11:00 AM – 12:00 PM",
+        "12:00 PM – 01:00 PM",
+        "01:00 PM – 02:00 PM",
+        "02:00 PM – 03:00 PM",
+        "03:00 PM – 04:00 PM",
+        "04:00 PM – 05:00 PM"
       ]
     },
     {
       "id": "kinnari-mehta",
-      "name": "Kinnari Ma'am",
-      "fullName": "Kinnari Mehta",
-      "role": "Authorized Counsellor",
-      "workingDays": [1, 2, 3, 4, 5, 6],
+      "name": "Kinnari Mehta Ma’am",
+      "shortCode": "KM",
+      "email": "kinnari@kes.edu.in",
+      "role": "Counsellor",
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
       "slots": [
-        "10:00 AM - 11:00 AM",
-        "11:00 AM - 12:00 PM",
-        "12:00 PM - 01:00 PM",
-        "01:00 PM - 02:00 PM",
-        "02:00 PM - 03:00 PM",
-        "03:00 PM - 04:00 PM",
-        "04:00 PM - 05:00 PM"
+        "10:00 AM – 11:00 AM",
+        "11:00 AM – 12:00 PM",
+        "12:00 PM – 01:00 PM",
+        "01:00 PM – 02:00 PM",
+        "02:00 PM – 03:00 PM",
+        "03:00 PM – 04:00 PM",
+        "04:00 PM – 05:00 PM"
       ]
     }
   ]
