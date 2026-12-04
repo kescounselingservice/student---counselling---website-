@@ -1,217 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MindSpace - KES Counselling & Support</title>
-  <style>
-    :root {
-      --primary: #b5838d;
-      --primary-dark: #9a6872;
-      --bg: #fcf8f8;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --muted: #6c757d;
-      --border: #e5dce0;
-      --green: #28a745;
-      --red: #dc3545;
-      --booked-bg: #f1f3f5;
-      --booked-text: #adb5bd;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-    }
-    header {
-      background: var(--card);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
-    nav button {
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0.5rem 1rem;
-      transition: color 0.3s;
-    }
-    nav button:hover, nav button.active { color: var(--primary); }
-    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-    .card {
-      background: var(--card);
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-      margin-bottom: 2rem;
-    }
-    h1, h2 { color: var(--primary); }
-    label { display: block; margin-top: 1rem; font-weight: 600; }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.8rem;
-      margin-top: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
-    }
-    button.submit-btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 1rem 2rem;
-      font-size: 1.1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 1.5rem;
-      width: 100%;
-    }
-    button.submit-btn:hover { background: var(--primary-dark); }
-    .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 1rem; }
-    .slot-btn {
-      padding: 1rem;
-      border: 1px solid var(--primary);
-      background: white;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .slot-btn.selected { background: var(--primary); color: white; }
-    .slot-btn:disabled { background: var(--booked-bg); color: var(--booked-text); border-color: var(--booked-text); cursor: not-allowed; }
-    .tab-group { display: flex; gap: 10px; margin-bottom: 1.5rem; }
-    .tab-btn { flex: 1; padding: 1rem; border: 1px solid var(--primary); background: white; font-weight: bold; cursor: pointer; border-radius: 6px; }
-    .tab-btn.active { background: var(--primary); color: white; }
-    .appointment-card { background: white; border-left: 5px solid var(--primary); padding: 1rem; margin-bottom: 1rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.8rem; font-weight: bold; }
-    .status-pending { background: #fff3bf; color: #856404; }
-    .status-confirmed { background: #d4edda; color: #155724; }
-    .status-declined { background: #f8d7da; color: #721c24; }
-    .status-blocked { background: #e2e3e5; color: #383d41; }
-    .action-btn { padding: 0.5rem 1rem; border: none; border-radius: 4px; color: white; cursor: pointer; margin-right: 0.5rem; }
-    .btn-success { background: var(--green); }
-    .btn-danger { background: var(--red); }
-    .poll-option { border: 1px solid var(--border); padding: 1rem; margin-bottom: 0.5rem; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; }
-    .poll-option:hover { background: #fafafa; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KES MindSpace Counselling Platform</title>
+    <style>
+        /* Paste all your CSS styles here */
+        body { font-family: sans-serif; background-color: #fcf6fc; margin: 0; padding: 0; }
+        .header { background: linear-gradient(135deg, #fff, #f3e5f5); padding: 20px; text-align: center; }
+        .hero { padding: 40px 20px; text-align: center; }
+        .btn { background: #7b1fa2; color: white; padding: 10px 20px; border: none; border-radius: 20px; cursor: pointer; }
+        .section { padding: 40px 20px; }
+        .poll-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .poll-option { background: #f3e5f5; margin: 10px 0; padding: 10px; border-radius: 10px; }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">MindSpace</div>
-  <nav>
-    <button class="nav-link active" onclick="switchPage('home', this)">Home</button>
-    <button class="nav-link" onclick="switchPage('book', this)">Book a Session</button>
-    <button class="nav-link" onclick="switchPage('counsellor', this)">Counsellor Portal</button>
-    <button class="nav-link" onclick="switchPage('dashboard', this)">My Bookings</button>
-    <button class="nav-link" onclick="switchPage('polls', this)">Student Polls</button>
-  </nav>
-</header>
-
-<div class="container">
-  <!-- Home Section -->
-  <section id="home" class="page-section active">
-    <div class="card">
-      <h1>Welcome to MindSpace</h1>
-      <p>Your safe and confidential space for student counselling at KES Shroff College. Connect with our dedicated counsellors to support your well-being.</p>
-      <h3>Available Counsellors</h3>
-      <ul>
-        <li><strong>Vainavi Ma'am</strong> - Counsellor &amp; Project Supervisor</li>
-        <li><strong>Kinnari Ma'am</strong> - Authorized Counsellor</li>
-      </ul>
-      <button class="submit-btn" onclick="switchPage('book')">Book Your Session Now</button>
+    <div class="header">
+        <h1>KES MindSpace Counselling Platform</h1>
     </div>
-  </section>
 
-  <!-- Booking Section -->
-  <section id="book" class="page-section">
-    <div class="card">
-      <h1>Book a Counselling Session</h1>
-      <form id="booking-form">
-        <label>Select Counsellor</label>
-        <select id="book-counsellor" required>
-          <option value="Vainavi Ma'am">Vainavi Ma'am</option>
-          <option value="Kinnari Ma'am">Kinnari Ma'am</option>
-        </select>
-
-        <label>Select Date (Monday - Saturday)</label>
-        <input type="date" id="book-date" required>
-
-        <label>Select 1-Hour Time Slot</label>
-        <div id="slots-container" class="slots-grid">Select a date to load slots.</div>
-
-        <label>Full Name</label>
-        <input type="text" id="student-name" required>
-
-        <label>College Email</label>
-        <input type="email" id="student-email" required>
-
-        <label>Notes / Reason for Visit (Optional)</label>
-        <textarea id="session-notes" rows="3"></textarea>
-
-        <button type="submit" id="book-submit" class="submit-btn" disabled>Confirm Booking</button>
-      </form>
+    <div class="hero">
+        <h2>A calm space to talk, reflect, and feel supported.</h2>
+        <p>MindSpace is a student-friendly counselling booking platform...</p>
+        <button class="btn" onclick="bookSession()">Book a Session</button>
     </div>
-  </section>
 
-  <!-- Counsellor Portal Section -->
-  <section id="counsellor" class="page-section">
-    <div class="card">
-      <h1>Counsellor Portal</h1>
-      <div class="tab-group">
-        <button class="tab-btn active" onclick="switchCounsellor(this, 'Vainavi Ma\'am')">Vainavi Ma'am</button>
-        <button class="tab-btn" onclick="switchCounsellor(this, 'Kinnari Ma\'am')">Kinnari Ma'am</button>
-      </div>
-
-      <label>Select Date to Manage</label>
-      <input type="date" id="counsellor-date">
-
-      <h2>Daily Schedule &amp; Slot Manager</h2>
-      <div id="counsellor-slots-container">Select a date to view schedule.</div>
-
-      <h2>All Student Requests</h2>
-      <div id="counsellor-requests-container">Loading requests...</div>
+    <div class="section">
+        <h2>How MindSpace supports you</h2>
+        <div class="poll-card">
+            <h3>Individual Counselling</h3>
+            <p>Personal guidance, academic stress management...</p>
+        </div>
     </div>
-  </section>
 
-  <!-- Dashboard Section -->
-  <section id="dashboard" class="page-section">
-    <div class="card">
-      <h1>My Bookings</h1>
-      <label>Enter Your Email to View Appointments</label>
-      <div style="display: flex; gap: 10px;">
-        <input type="email" id="dash-email" placeholder="student@email.com">
-        <button class="submit-btn" style="margin-top:0; width: auto;" onclick="loadDashboardBookings()">Search</button>
-      </div>
-      <div id="dash-results" style="margin-top: 2rem;"></div>
+    <div class="section">
+        <h2>Student Voice Polls</h2>
+        <div class="poll-card" id="poll-1">
+            <h3 id="poll-question">Which Group Counselling topic would support you most this month?</h3>
+            <div id="poll-options-container">
+                <!-- Poll options will be inserted here by JavaScript -->
+            </div>
+            <p>Total responses: <span id="total-votes">0</span></p>
+            <button class="btn" onclick="vote(0)">Vote for Option 1</button>
+        </div>
     </div>
-  </section>
 
-  <!-- Polls Section -->
-  <section id="polls" class="page-section">
-    <div class="card">
-      <h1>Student Wellness Polls</h1>
-      <div id="polls-container">Loading polls...</div>
-    </div>
-  </section>
-</div>
+    <script>
+        // Initial poll data simulating a database
+        let pollData = {
+            question: "Which Group Counselling topic would support you most this month?",
+            options: [
+                { text: "Managing Academic & Exam Pressure", votes: 14 },
+                { text: "Social Confidence & Public Speaking", votes: 11 },
+                { text: "Healthy Daily Routines & Focus", votes: 9 },
+                { text: "Positive Peer Communication", votes: 6 }
+            ]
+        };
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-  import { getFirestore, collection, query, where, getDocs, doc, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+        function renderPoll() {
+            const container = document.getElementById('poll-options-container');
+            container.innerHTML = '';
+            const totalVotes = pollData.options.reduce((sum, opt) => sum + opt.votes, 0);
+            document.getElementById('total-votes').innerText = totalVotes;
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXft
+            pollData.options.forEach((option, index) => {
+                const percentage = totalVotes > 0 ? Math.round((option.votes / totalVotes) * 100) : 0;
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'poll-option';
+                optionDiv.innerHTML = `
+                    <div>${option.text} - ${percentage}%</div>
+                    <div style="background: #e1bee7; width: 100%; border-radius: 5px; margin-top: 5px;">
+                        <div style="background: #7b1fa2; width: ${percentage}%; height: 10px; border-radius: 5px;"></div>
+                    </div>
+                `;
+                container.appendChild(optionDiv);
+            });
+        }
+
+        function vote(optionIndex) {
+            pollData.options[optionIndex].votes++;
+            renderPoll();
+        }
+
+        function bookSession() {
+            alert("Redirecting to booking system...");
+        }
+
+        // Render the poll on load
+        window.onload = renderPoll;
+    </script>
+</body>
+</html>
