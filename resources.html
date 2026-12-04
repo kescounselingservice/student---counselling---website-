@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Well-being Resources — KES MindSpace</title>
+  <title>Resources — KES MindSpace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,18 +13,18 @@
       --bg-page: #f8f7fc;
       --surface: #ffffff;
       --text-main: #1b1729;
-      --text-muted: #58526e;
+      --text-muted: #6c6680;
       --primary: #7426b8;
       --primary-pink: #b31b76;
-      --grad-primary: linear-gradient(135deg, #7426b8 0%, #b31b76 100%);
+      --grad-primary: linear-gradient(135deg, #6d28d9 0%, #8b2094 55%, #b31b76 100%);
       --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
-      --pill-purple-bg: #f3e8ff;
+      --pill-purple-bg: #f1ebfa;
       --pill-purple-text: #7426b8;
       --pill-pink-bg: #fce7f3;
       --pill-pink-text: #be185d;
-      --pill-blue-bg: #e0f2fe;
-      --pill-blue-text: #0369a1;
-      --border-soft: #ece8f5;
+      --pill-blue-bg: #e2f2fc;
+      --pill-blue-text: #3b82b6;
+      --border-soft: #e6e0f2;
       --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
       --radius-xl: 28px;
       --radius-lg: 22px;
@@ -36,18 +36,18 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
     header {
       position: sticky; top: 0; z-index: 90;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
     .nav-wrap {
-      max-width: 1120px; margin: 0 auto; padding: 14px 18px;
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand {
@@ -55,29 +55,46 @@
       text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.12rem;
     }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--grad-primary);
-      display: grid; place-items: center; color: #fff; font-weight: 800;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #fce7f3; color: var(--primary-pink);
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .brand span em { font-style: normal; color: var(--primary-pink); }
-    .nav-links { display: flex; align-items: center; gap: 18px; }
-    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
-    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--text-muted);
+      font-weight: 700; font-size: 0.88rem;
+      padding: 9px 14px; border-radius: var(--radius-pill);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-links a:hover { background: #f5f0fc; color: var(--primary); }
+    .nav-links a.active {
+      background: var(--grad-primary); color: #ffffff;
+      box-shadow: 0 6px 16px rgba(116, 38, 184, 0.24);
+    }
+    .nav-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .menu-toggle {
-      display: none; background: var(--pill-purple-bg); color: var(--primary);
-      border: none; border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+      display: none; width: 42px; height: 42px; border-radius: 50%;
+      background: #f3ecfc; color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 11px 20px; border-radius: var(--radius-pill); font-family: inherit;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none;
       text-decoration: none; transition: transform 0.15s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
     .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
 
     .badge {
       display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
@@ -87,33 +104,41 @@
     .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
     .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
     .banner {
       background: var(--grad-hero); border-radius: var(--radius-xl); padding: 26px 22px;
       border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 24px;
     }
-    .banner h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 800; margin-top: 8px; }
+    .banner h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 800; margin-top: 8px; }
     .banner h1 span { color: var(--primary-pink); }
-    .banner p { color: var(--text-muted); margin-top: 8px; font-size: 0.96rem; max-width: 720px; }
+    .banner p { color: var(--text-muted); margin-top: 8px; max-width: 680px; }
 
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .card {
-      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      background: var(--surface); border-radius: var(--radius-lg); padding: 22px;
       box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
       display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .card h2 { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
-    .card p { color: var(--text-muted); font-size: 0.93rem; }
+    .card h3 { font-size: 1.16rem; font-weight: 800; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
     .card ul { padding-left: 18px; color: var(--text-muted); font-size: 0.9rem; margin-top: 8px; }
     .card li { margin-bottom: 6px; }
 
-    @media (max-width: 780px) {
+    footer {
+      text-align: center; padding: 24px 16px; color: var(--text-muted);
+      font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
+    }
+
+    @media (max-width: 860px) {
       .nav-links {
-        display: none; position: absolute; top: 66px; left: 14px; right: 14px;
-        background: #fff; flex-direction: column; padding: 16px; border-radius: 20px;
-        box-shadow: 0 16px 35px rgba(0,0,0,0.12); border: 1px solid var(--border-soft);
+        display: none; position: absolute; top: 68px; left: 14px; right: 14px;
+        background: #ffffff; flex-direction: column; align-items: stretch;
+        padding: 14px; border-radius: 24px;
+        box-shadow: 0 18px 40px rgba(27, 23, 41, 0.14);
+        border: 1px solid var(--border-soft);
       }
       .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 16px; font-size: 0.94rem; }
       .menu-toggle { display: inline-flex; }
     }
   </style>
@@ -122,78 +147,111 @@
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="brand">
-        <div class="brand-icon">K</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
+          </svg>
+        </div>
         <span>KES <em>MindSpace</em></span>
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" onclick="closeMobileMenu()">Home</a>
-        <a href="about.html" onclick="closeMobileMenu()">About Us</a>
-        <a href="counsellor.html" onclick="closeMobileMenu()">Counsellors</a>
-        <a href="book.html" onclick="closeMobileMenu()">Book Session</a>
-        <a href="resources.html" class="active" onclick="closeMobileMenu()">Resources</a>
-        <a href="dashboard.html" onclick="closeMobileMenu()">Dashboard</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="about.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>About Us</span>
+        </a>
+        <a href="counsellor.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Counsellors</span>
+        </a>
+        <a href="book.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Book Session</span>
+        </a>
+        <a href="resources.html" class="active" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Resources</span>
+        </a>
+        <a href="dashboard.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
       </nav>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <a href="book.html" class="btn btn-primary btn-sm">Book Session</a>
-        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm" id="navPortalBtn">Portal Login</a>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="banner">
-      <span class="badge badge-blue">Self-Care &amp; Student Guides</span>
-      <h1>Student Well-being <span>Resources</span></h1>
-      <p>
-        Practical everyday habits to support focus, emotional balance, and confidence alongside one-on-one or group counselling at KES Shroff College.
-      </p>
-    </div>
+    <section class="banner">
+      <span class="badge badge-purple">Student Self-Care &amp; Guides</span>
+      <h1>Practical <span>Wellness Resources</span></h1>
+      <p>Quick reset habits for exam stress, focus blocks, and everyday campus life between counselling sessions.</p>
+    </section>
 
-    <div class="cards-grid">
+    <section class="cards-grid">
       <div class="card">
         <div>
-          <span class="badge badge-purple">Academics</span>
-          <h2>Managing Exam &amp; Study Pressure</h2>
+          <span class="badge badge-purple">Exam &amp; Study</span>
+          <h3 style="margin-top:10px;">Calm Study Blocks</h3>
           <ul>
-            <li>Break study targets into focused 40–50 minute blocks with short breaks.</li>
-            <li>Prioritise high-weightage topics first instead of cramming everything at once.</li>
-            <li>Protect regular sleep so memory and concentration stay sharp.</li>
+            <li>Study in 45-minute focused blocks with a 10-minute screen break.</li>
+            <li>Write down tomorrow's top two study topics before closing books.</li>
+            <li>Avoid comparing pace with classmates during revision weeks.</li>
           </ul>
         </div>
-        <div><a href="book.html?type=Individual%20Counselling" class="btn btn-soft btn-sm">Talk to a Counsellor</a></div>
+        <a href="book.html" class="btn btn-soft btn-sm">Talk Through Study Stress</a>
       </div>
 
       <div class="card">
         <div>
-          <span class="badge badge-pink">Confidence</span>
-          <h2>Social &amp; Speaking Comfort</h2>
+          <span class="badge badge-pink">Emotional Reset</span>
+          <h3 style="margin-top:10px;">Quick Grounding Steps</h3>
           <ul>
-            <li>Start small—share one point in class or a peer group discussion.</li>
-            <li>Focus on being clear and genuine rather than speaking perfectly.</li>
-            <li>Join group sessions to practise communication in a supportive space.</li>
+            <li>Inhale slowly for 4 seconds, hold for 4, and exhale for 6.</li>
+            <li>Name 3 things you see, 2 you can touch, and 1 slow breath.</li>
+            <li>Reach out early when pressure builds up for several days.</li>
           </ul>
         </div>
-        <div><a href="book.html?type=Group%20Counselling" class="btn btn-soft btn-sm">Explore Group Sessions</a></div>
+        <a href="counsellor.html" class="btn btn-soft btn-sm">Meet Counsellors</a>
       </div>
 
       <div class="card">
         <div>
-          <span class="badge badge-blue">Daily Balance</span>
-          <h2>Healthy Routines &amp; Calm</h2>
+          <span class="badge badge-blue">Campus Support</span>
+          <h3 style="margin-top:10px;">KES MindSpace Hours</h3>
           <ul>
-            <li>Pair regular meals, hydration, and movement with your daily study routine.</li>
-            <li>Take a slow 2-minute breathing pause when feeling overwhelmed.</li>
-            <li>Reach out early—you do not have to carry heavy stress alone.</li>
+            <li>Available Monday – Saturday, 10:00 AM – 5:00 PM.</li>
+            <li>1-hour individual and group counselling slots.</li>
+            <li>Track your requests and vote in polls inside the dashboard.</li>
           </ul>
         </div>
-        <div><a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a></div>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">Open Dashboard</a>
       </div>
-    </div>
+    </section>
   </main>
+
+  <footer>
+    KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
+  </footer>
 
   <script>
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
+    try {
+      const u = JSON.parse(localStorage.getItem("kes_currentUser"));
+      if (u && u.name) {
+        const btn = document.getElementById("navPortalBtn");
+        btn.textContent = u.role === "counsellor" ? "Workspace" : "My Dashboard";
+      }
+    } catch {}
   </script>
 </body>
 </html>
