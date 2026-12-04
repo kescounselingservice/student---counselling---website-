@@ -3,243 +3,582 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book a Session - KES Counselling (MindSpace)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Book Counselling Session | KES MindSpace</title>
   <style>
     :root {
-      --primary: #b5838d;
-      --primary-dark: #9a6872;
-      --bg: #fcf8f8;
+      --bg: #f4f7fb;
       --card: #ffffff;
-      --text: #2b2d42;
-      --muted: #6c757d;
-      --border: #e5dce0;
-      --booked-bg: #f1f3f5;
-      --booked-text: #adb5bd;
-      --selected-bg: #b5838d;
+      --primary: #1e4e8c;
+      --primary-hover: #163b6b;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --border: #cbd5e0;
+      --booked-bg: #edf2f7;
+      --booked-text: #a0aec0;
+      --success-bg: #e6fffa;
+      --success-text: #234e52;
+      --error-bg: #fff5f5;
+      --error-text: #822727;
     }
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 16px;
-      background-color: var(--bg);
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .nav-bar {
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
       gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .nav-bar a {
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
       text-decoration: none;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 0.95rem;
     }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
     .card {
       background: var(--card);
-      padding: 22px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
       margin-bottom: 20px;
     }
-    h1 {
-      color: var(--primary);
-      margin-top: 0;
-      font-size: 1.6rem;
-      text-align: center;
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
     label {
       display: block;
       font-weight: 600;
+      font-size: 0.9rem;
       margin-bottom: 6px;
-      margin-top: 14px;
-      font-size: 0.95rem;
     }
-    input, select, textarea {
+
+    input,
+    select,
+    textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 1rem;
-      font-family: inherit;
+      font-size: 0.95rem;
       background: #fff;
+      color: var(--text);
     }
-    input:focus, select:focus, textarea:focus {
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot.open {
+      background: #fff;
+      border: 1px solid var(--primary);
+    }
+
+    .dot.selected {
+      background: var(--primary);
+    }
+
+    .dot.unavailable {
+      background: var(--booked-bg);
+      border: 1px solid var(--border);
+    }
+
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 10px;
-      margin-top: 10px;
     }
+
     .slot-btn {
-      padding: 12px 10px;
-      border: 1.5px solid var(--primary);
+      padding: 11px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
       background: #fff;
-      color: var(--text);
+      font-size: 0.86rem;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
       text-align: center;
       transition: all 0.15s ease;
     }
+
     .slot-btn:hover:not(:disabled) {
-      background: #f9eff1;
+      border-color: var(--primary);
+      color: var(--primary);
     }
+
     .slot-btn.selected {
-      background: var(--selected-bg);
+      background: var(--primary);
       color: #fff;
-      border-color: var(--selected-bg);
+      border-color: var(--primary);
     }
+
     .slot-btn:disabled {
       background: var(--booked-bg);
       color: var(--booked-text);
-      border-color: #dee2e6;
       cursor: not-allowed;
-      text-decoration: line-through;
+      border-color: #e2e8f0;
     }
-    .status-note {
-      margin-top: 10px;
-      font-size: 0.9rem;
+
+    .slot-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .helper-text {
+      font-size: 0.85rem;
       color: var(--muted);
+      margin-top: 8px;
     }
-    .status-note.error {
-      color: #c92a2a;
-      font-weight: 600;
-    }
+
     .submit-btn {
       width: 100%;
-      margin-top: 20px;
-      padding: 14px;
+      padding: 13px;
       background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 600;
       cursor: pointer;
+      margin-top: 8px;
     }
+
     .submit-btn:hover:not(:disabled) {
-      background: var(--primary-dark);
+      background: var(--primary-hover);
     }
+
     .submit-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
-    @media (max-width: 480px) {
-      .slots-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .slot-btn {
-        font-size: 0.82rem;
-        padding: 10px 6px;
-      }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #81e6d9;
+      display: block;
+    }
+
+    .alert.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #feb2b2;
+      display: block;
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="nav-bar">
-    <a href="index.html">&larr; Home</a>
-    <a href="dashboard.html">My Dashboard</a>
-    <a href="counsellor.html">Counsellor Portal</a>
-  </div>
+  <header>
+    <a href="index.html" class="logo">KES MindSpace Counselling</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="counsellor.html">Counsellors</a>
+      <a href="book.html" class="active">Book Session</a>
+      <a href="dashboard.html">Counsellor Portal</a>
+    </nav>
+  </header>
 
-  <div class="card">
-    <h1>Book a Counselling Session</h1>
-    <form id="booking-form">
-      <label for="counsellor-select">1. Select Preferred Counsellor</label>
-      <select id="counsellor-select" required>
-        <option value="">-- Choose Counsellor --</option>
-      </select>
+  <main class="container">
+    <div class="card">
+      <h1>Book a Counselling Session</h1>
+      <p class="subtitle">Monday – Saturday | 10:00 AM – 5:00 PM (1-Hour Confidential Sessions)</p>
 
-      <label for="booking-date">2. Select Date (Monday – Saturday)</label>
-      <input type="date" id="booking-date" required />
-      <div id="date-message" class="status-note"></div>
+      <div id="statusAlert" class="alert" role="alert"></div>
 
-      <label>3. Select Available 1-Hour Slot</label>
-      <div id="slots-container" class="slots-grid">
-        <div class="status-note">Select a counsellor and date to view available slots.</div>
-      </div>
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Student Full Name *</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required />
+          </div>
 
-      <label for="student-name">Your Full Name</label>
-      <input type="text" id="student-name" placeholder="Enter your full name" required />
+          <div class="form-group">
+            <label for="studentEmail">Class / Roll No. or Email *</label>
+            <input type="text" id="studentEmail" placeholder="e.g. FYJC-A 42 or email" required />
+          </div>
+        </div>
 
-      <label for="student-email">College Email / Contact Email</label>
-      <input type="email" id="student-email" placeholder="you@example.com" required />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="counsellorSelect">Select Counsellor *</label>
+            <select id="counsellorSelect" required>
+              <option value="">Loading counsellors...</option>
+            </select>
+          </div>
 
-      <label for="session-notes">Reason / Notes (Optional)</label>
-      <textarea id="session-notes" rows="3" placeholder="Briefly share what you would like to discuss..."></textarea>
+          <div class="form-group">
+            <label for="sessionDate">Select Date (Mon–Sat) *</label>
+            <input type="date" id="sessionDate" required />
+          </div>
+        </div>
 
-      <button type="submit" id="submit-btn" class="submit-btn" disabled>Confirm Booking</button>
-    </form>
-  </div>
-</div>
+        <div class="form-group">
+          <label>Available 1-Hour Slots *</label>
+          <div class="legend">
+            <span><i class="dot open"></i> Available</span>
+            <span><i class="dot selected"></i> Selected</span>
+            <span><i class="dot unavailable"></i> Booked / Unavailable</span>
+          </div>
+          <div id="slotsContainer" class="slots-grid"></div>
+          <p id="slotHelper" class="helper-text">Choose a counsellor and date to check live availability.</p>
+          <input type="hidden" id="selectedSlot" required />
+        </div>
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    query,
-    where,
-    getDocs,
-    doc,
-    runTransaction,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+        <div class="form-group">
+          <label for="sessionNotes">Reason / Notes (Optional)</label>
+          <textarea id="sessionNotes" rows="3" placeholder="Anything you would like your counsellor to know beforehand..."></textarea>
+        </div>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAv1P2UDZBStqCISPTSXftUrDPTxT4YFYo",
-    authDomain: "student-counselling-c6395.firebaseapp.com",
-    projectId: "student-counselling-c6395",
-    storageBucket: "student-counselling-c6395.appspot.com",
-    messagingSenderId: "95930424300",
-    appId: "1:95930424300:web:e4161f9857aa39b6b797b9",
-    measurementId: "G-NYPXX2PXC9"
-  };
+        <button type="submit" id="submitBtn" class="submit-btn">Confirm Session Booking</button>
+      </form>
+    </div>
+  </main>
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      doc,
+      getDoc,
+      query,
+      where,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-  const FALLBACK_SCHEDULE = {
-    counsellors: [
-      {
-        id: "vainavi-kumta",
-        name: "Vainavi Ma'am",
-        fullName: "Vainavi Kumta",
-        role: "Counsellor & Project Supervisor",
-        workingDays: [1, 2, 3, 4, 5, 6],
-        slots: [
-          "10:00 AM - 11:00 AM",
-          "11:00 AM - 12:00 PM",
-          "12:00 PM - 01:00 PM",
-          "01:00 PM - 02:00 PM",
-          "02:00 PM - 03:00 PM",
-          "03:00 PM - 04:00 PM",
-          "04:00 PM - 05:00 PM"
-        ]
-      },
-      {
-        id: "kinnari-mehta",
-        name: "Kinnari Ma'am",
-        fullName: "Kinnari Mehta",
-        role: "Authorized Counsellor",
-        workingDays: [1, 2, 3, 4, 5, 6],
-        slots: [
-          "10:00 AM - 11:00 AM",
-          "11:00 AM - 12:00 PM",
-          "12:00 PM - 01:00 PM",
-          "01:
+    const firebaseConfig = {
+      apiKey: "AIzaSyAvlP2UXDZbStQcISpsTXFtUrDPTG8yRl0",
+      authDomain: "student-counselling-c6395.firebaseapp.com",
+      projectId: "student-counselling-c6395",
+      storageBucket: "student-counselling-c6395.firebasestorage.app",
+      messagingSenderId: "959304254300",
+      appId: "1:959304254300:web:e4161f9857aa39b8da7799",
+      measurementId: "G-NYPXX2PXC9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const counsellorSelect = document.getElementById("counsellorSelect");
+    const sessionDateInput = document.getElementById("sessionDate");
+    const slotsContainer = document.getElementById("slotsContainer");
+    const slotHelper = document.getElementById("slotHelper");
+    const selectedSlotInput = document.getElementById("selectedSlot");
+    const bookingForm = document.getElementById("bookingForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusAlert = document.getElementById("statusAlert");
+
+    let scheduleData = [];
+
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    sessionDateInput.min = `${yyyy}-${mm}-${dd}`;
+
+    function showAlert(msg, type) {
+      statusAlert.textContent = msg;
+      statusAlert.className = `alert ${type}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearAlert() {
+      statusAlert.textContent = "";
+      statusAlert.className = "alert";
+    }
+
+    async function loadSchedule() {
+      try {
+        const res = await fetch("Schedule.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Schedule.json not found");
+        const data = await res.json();
+        scheduleData = data.counsellors || [];
+
+        counsellorSelect.innerHTML = '<option value="">-- Choose Counsellor --</option>';
+        scheduleData.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = `${c.name} (${c.fullName})`;
+          counsellorSelect.appendChild(opt);
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const pre = params.get("counsellor");
+        if (pre && scheduleData.some((c) => c.id === pre)) {
+          counsellorSelect.value = pre;
+        }
+      } catch (err) {
+        console.error(err);
+        showAlert("Error loading Schedule.json. Make sure Schedule.json is uploaded to your site root.", "error");
+      }
+    }
+
+    async function getUnavailableSlots(counsellorId, dateStr) {
+      const bookedSet = new Set();
+      const blockedSet = new Set();
+      let isFullDayOff = false;
+
+      const apptQuery = query(
+        collection(db, "appointments"),
+        where("counsellorId", "==", counsellorId),
+        where("date", "==", dateStr)
+      );
+      const apptSnap = await getDocs(apptQuery);
+      apptSnap.forEach((docSnap) => {
+        const d = docSnap.data();
+        if (d.status !== "declined" && d.status !== "cancelled") {
+          bookedSet.add(d.timeSlot);
+        }
+      });
+
+      const availRef = doc(db, "counsellor_availability", `${counsellorId}_${dateStr}`);
+      const availSnap = await getDoc(availRef);
+      if (availSnap.exists()) {
+        const availData = availSnap.data();
+        if (availData.dayOff === true) {
+          isFullDayOff = true;
+        }
+        if (Array.isArray(availData.blockedSlots)) {
+          availData.blockedSlots.forEach((s) => blockedSet.add(s));
+        }
+      }
+
+      return { bookedSet, blockedSet, isFullDayOff };
+    }
+
+    async function renderSlots() {
+      clearAlert();
+      selectedSlotInput.value = "";
+      slotsContainer.innerHTML = "";
+
+      const counsellorId = counsellorSelect.value;
+      const dateStr = sessionDateInput.value;
+
+      if (!counsellorId || !dateStr) {
+        slotHelper.textContent = "Choose a counsellor and date to check live availability.";
+        return;
+      }
+
+      const counsellor = scheduleData.find((c) => c.id === counsellorId);
+      if (!counsellor) return;
+
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const localDate = new Date(y, m - 1, d);
+      const weekday = localDate.getDay();
+
+      if (weekday === 0 || !counsellor.workingDays.includes(weekday)) {
+        slotHelper.textContent = "Counselling is available Monday to Saturday only. Please select another date.";
+        return;
+      }
+
+      slotHelper.textContent = "Checking live calendar...";
+
+      try {
+        const { bookedSet, blockedSet, isFullDayOff } = await getUnavailableSlots(counsellorId, dateStr);
+
+        if (isFullDayOff) {
+          slotHelper.textContent = `${counsellor.name} is unavailable on ${dateStr}. Please choose another date.`;
+          return;
+        }
+
+        slotHelper.textContent = "Select an available 1-hour slot:";
+        counsellor.slots.forEach((slot) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+
+          const isBooked = bookedSet.has(slot);
+          const isBlocked = blockedSet.has(slot);
+
+          if (isBooked || isBlocked) {
+            btn.disabled = true;
+            btn.innerHTML = `${slot}<span class="slot-tag">${isBooked ? "Booked" : "Unavailable"}</span>`;
+          } else {
+            btn.innerHTML = `${slot}<span class="slot-tag">Available</span>`;
+            btn.addEventListener("click", () => {
+              document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("selected"));
+              btn.classList.add("selected");
+              selectedSlotInput.value = slot;
+            });
+          }
+
+          slotsContainer.appendChild(btn);
+        });
+      } catch (err) {
+        console.error(err);
+        slotHelper.textContent = "Could not load live availability. Check Firestore permissions.";
+      }
+    }
+
+    counsellorSelect.addEventListener("change", renderSlots);
+    sessionDateInput.addEventListener("change", renderSlots);
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentEmail = document.getElementById("studentEmail").value.trim();
+      const counsellorId = counsellorSelect.value;
+      const date = sessionDateInput.value;
+      const timeSlot = selectedSlotInput.value;
+      const notes = document.getElementById("sessionNotes").value.trim();
+
+      if (!timeSlot) {
+        showAlert("Please select an available 1-hour time slot first.", "error");
+        return;
+      }
+
+      const counsellor = scheduleData.find((c) => c.id === counsellorId);
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Locking Slot & Submitting...";
+
+      try {
+        const { bookedSet, blockedSet, isFullDayOff } = await getUnavailableSlots(counsellorId, date);
+        if (isFullDayOff || bookedSet.has(timeSlot) || blockedSet.has(timeSlot)) {
+          showAlert("Sorry, this slot was just booked or marked unavailable. Please select another slot.", "error");
+          await renderSlots();
+          return;
+        }
+
+        await addDoc(collection(db, "appointments"), {
+          studentName,
+          studentEmail,
+          counsellorId,
+          counsellorName: counsellor ? counsellor.name : counsellorId,
+          date,
+          timeSlot,
+          notes,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        showAlert(
+          `Confirmed! Your 1-hour session with ${counsellor.name} on ${date} (${timeSlot}) is booked and marked unavailable for others.`,
+          "success"
+        );
+        bookingForm.reset();
+        slotsContainer.innerHTML = "";
+        selectedSlotInput.value = "";
+        slotHelper.textContent = "Choose a counsellor and date to check live availability.";
+      } catch (err) {
+        console.error(err);
+        showAlert("Failed to save booking. Please check your internet connection or Firebase rules.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm Session Booking";
+      }
+    });
+
+    loadSchedule();
+  </script>
+</body>
+</html>
