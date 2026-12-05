@@ -20,6 +20,10 @@
       --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
       --pill-purple-bg: #f1ebfa;
       --pill-purple-text: #7426b8;
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-text: #be185d;
+      --pill-blue-bg: #e2f2fc;
+      --pill-blue-text: #3b82b6;
       --border-soft: #e6e0f2;
       --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
       --radius-xl: 28px;
@@ -83,12 +87,13 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: var(--radius-pill); font-family: inherit;
-      font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none;
+      padding: 11px 20px; border-radius: var(--radius-pill); font-family: inherit;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none;
       text-decoration: none; transition: transform 0.15s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
+    .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
     .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
 
     .badge {
@@ -96,22 +101,27 @@
       font-size: 0.78rem; font-weight: 700;
     }
     .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+    .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+    .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
 
-    .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
     .banner {
-      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 24px 20px;
+      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 26px 22px;
       border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
-    .banner h1 { font-size: clamp(1.55rem, 4vw, 2.15rem); font-weight: 800; margin-top: 8px; }
+    .banner h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-top: 8px; }
     .banner h1 span { color: var(--primary-pink); }
     .banner p { color: var(--text-muted); margin-top: 6px; font-size: 0.94rem; }
 
     .card {
-      background: var(--surface); border-radius: var(--radius-lg); padding: 22px;
-      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 18px;
+      background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
     }
-    .card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 14px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .card h2 { font-size: 1.18rem; font-weight: 800; }
+    .card-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; margin-bottom: 16px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
     .field label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
     .field input, .field select, .field textarea {
@@ -119,19 +129,20 @@
       border: 1.5px solid var(--border-soft); font-family: inherit; font-size: 0.94rem;
       background: #fcfbfe; color: var(--text-main);
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--primary); background: #fff;
-    }
+    .field textarea { min-height: 76px; resize: vertical; }
 
-    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
-    .slot-btn {
-      padding: 11px 10px; border-radius: 14px; border: 1.5px solid var(--border-soft);
-      background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; text-align: center;
+    .prefill-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 14px;
+      background: #f5f0ff; border: 1px solid #dfd0f5; font-size: 0.85rem; color: var(--primary); font-weight: 700;
     }
-    .slot-btn.selected { background: var(--grad-primary); color: #fff; border-color: transparent; }
-    .slot-btn.booked, .slot-btn:disabled {
-      background: #f1eff6; color: #9ca3af; cursor: not-allowed; text-decoration: line-through;
+    .prefill-banner.show { display: flex; }
+
+    .confirm-box {
+      display: none; margin-top: 18px; padding: 18px; border-radius: 18px;
+      background: #f6f1fe; border: 1.5px solid #d5bdf7;
     }
+    .confirm-box.show { display: block; }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -199,63 +210,106 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="dashboard.html" class="btn btn-primary btn-sm" id="navPortalBtn">Portal Login</a>
+        <a href="dashboard.html" class="btn btn-soft btn-sm">My Dashboard</a>
         <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="banner">
-      <span class="badge badge-purple">1-Hour Counselling Slots • Mon–Sat</span>
-      <h1>Book a <span>Counselling Session</span></h1>
-      <p>Choose your counsellor, session format, date (Monday–Saturday), and an open 1-hour slot between 10:00 AM and 5:00 PM.</p>
-    </div>
+    <section class="banner">
+      <div>
+        <span class="badge badge-purple">Confidential 1-Hour Slots • Mon–Sat (10 AM – 5 PM)</span>
+        <h1>Book a <span>Counselling Session</span></h1>
+        <p>Your student profile details automatically prefill from your saved profile and sync to your dashboard and assigned counsellor.</p>
+      </div>
+      <a href="dashboard.html" class="btn btn-soft btn-sm">View Saved Profile</a>
+    </section>
 
-    <form id="bookForm" onsubmit="submitBooking(event)">
-      <div class="card">
-        <h3>1. Session &amp; Counsellor</h3>
+    <div class="card">
+      <h2>Session Booking Form</h2>
+      <p class="card-sub">Select your counsellor, date (Monday–Saturday), and time slot. Sundays are closed.</p>
+
+      <div class="prefill-banner" id="prefillNotice">
+        <span id="prefillText">Student profile details prefilled.</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="clearBookingPrefill()">Clear Prefill</button>
+      </div>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)">
         <div class="form-grid">
           <div class="field">
             <label>Select Counsellor *</label>
-            <select id="counsellorSelect" onchange="renderSlots()">
+            <select id="bCounsellor" onchange="refreshAvailableSlots()" required>
               <option value="Vainavi Kumta Ma’am">Vainavi Kumta Ma’am</option>
               <option value="Kinnari Mehta Ma’am">Kinnari Mehta Ma’am</option>
             </select>
           </div>
           <div class="field">
-            <label>Session Type *</label>
-            <select id="sessionType">
-              <option value="Individual Counselling">Individual Counselling</option>
-              <option value="Group Counselling">Group Counselling</option>
+            <label>Session Format *</label>
+            <select id="bType" required>
+              <option value="One-on-One In-Person">One-on-One In-Person</option>
+              <option value="One-on-One Online">One-on-One Online</option>
+              <option value="Group Session">Group Session</option>
             </select>
           </div>
           <div class="field">
             <label>Preferred Date (Mon–Sat) *</label>
-            <input type="date" id="sessionDate" required onchange="renderSlots()" />
+            <input type="date" id="bDate" onchange="refreshAvailableSlots()" required />
+          </div>
+          <div class="field">
+            <label>Time Slot (10:00 AM – 5:00 PM) *</label>
+            <select id="bSlot" required></select>
           </div>
         </div>
-        <div class="field">
-          <label>Available 1-Hour Slots *</label>
-          <div class="slot-grid" id="slotsGrid"></div>
-        </div>
-      </div>
 
-      <div class="card">
-        <h3>2. Student Details</h3>
         <div class="form-grid">
-          <div class="field"><label>Full Name *</label><input type="text" id="stuName" required /></div>
-          <div class="field"><label>Email Address *</label><input type="email" id="stuEmail" required /></div>
-          <div class="field"><label>Mobile Number *</label><input type="tel" id="stuMobile" required /></div>
-          <div class="field"><label>Class *</label><input type="text" id="stuClass" required placeholder="FYBCom / SYBA / FYJC" /></div>
-          <div class="field"><label>Division *</label><input type="text" id="stuDiv" required placeholder="A" /></div>
-          <div class="field"><label>Roll Number *</label><input type="text" id="stuRoll" required /></div>
+          <div class="field">
+            <label>Student Full Name *</label>
+            <input type="text" id="bName" placeholder="e.g., Aarav Shah" required />
+          </div>
+          <div class="field">
+            <label>Student Email *</label>
+            <input type="email" id="bEmail" placeholder="student@kes.edu.in" oninput="tryPrefillByEmail()" onblur="tryPrefillByEmail()" required />
+          </div>
+          <div class="field">
+            <label>Mobile Number *</label>
+            <input type="tel" id="bMobile" placeholder="e.g., 9876543210" required />
+          </div>
+          <div class="field">
+            <label>Class / Stream *</label>
+            <input type="text" id="bClass" placeholder="e.g., FYJC Arts" required />
+          </div>
+          <div class="field">
+            <label>Division *</label>
+            <input type="text" id="bDiv" placeholder="e.g., A" required />
+          </div>
+          <div class="field">
+            <label>Roll Number *</label>
+            <input type="text" id="bRoll" placeholder="e.g., 14" required />
+          </div>
         </div>
-        <div class="field"><label>Student ID (Optional)</label><input type="text" id="stuId" /></div>
-        <div class="field"><label>Reason / Notes (Optional)</label><textarea id="stuNote" rows="2"></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Session Request</button>
+
+        <div class="field">
+          <label>Support Preferences / Session Notes (Optional)</label>
+          <textarea id="bNotes" placeholder="Anything you want your counsellor to know before the session..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+          <button type="submit" class="btn btn-primary">Confirm Booking &amp; Save Profile</button>
+          <a href="dashboard.html" class="btn btn-soft">Open Dashboard</a>
+        </div>
+      </form>
+
+      <div class="confirm-box" id="confirmBox">
+        <span class="badge badge-purple">Booking &amp; Profile Saved</span>
+        <h3 style="margin-top:8px; font-weight:800;" id="confirmHeading">Session Request Recorded</h3>
+        <p style="margin-top:6px; font-size:0.9rem; color:var(--text-muted);" id="confirmDetails"></p>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="dashboard.html" class="btn btn-primary btn-sm">Go to Student Dashboard</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="bookAnotherSession()">Book Another Slot</button>
+        </div>
       </div>
-    </form>
+    </div>
   </main>
 
   <footer>
@@ -275,6 +329,8 @@
       "04:00 PM – 05:00 PM"
     ];
 
+    const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
     function getStore(k, f) {
       try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
       catch { return f; }
@@ -288,99 +344,266 @@
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
 
-    function todayISO() {
-      const n = new Date();
-      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
-    }
-    function isSunday(d) {
-      if (!d) return false;
-      const [y, m, day] = d.split("-").map(Number);
-      return new Date(y, m - 1, day).getDay() === 0;
+    function normalizeEmailKey(email) {
+      return (email || "").trim().toLowerCase();
     }
 
-    let selectedSlot = "";
+    function todayISTStr() {
+      const d = new Date(Date.now() + IST_OFFSET_MS);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
 
-    function renderSlots() {
-      const c = document.getElementById("counsellorSelect").value;
-      const d = document.getElementById("sessionDate").value;
-      const grid = document.getElementById("slotsGrid");
-      selectedSlot = "";
-      if (!d || isSunday(d)) {
-        grid.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Sessions are available Monday to Saturday. Please pick another date.</p>`;
+    function nextValidBookingDate() {
+      const [y, m, d] = todayISTStr().split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      if (dt.getUTCDay() === 0) dt.setUTCDate(dt.getUTCDate() + 1);
+      const yy = dt.getUTCFullYear();
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+      const dd = String(dt.getUTCDate()).padStart(2, "0");
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function isSunday(dStr) {
+      if (!dStr) return false;
+      const [y, m, d] = dStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
+    }
+
+    function getStudentProfilesMap() {
+      const raw = getStore("studentProfiles", {});
+      return raw && typeof raw === "object" ? raw : {};
+    }
+
+    function applyProfileToFields(prof, sourceLabel) {
+      if (!prof) return false;
+      if (prof.name) document.getElementById("bName").value = prof.name;
+      if (prof.email) document.getElementById("bEmail").value = prof.email;
+      if (prof.mobile) document.getElementById("bMobile").value = prof.mobile;
+      if (prof.studentClass) document.getElementById("bClass").value = prof.studentClass;
+      if (prof.division) document.getElementById("bDiv").value = prof.division;
+      if (prof.rollNo) document.getElementById("bRoll").value = prof.rollNo;
+      if (prof.notes) document.getElementById("bNotes").value = prof.notes;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryCounsellor = urlParams.get("counsellor");
+      const targetCounsellor = queryCounsellor || prof.counsellor;
+      if (targetCounsellor) {
+        const sel = document.getElementById("bCounsellor");
+        const matchedOpt = Array.from(sel.options).find(o => o.value === targetCounsellor);
+        if (matchedOpt) sel.value = matchedOpt.value;
+      }
+
+      const notice = document.getElementById("prefillNotice");
+      const textEl = document.getElementById("prefillText");
+      if (notice && textEl) {
+        textEl.textContent = `${sourceLabel}: ${prof.name || prof.email} (${prof.email})`;
+        notice.classList.add("show");
+      }
+      return true;
+    }
+
+    function initPrefill() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryCounsellor = urlParams.get("counsellor");
+      if (queryCounsellor) {
+        const sel = document.getElementById("bCounsellor");
+        const matchedOpt = Array.from(sel.options).find(o => o.value === queryCounsellor);
+        if (matchedOpt) sel.value = matchedOpt.value;
+      }
+
+      const profilesMap = getStudentProfilesMap();
+      const sessionUser = getStore("currentUser", null);
+      const sessionEmail = sessionUser && sessionUser.role === "student" ? normalizeEmailKey(sessionUser.email) : "";
+
+      if (sessionEmail && profilesMap[sessionEmail]) {
+        applyProfileToFields(profilesMap[sessionEmail], "Prefilled from saved profile");
         return;
       }
-      const appts = getStore("appointments", []);
-      const blocked = (getStore("blockedSlots", {})[`${c}_${d}`]) || [];
-      const booked = appts.filter(a => a.counsellor === c && a.date === d && a.status !== "Cancelled").map(a => a.slot);
 
-      grid.innerHTML = SLOTS.map(s => {
-        const off = booked.includes(s) || blocked.includes(s);
-        return `<button type="button" class="slot-btn ${off ? "booked" : ""}" ${off ? "disabled" : `onclick="pickSlot(this,'${s}')"`}>${s}</button>`;
-      }).join("");
+      if (sessionUser && sessionUser.role === "student") {
+        applyProfileToFields({
+          name: sessionUser.name,
+          email: sessionUser.email,
+          mobile: sessionUser.mobile,
+          studentClass: sessionUser.studentClass,
+          division: sessionUser.division,
+          rollNo: sessionUser.rollNo,
+          counsellor: sessionUser.counsellor
+        }, "Prefilled from active student session");
+        return;
+      }
+
+      const keys = Object.keys(profilesMap);
+      if (keys.length > 0) {
+        const latest = profilesMap[keys[keys.length - 1]];
+        applyProfileToFields(latest, "Prefilled from recent student profile");
+      }
     }
 
-    function pickSlot(btn, s) {
-      document.querySelectorAll("#slotsGrid .slot-btn").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      selectedSlot = s;
+    function tryPrefillByEmail() {
+      const emailKey = normalizeEmailKey(document.getElementById("bEmail").value);
+      if (!emailKey) return;
+      const profilesMap = getStudentProfilesMap();
+      if (profilesMap[emailKey]) {
+        applyProfileToFields(profilesMap[emailKey], "Matched saved profile");
+      }
+    }
+
+    function clearBookingPrefill() {
+      ["bName", "bEmail", "bMobile", "bClass", "bDiv", "bRoll", "bNotes"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("prefillNotice").classList.remove("show");
+      showToast("Cleared prefilled fields.");
+    }
+
+    function refreshAvailableSlots() {
+      const counsellor = document.getElementById("bCounsellor").value;
+      const dateStr = document.getElementById("bDate").value;
+      const slotSel = document.getElementById("bSlot");
+      const currentVal = slotSel.value;
+
+      if (!dateStr) {
+        slotSel.innerHTML = SLOTS.map(s => `<option value="${s}">${s}</option>`).join("");
+        return;
+      }
+
+      if (isSunday(dateStr)) {
+        slotSel.innerHTML = `<option value="">Closed on Sunday (Select Mon–Sat)</option>`;
+        return;
+      }
+
+      const blockedMap = getStore("blockedSlots", {});
+      const blockedList = blockedMap[`${counsellor}_${dateStr}`] || [];
+      const appts = getStore("appointments", []);
+      const bookedSlots = appts
+        .filter(a => a.counsellor === counsellor && a.date === dateStr && a.status !== "Cancelled")
+        .map(a => a.slot);
+
+      const optionsHTML = SLOTS.map(slot => {
+        const isBlocked = blockedList.includes(slot);
+        const isBooked = bookedSlots.includes(slot);
+        if (isBlocked) return `<option value="${slot}" disabled>${slot} — Unavailable</option>`;
+        if (isBooked) return `<option value="${slot}" disabled>${slot} — Booked</option>`;
+        return `<option value="${slot}">${slot}</option>`;
+      }).join("");
+
+      slotSel.innerHTML = optionsHTML;
+      const selectable = Array.from(slotSel.options).find(o => !o.disabled && o.value === currentVal)
+        || Array.from(slotSel.options).find(o => !o.disabled);
+      if (selectable) slotSel.value = selectable.value;
+    }
+
+    function saveStudentProfileFromBooking(payload) {
+      const key = normalizeEmailKey(payload.email);
+      if (!key) return null;
+      const map = getStudentProfilesMap();
+      const existing = map[key] || {};
+      const record = {
+        id: existing.id || ("stu_" + key.replace(/[^a-z0-9]/g, "_")),
+        name: payload.studentName || existing.name || "",
+        email: key,
+        mobile: payload.studentMobile || existing.mobile || "",
+        studentClass: payload.studentClass || existing.studentClass || "",
+        division: payload.division || existing.division || "",
+        rollNo: payload.rollNo || existing.rollNo || "",
+        counsellor: payload.counsellor || existing.counsellor || "",
+        notes: payload.notes || existing.notes || "",
+        updatedAtMs: Date.now()
+      };
+      map[key] = record;
+      setStore("studentProfiles", map);
+
+      const sessionUser = getStore("currentUser", null);
+      if (!sessionUser || sessionUser.role !== "counsellor") {
+        setStore("currentUser", {
+          role: "student",
+          name: record.name,
+          email: record.email,
+          mobile: record.mobile,
+          studentClass: record.studentClass,
+          division: record.division,
+          rollNo: record.rollNo,
+          counsellor: record.counsellor
+        });
+      }
+      return record;
     }
 
     function submitBooking(e) {
       e.preventDefault();
-      const counsellor = document.getElementById("counsellorSelect").value;
-      const type = document.getElementById("sessionType").value;
-      const date = document.getElementById("sessionDate").value;
-      if (!date || isSunday(date)) return showToast("Please select a Monday–Saturday date.");
-      if (!selectedSlot) return showToast("Please select an available 1-hour slot.");
+      const counsellor = document.getElementById("bCounsellor").value;
+      const type = document.getElementById("bType").value;
+      const date = document.getElementById("bDate").value;
+      const slot = document.getElementById("bSlot").value;
+      const studentName = document.getElementById("bName").value.trim();
+      const studentEmail = normalizeEmailKey(document.getElementById("bEmail").value);
+      const studentMobile = document.getElementById("bMobile").value.trim();
+      const studentClass = document.getElementById("bClass").value.trim();
+      const division = document.getElementById("bDiv").value.trim();
+      const rollNo = document.getElementById("bRoll").value.trim();
+      const notes = document.getElementById("bNotes").value.trim();
+
+      if (!date || isSunday(date)) return showToast("Please choose a Monday–Saturday date.");
+      if (!slot) return showToast("No open slot available for this date. Pick another date or slot.");
+      if (!studentName || !studentEmail || !studentMobile || !studentClass || !division || !rollNo) {
+        return showToast("Please fill in all required student details.");
+      }
 
       const appts = getStore("appointments", []);
-      if (appts.some(a => a.counsellor === counsellor && a.date === date && a.slot === selectedSlot && a.status !== "Cancelled")) {
-        renderSlots();
+      const conflict = appts.some(a =>
+        a.counsellor === counsellor && a.date === date && a.slot === slot && a.status !== "Cancelled"
+      );
+      if (conflict) {
+        refreshAvailableSlots();
         return showToast("That slot was just booked. Please pick another slot.");
       }
 
-      const appt = {
-        id: "apt_" + Date.now(),
+      const newAppt = {
+        id: "appt_" + Date.now(),
         counsellor,
         type,
         date,
-        slot: selectedSlot,
-        studentName: document.getElementById("stuName").value.trim(),
-        studentEmail: document.getElementById("stuEmail").value.trim().toLowerCase(),
-        studentMobile: document.getElementById("stuMobile").value.trim(),
-        studentClass: document.getElementById("stuClass").value.trim(),
-        division: document.getElementById("stuDiv").value.trim(),
-        rollNo: document.getElementById("stuRoll").value.trim(),
-        studentId: document.getElementById("stuId").value.trim(),
-        note: document.getElementById("stuNote").value.trim(),
-        status: "Pending"
+        slot,
+        studentName,
+        studentEmail,
+        studentMobile,
+        studentClass,
+        division,
+        rollNo,
+        notes,
+        status: "Pending",
+        createdAtMs: Date.now()
       };
 
-      appts.push(appt);
+      appts.push(newAppt);
       setStore("appointments", appts);
-      showToast("Session request submitted! Redirecting to Dashboard...");
-      setTimeout(() => { window.location.href = "dashboard.html"; }, 900);
+
+      const savedProf = saveStudentProfileFromBooking(newAppt);
+      if (savedProf) {
+        applyProfileToFields(savedProf, "Saved & synced profile");
+      }
+
+      document.getElementById("confirmHeading").textContent = `Session Requested with ${counsellor}`;
+      document.getElementById("confirmDetails").textContent =
+        `${date} (${slot}) • ${type} • Student: ${studentName} (${studentClass}-${division}, Roll ${rollNo}). Your profile and request are now saved for ${counsellor} and visible in your dashboard.`;
+      document.getElementById("confirmBox").classList.add("show");
+      refreshAvailableSlots();
+      showToast("Session booked and student profile saved!");
     }
 
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("counsellor")) {
-      document.getElementById("counsellorSelect").value = params.get("counsellor");
+    function bookAnotherSession() {
+      document.getElementById("confirmBox").classList.remove("show");
+      refreshAvailableSlots();
     }
-    const u = getStore("currentUser", null);
-    if (u && u.role === "student") {
-      document.getElementById("stuName").value = u.name || "";
-      document.getElementById("stuEmail").value = u.email || "";
-      document.getElementById("stuMobile").value = u.mobile || "";
-      document.getElementById("stuClass").value = u.studentClass || "";
-      document.getElementById("stuDiv").value = u.division || "";
-      document.getElementById("stuRoll").value = u.rollNo || "";
-      document.getElementById("stuId").value = u.studentId || "";
-      document.getElementById("navPortalBtn").textContent = "My Dashboard";
-    } else if (u && u.role === "counsellor") {
-      document.getElementById("navPortalBtn").textContent = "Workspace";
-    }
-    document.getElementById("sessionDate").value = todayISO();
-    renderSlots();
+
+    document.getElementById("bDate").min = todayISTStr();
+    document.getElementById("bDate").value = nextValidBookingDate();
+    initPrefill();
+    refreshAvailableSlots();
   </script>
 </body>
 </html>
