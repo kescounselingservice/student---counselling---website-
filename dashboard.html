@@ -591,29 +591,19 @@
       p.voteLog = p.voteLog || [];
       const prev = p.voters[voter.key];
 
-      if (p.singleVote) {
-        if (typeof prev === "number") {
-          renderPolls();
-          return showToast("You have already cast your single vote in this poll.");
-        }
-        p.options[optIdx].votes = (Number(p.options[optIdx].votes) || 0) + 1;
-        p.voters[voter.key] = optIdx;
-        p.voteLog.push({
-          voterId: voter.key,
-          voterName: voter.label,
-          optionText: p.options[optIdx].text,
-          votedAtMs: nowMs
-        });
-      } else {
-        p.options[optIdx].votes = (Number(p.options[optIdx].votes) || 0) + 1;
-        p.voters[voter.key] = optIdx;
-        p.voteLog.push({
-          voterId: voter.key,
-          voterName: voter.label,
-          optionText: p.options[optIdx].text,
-          votedAtMs: nowMs
-        });
+      if (p.singleVote && typeof prev === "number") {
+        renderPolls();
+        return showToast("You have already cast your single vote in this poll.");
       }
+
+      p.options[optIdx].votes = (Number(p.options[optIdx].votes) || 0) + 1;
+      p.voters[voter.key] = optIdx;
+      p.voteLog.push({
+        voterId: voter.key,
+        voterName: voter.label,
+        optionText: p.options[optIdx].text,
+        votedAtMs: nowMs
+      });
 
       persistPollsState(polls);
       showToast("Vote recorded!");
