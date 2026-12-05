@@ -221,6 +221,18 @@
     .card p { color: var(--text-muted); font-size: 0.93rem; }
     .slot-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
+    .stu-dir-card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 14px;
+    }
+    .stu-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px; margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: #faf8fe; border: 1px solid var(--border-soft);
+    }
+    .stu-field-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .stu-field-val { font-size: 0.9rem; font-weight: 700; color: var(--text-main); margin-top: 2px; word-break: break-word; }
+
     .cal-helper { color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-top: 2px; }
     .week-nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 10px; }
     .week-pill-btn {
@@ -284,9 +296,7 @@
       border: 1.5px solid var(--border-soft); font-family: inherit; font-size: 0.94rem;
       background: #fcfbfe; color: var(--text-main);
     }
-    .check-row {
-      display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 14px;
-    }
+    .check-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 14px; }
     .check-label {
       display: inline-flex; align-items: center; gap: 8px;
       font-size: 0.88rem; font-weight: 700; color: var(--text-main); cursor: pointer;
@@ -330,7 +340,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #fff; width: 100%; max-width: 460px; border-radius: var(--radius-xl);
+      background: #fff; width: 100%; max-width: 520px; border-radius: var(--radius-xl);
       padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
     }
 
@@ -525,6 +535,16 @@
               <span>Session Requests &amp; Profiles</span>
             </button>
 
+            <button type="button" class="coun-nav-item" id="pNav-students" onclick="switchPTab('students', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Student Profiles</span>
+            </button>
+
             <button type="button" class="coun-nav-item" id="pNav-cal" onclick="switchPTab('cal', this)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2"/>
@@ -572,6 +592,23 @@
             </div>
           </div>
 
+          <div id="pTab-students" style="display:none;">
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <h3>My Assigned Students &amp; Profiles</h3>
+                  <p class="cal-helper">View complete profile details, session history, and poll votes for students assigned to you.</p>
+                </div>
+                <span class="badge badge-purple" id="pStudentCountBadge">0 Students</span>
+              </div>
+              <div class="field" style="margin-top:12px; margin-bottom:0;">
+                <label>Filter by Name, Email, Class, or Roll No</label>
+                <input type="text" id="pStudentSearch" placeholder="Search assigned students..." oninput="renderPStudents()" />
+              </div>
+            </div>
+            <div id="pStudentsList"></div>
+          </div>
+
           <div id="pTab-cal" style="display:none;">
             <div class="card">
               <p class="cal-helper">
@@ -598,7 +635,7 @@
 
             <div class="demo-reset-box">
               <p style="margin:0;">
-                <strong style="color:var(--text-main);">Shared State &amp; Demo Data Controls</strong> All votes, bookings, calendar slots, and polls persist automatically via the platform state store.
+                <strong style="color:var(--text-main);">Shared State &amp; Demo Data Controls</strong> All profiles, votes, bookings, calendar slots, and polls persist automatically via the platform state store.
               </p>
               <button type="button" class="btn btn-card btn-sm" onclick="resetPDemoData()">Reset Demo Data</button>
             </div>
@@ -678,6 +715,17 @@
         <div class="field"><label>Password</label><input type="password" id="mPass" required placeholder="Enter counsellor password" /></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
       </form>
+    </div>
+  </div>
+
+  <!-- STUDENT PROFILE DETAIL MODAL -->
+  <div class="modal-backdrop" id="studentDetailModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800;" id="sdModalTitle">Student Profile</h3>
+        <button type="button" onclick="closeStudentDetailModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div id="sdModalBody"></div>
     </div>
   </div>
 
@@ -811,19 +859,11 @@
             { text: "Healthy Daily Routines & Focus", votes: 9 },
             { text: "Positive Peer Communication", votes: 6 }
           ],
-          openDate: openP.dateStr,
-          openTime: openP.timeStr,
-          closeDate: closeP.dateStr,
-          closeTime: closeP.timeStr,
-          openAtMs: openMs,
-          closeAtMs: closeMs,
-          manualOverride: null,
-          isDeleted: false,
-          deletedAtMs: null,
-          allowResults: true,
-          singleVote: true,
-          voters: {},
-          voteLog: []
+          openDate: openP.dateStr, openTime: openP.timeStr,
+          closeDate: closeP.dateStr, closeTime: closeP.timeStr,
+          openAtMs: openMs, closeAtMs: closeMs,
+          manualOverride: null, isDeleted: false, deletedAtMs: null,
+          allowResults: true, singleVote: true, voters: {}, voteLog: []
         },
         {
           id: "poll_vainavi_1",
@@ -835,19 +875,11 @@
             { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
             { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
           ],
-          openDate: openP.dateStr,
-          openTime: openP.timeStr,
-          closeDate: close3P.dateStr,
-          closeTime: close3P.timeStr,
-          openAtMs: openMs,
-          closeAtMs: close3Ms,
-          manualOverride: null,
-          isDeleted: false,
-          deletedAtMs: null,
-          allowResults: true,
-          singleVote: true,
-          voters: {},
-          voteLog: []
+          openDate: openP.dateStr, openTime: openP.timeStr,
+          closeDate: close3P.dateStr, closeTime: close3P.timeStr,
+          openAtMs: openMs, closeAtMs: close3Ms,
+          manualOverride: null, isDeleted: false, deletedAtMs: null,
+          allowResults: true, singleVote: true, voters: {}, voteLog: []
         }
       ];
     }
@@ -927,9 +959,7 @@
     }
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
-    function todayISO() {
-      return istPartsFromMs(Date.now()).dateStr;
-    }
+    function todayISO() { return istPartsFromMs(Date.now()).dateStr; }
     function parseDateParts(dStr) {
       const [y, m, d] = dStr.split("-").map(Number);
       return new Date(y, m - 1, d);
@@ -950,6 +980,167 @@
     function isSunday(dStr) {
       if (!dStr) return false;
       return parseDateParts(dStr).getDay() === 0;
+    }
+
+    function normalizeEmailKey(email) {
+      return (email || "").trim().toLowerCase();
+    }
+
+    function getStudentProfilesMap() {
+      const raw = getStore("studentProfiles", {});
+      return raw && typeof raw === "object" ? raw : {};
+    }
+
+    function buildScopedStudentsForCounsellor(counsellorName) {
+      const profilesMap = getStudentProfilesMap();
+      const appts = getStore("appointments", []).filter(a => a.counsellor === counsellorName);
+      const polls = getPollsStore().filter(p => p.author === counsellorName);
+
+      const recordsByKey = new Map();
+
+      // 1. Students with explicit profile matching this counsellor
+      Object.values(profilesMap).forEach(prof => {
+        if (!prof || !prof.email) return;
+        const key = normalizeEmailKey(prof.email);
+        if ((prof.counsellor || "").trim() === counsellorName) {
+          recordsByKey.set(key, {
+            key,
+            name: prof.name || key,
+            email: prof.email,
+            mobile: prof.mobile || "",
+            studentClass: prof.studentClass || "",
+            division: prof.division || "",
+            rollNo: prof.rollNo || "",
+            counsellor: prof.counsellor || counsellorName,
+            notes: prof.notes || "",
+            updatedAtMs: prof.updatedAtMs || null,
+            sessions: [],
+            pollVotes: []
+          });
+        }
+      });
+
+      // 2. Merge students from this counsellor's appointments
+      appts.forEach(a => {
+        const key = normalizeEmailKey(a.studentEmail) || ("appt_" + (a.studentName || "student").toLowerCase().replace(/\s+/g, "_"));
+        const prof = normalizeEmailKey(a.studentEmail) ? profilesMap[normalizeEmailKey(a.studentEmail)] : null;
+        if (!recordsByKey.has(key)) {
+          recordsByKey.set(key, {
+            key,
+            name: prof?.name || a.studentName || "Student",
+            email: prof?.email || a.studentEmail || "—",
+            mobile: prof?.mobile || a.studentMobile || "",
+            studentClass: prof?.studentClass || a.studentClass || "",
+            division: prof?.division || a.division || "",
+            rollNo: prof?.rollNo || a.rollNo || "",
+            counsellor: prof?.counsellor || a.counsellor || counsellorName,
+            notes: prof?.notes || "",
+            updatedAtMs: prof?.updatedAtMs || null,
+            sessions: [],
+            pollVotes: []
+          });
+        }
+        recordsByKey.get(key).sessions.push(a);
+      });
+
+      // 3. Attach poll votes on this counsellor's polls for matching students
+      polls.forEach(p => {
+        (p.voteLog || []).forEach(v => {
+          const vKey = normalizeEmailKey(v.voterEmail || v.voterId);
+          if (vKey && recordsByKey.has(vKey)) {
+            recordsByKey.get(vKey).pollVotes.push({
+              question: p.question,
+              optionText: v.optionText,
+              votedAtMs: v.votedAtMs
+            });
+          }
+        });
+      });
+
+      return Array.from(recordsByKey.values());
+    }
+
+    function openStudentDetailModal(studentKey) {
+      const students = buildScopedStudentsForCounsellor(currentUser.name);
+      const stu = students.find(s => s.key === studentKey);
+      if (!stu) return showToast("Student profile not found.");
+
+      document.getElementById("sdModalTitle").textContent = stu.name;
+      document.getElementById("sdModalBody").innerHTML = `
+        <div style="margin-bottom:12px;">
+          <span class="badge badge-purple">${stu.counsellor}</span>
+          ${stu.updatedAtMs ? `<span class="badge badge-blue">Updated ${formatISTDisplay(stu.updatedAtMs)}</span>` : ""}
+        </div>
+        <div class="stu-meta-grid" style="margin-bottom:14px;">
+          <div><div class="stu-field-lbl">Full Name</div><div class="stu-field-val">${stu.name || "—"}</div></div>
+          <div><div class="stu-field-lbl">Email</div><div class="stu-field-val">${stu.email || "—"}</div></div>
+          <div><div class="stu-field-lbl">Mobile</div><div class="stu-field-val">${stu.mobile || "—"}</div></div>
+          <div><div class="stu-field-lbl">Class &amp; Division</div><div class="stu-field-val">${[stu.studentClass, stu.division].filter(Boolean).join(" - ") || "—"}</div></div>
+          <div><div class="stu-field-lbl">Roll Number</div><div class="stu-field-val">${stu.rollNo || "—"}</div></div>
+          <div><div class="stu-field-lbl">Assigned Sessions</div><div class="stu-field-val">${stu.sessions.length}</div></div>
+          <div style="grid-column:1 / -1;"><div class="stu-field-lbl">Support Notes</div><div class="stu-field-val">${stu.notes || "No notes provided."}</div></div>
+        </div>
+        <h4 style="font-size:0.94rem; font-weight:800; margin-bottom:6px;">Session History</h4>
+        ${stu.sessions.length ? stu.sessions.map(s => `
+          <div class="voter-item">• <strong>${s.date}</strong> (${s.slot}) • ${s.type || "Session"} — <span class="badge badge-amber">${s.status}</span></div>
+        `).join("") : `<p style="font-size:0.84rem; color:var(--text-muted);">No sessions recorded yet.</p>`}
+        <h4 style="font-size:0.94rem; font-weight:800; margin:12px 0 6px;">Poll Responses</h4>
+        ${stu.pollVotes.length ? stu.pollVotes.map(pv => `
+          <div class="voter-item">• <strong>${pv.question}</strong> → <em>${pv.optionText}</em></div>
+        `).join("") : `<p style="font-size:0.84rem; color:var(--text-muted);">No recorded poll votes on your polls.</p>`}
+      `;
+      document.getElementById("studentDetailModal").classList.add("open");
+    }
+
+    function closeStudentDetailModal() {
+      document.getElementById("studentDetailModal").classList.remove("open");
+    }
+
+    function renderPStudents() {
+      const listEl = document.getElementById("pStudentsList");
+      const badgeEl = document.getElementById("pStudentCountBadge");
+      if (!listEl || !currentUser) return;
+
+      const query = (document.getElementById("pStudentSearch")?.value || "").trim().toLowerCase();
+      let students = buildScopedStudentsForCounsellor(currentUser.name);
+      if (query) {
+        students = students.filter(s =>
+          (s.name || "").toLowerCase().includes(query) ||
+          (s.email || "").toLowerCase().includes(query) ||
+          (s.studentClass || "").toLowerCase().includes(query) ||
+          (s.rollNo || "").toLowerCase().includes(query)
+        );
+      }
+
+      if (badgeEl) badgeEl.textContent = `${students.length} Student${students.length === 1 ? "" : "s"}`;
+
+      if (!students.length) {
+        listEl.innerHTML = `<div class="stu-dir-card"><p>No student profiles match your current scope or search filter.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = students.map(s => `
+        <div class="stu-dir-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <h3 style="font-size:1.08rem;">${s.name}</h3>
+              <span style="font-size:0.84rem; color:var(--text-muted);">${s.email}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <span class="badge badge-purple">${s.sessions.length} Session(s)</span>
+              <button type="button" class="btn btn-card btn-sm" onclick="openStudentDetailModal('${s.key}')">View Full Profile</button>
+            </div>
+          </div>
+
+          <div class="stu-meta-grid">
+            <div><div class="stu-field-lbl">Mobile</div><div class="stu-field-val">${s.mobile || "—"}</div></div>
+            <div><div class="stu-field-lbl">Class &amp; Division</div><div class="stu-field-val">${[s.studentClass, s.division].filter(Boolean).join(" - ") || "—"}</div></div>
+            <div><div class="stu-field-lbl">Roll Number</div><div class="stu-field-val">${s.rollNo || "—"}</div></div>
+            <div><div class="stu-field-lbl">Counsellor</div><div class="stu-field-val">${s.counsellor || currentUser.name}</div></div>
+            <div style="grid-column:1 / -1;"><div class="stu-field-lbl">Support Notes</div><div class="stu-field-val">${s.notes || "No notes provided."}</div></div>
+          </div>
+        </div>
+      `).join("");
     }
 
     let currentUser = getStore("currentUser", null);
@@ -1023,12 +1214,13 @@
       document.getElementById("pSidebarSub").textContent = `${currentUser.name} • Restricted Counsellor Workspace`;
       document.getElementById("pShortBadge").lastElementChild.textContent = shortLabel;
       document.getElementById("portalTitle").innerHTML = `Welcome, <em>${shortLabel}</em>`;
-      document.getElementById("pWelcomeSub").textContent = `Signed in as ${currentUser.name}. Manage your assigned student requests, slot availability, weekly session analytics, and IST polls.`;
+      document.getElementById("pWelcomeSub").textContent = `Signed in as ${currentUser.name}. Manage your assigned student requests, student profiles, slot availability, analytics, and IST polls.`;
       document.getElementById("pAssignedScope").textContent = `Scoped to ${shortLabel}`;
       document.getElementById("pNavList").classList.remove("collapsed");
       document.getElementById("pDrawerToggle").setAttribute("aria-expanded", "true");
       initDefaultPollScheduleInputs();
       renderPAppts();
+      renderPStudents();
       renderPCal();
       renderPStats();
       renderPPolls();
@@ -1050,34 +1242,47 @@
     }
 
     function switchPTab(t, btn) {
-      ["appts", "cal", "stats", "polls"].forEach(x => document.getElementById("pTab-" + x).style.display = "none");
+      ["appts", "students", "cal", "stats", "polls"].forEach(x => document.getElementById("pTab-" + x).style.display = "none");
       document.querySelectorAll("#counsellorPortalView .coun-nav-item").forEach(b => b.classList.remove("active"));
       document.getElementById("pTab-" + t).style.display = "block";
       if (btn) btn.classList.add("active");
+      if (t === "students") renderPStudents();
       if (t === "polls") renderPPolls();
     }
 
     function renderPAppts() {
+      const profilesMap = getStudentProfilesMap();
       const mine = getStore("appointments", []).filter(a => a.counsellor === currentUser.name);
       const up = mine.filter(a => a.status !== "Completed" && a.status !== "Cancelled");
       const past = mine.filter(a => a.status === "Completed" || a.status === "Cancelled");
       document.getElementById("pAssignedCount").textContent = String(up.length);
 
-      document.getElementById("pUpcoming").innerHTML = up.length ? up.map(a => `
+      document.getElementById("pUpcoming").innerHTML = up.length ? up.map(a => {
+        const sKey = normalizeEmailKey(a.studentEmail);
+        const prof = sKey ? profilesMap[sKey] : null;
+        const displayName = prof?.name || a.studentName;
+        const displayClass = prof?.studentClass || a.studentClass;
+        const displayDiv = prof?.division || a.division;
+        const displayRoll = prof?.rollNo || a.rollNo;
+        const displayMobile = prof?.mobile || a.studentMobile;
+        return `
         <div id="p-appt-row-${a.id}" style="padding:12px 0; border-bottom:1px solid var(--border-soft); transition:background 0.25s ease;">
           <div style="display:flex; justify-content:space-between; gap:8px;">
-            <strong>${a.studentName} (${a.studentClass}-${a.division}, Roll ${a.rollNo})</strong>
+            <strong>${displayName} (${displayClass}-${displayDiv}, Roll ${displayRoll})</strong>
             <span class="badge badge-amber">${a.status}</span>
           </div>
           <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">📅 ${a.date} • ⏰ ${a.slot} • ${a.type}</div>
-          <div style="font-size:0.82rem; color:var(--text-muted);">📞 ${a.studentMobile} • ✉️ ${a.studentEmail}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">📞 ${displayMobile} • ✉️ ${a.studentEmail}</div>
+          ${prof?.notes ? `<div style="font-size:0.82rem; color:var(--primary); margin-top:3px;">Note: ${prof.notes}</div>` : ""}
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
             <button type="button" class="btn btn-success btn-sm" onclick="setPStatus('${a.id}','Accepted')">Approve</button>
             <button type="button" class="btn btn-card btn-sm" onclick="openPResModal('${a.id}','${a.date}')">Reschedule</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="setPStatus('${a.id}','Completed')">Complete</button>
             <button type="button" class="btn btn-danger btn-sm" onclick="setPStatus('${a.id}','Cancelled')">Cancel</button>
+            ${sKey ? `<button type="button" class="btn btn-soft btn-sm" onclick="openStudentDetailModal('${sKey}')">Student Profile</button>` : ""}
           </div>
-        </div>`).join("") : "<p>No upcoming appointments.</p>";
+        </div>`;
+      }).join("") : "<p>No upcoming appointments.</p>";
 
       document.getElementById("pPast").innerHTML = past.length ? past.map(a => `
         <div id="p-appt-row-${a.id}" style="padding:10px 0; border-bottom:1px solid var(--border-soft);">
@@ -1106,6 +1311,7 @@
       setStore("appointments", appts);
       showToast("Status: " + st);
       renderPAppts();
+      renderPStudents();
       renderPCal();
       renderPStats();
     }
@@ -1252,6 +1458,7 @@
       initDefaultPollScheduleInputs();
       showToast("Demo data reset.");
       renderPAppts();
+      renderPStudents();
       renderPCal();
       renderPStats();
       renderPPolls();
@@ -1299,19 +1506,10 @@
         duration: "Scheduled IST Window",
         question: q,
         options: opts.map(text => ({ text, votes: 0 })),
-        openDate,
-        openTime,
-        closeDate,
-        closeTime,
-        openAtMs: openMs,
-        closeAtMs: closeMs,
-        manualOverride: null,
-        isDeleted: false,
-        deletedAtMs: null,
-        allowResults,
-        singleVote,
-        voters: {},
-        voteLog: []
+        openDate, openTime, closeDate, closeTime,
+        openAtMs: openMs, closeAtMs: closeMs,
+        manualOverride: null, isDeleted: false, deletedAtMs: null,
+        allowResults, singleVote, voters: {}, voteLog: []
       });
 
       persistPollsState(polls);
@@ -1549,14 +1747,21 @@
     }
 
     window.addEventListener("storage", (e) => {
-      if (e.key === "kes_polls" && currentUser && currentUser.role === "counsellor") {
-        renderPPolls();
+      if (!currentUser || currentUser.role !== "counsellor") return;
+      if (e.key === "kes_polls") renderPPolls();
+      if (e.key === "kes_appointments") {
+        renderPAppts();
+        renderPStudents();
+        renderPCal();
+        renderPStats();
+      }
+      if (e.key === "kes_studentProfiles") {
+        renderPAppts();
+        renderPStudents();
       }
     });
     window.addEventListener("kes_polls_updated", () => {
-      if (currentUser && currentUser.role === "counsellor") {
-        renderPPolls();
-      }
+      if (currentUser && currentUser.role === "counsellor") renderPPolls();
     });
 
     getPollsStore();
@@ -1565,4 +1770,3 @@
   </script>
 </body>
 </html>
-     
