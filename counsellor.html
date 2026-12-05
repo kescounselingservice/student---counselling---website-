@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* Unified Navigation System */
     header {
       position: sticky; top: 0; z-index: 90;
       background: rgba(255, 255, 255, 0.94);
@@ -65,9 +64,7 @@
     }
     .brand span em { font-style: normal; color: var(--primary-pink); }
 
-    .nav-links {
-      display: flex; align-items: center; gap: 6px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
     .nav-links a {
       display: inline-flex; align-items: center; gap: 8px;
       text-decoration: none; color: var(--text-muted);
@@ -75,18 +72,14 @@
       padding: 9px 14px; border-radius: var(--radius-pill);
       transition: background 0.15s ease, color 0.15s ease;
     }
-    .nav-links a:hover {
-      background: #f5f0fc; color: var(--primary);
-    }
+    .nav-links a:hover { background: #f5f0fc; color: var(--primary); }
     .nav-links a.active {
       background: var(--grad-primary); color: #ffffff;
       box-shadow: 0 6px 16px rgba(116, 38, 184, 0.24);
     }
     .nav-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .nav-actions {
-      display: flex; align-items: center; gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .menu-toggle {
       display: none; width: 42px; height: 42px; border-radius: 50%;
       background: #f3ecfc; color: var(--text-main);
@@ -105,7 +98,7 @@
     .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
     .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
     .btn-card { background: #f5f0ff; color: var(--text-main); padding: 9px 16px; font-size: 0.84rem; }
-    .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
     .btn-success { background: #dcfce7; color: #15803d; }
 
@@ -118,6 +111,7 @@
     .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
     .badge-green { background: #dcfce7; color: #15803d; }
     .badge-amber { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
+    .badge-muted { background: #ece9f5; color: #575269; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
     .banner {
@@ -129,7 +123,6 @@
     .banner h1 span { color: var(--primary-pink); }
     .banner p { color: var(--text-muted); margin-top: 6px; font-size: 0.95rem; }
 
-    /* Counsellor Workspace Menu */
     .coun-layout {
       display: grid;
       grid-template-columns: 310px minmax(0, 1fr);
@@ -143,194 +136,74 @@
       box-shadow: var(--shadow-card);
       border: 1px solid var(--border-soft);
     }
-    .coun-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .coun-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .coun-pin-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #fce7f3;
-      color: var(--primary-pink);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #fce7f3; color: var(--primary-pink);
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .coun-brand-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.25;
-    }
-    .coun-brand-sub {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .coun-action-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .coun-brand-title { font-size: 1.08rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+    .coun-brand-sub { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+    .coun-action-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .coun-verified-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f3ecfc;
-      color: var(--primary);
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f3ecfc; color: var(--primary);
+      border-radius: var(--radius-pill); padding: 7px 14px;
+      font-size: 0.82rem; font-weight: 700;
     }
     .coun-student-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #f4f1fa;
-      color: var(--text-main);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-pill);
-      padding: 7px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #f4f1fa; color: var(--text-main);
+      border: 1px solid var(--border-soft); border-radius: var(--radius-pill);
+      padding: 7px 14px; font-size: 0.82rem; font-weight: 700; text-decoration: none;
     }
     .coun-signout-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ad1457;
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 8px 16px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #ad1457; color: #ffffff; border: none;
+      border-radius: var(--radius-pill); padding: 8px 16px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .coun-drawer-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #f3ecfc;
-      color: var(--text-main);
+      width: 42px; height: 42px; border-radius: 50%;
+      background: #f3ecfc; color: var(--text-main);
       border: 1px solid var(--border-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
-    .coun-divider {
-      height: 1px;
-      background: var(--border-soft);
-      margin: 14px 0 12px;
-    }
-    .coun-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .coun-nav-list.collapsed {
-      display: none;
-    }
+    .coun-divider { height: 1px; background: var(--border-soft); margin: 14px 0 12px; }
+    .coun-nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .coun-nav-list.collapsed { display: none; }
     .coun-nav-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border-radius: var(--radius-pill); border: none;
+      background: transparent; color: var(--text-main);
+      font-family: inherit; font-size: 0.92rem; font-weight: 700;
+      text-align: left; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
     }
-    .coun-nav-item:hover {
-      background: #f5f0fc;
-    }
+    .coun-nav-item:hover { background: #f5f0fc; }
     .coun-nav-item.active {
-      background: var(--grad-primary);
-      color: #ffffff;
+      background: var(--grad-primary); color: #ffffff;
       box-shadow: 0 8px 20px rgba(116, 38, 184, 0.24);
     }
-    .coun-nav-item svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
+    .coun-nav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
 
     .coun-hero-card {
       background: linear-gradient(135deg, #f5efff 0%, #fce8f3 55%, #eef2ff 100%);
-      border-radius: var(--radius-xl);
-      padding: 22px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl); padding: 22px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: var(--shadow-card);
       margin-bottom: 16px;
     }
-    .coun-eyebrow {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-    .coun-welcome-title {
-      font-size: clamp(1.45rem, 3.5vw, 1.9rem);
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-main);
-    }
-    .coun-welcome-title em {
-      font-style: normal;
-      color: var(--primary-pink);
-    }
-    .coun-welcome-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
-    }
+    .coun-eyebrow { font-size: 0.74rem; font-weight: 800; color: var(--primary); letter-spacing: 0.02em; margin-bottom: 6px; }
+    .coun-welcome-title { font-size: clamp(1.45rem, 3.5vw, 1.9rem); font-weight: 800; line-height: 1.2; color: var(--text-main); }
+    .coun-welcome-title em { font-style: normal; color: var(--primary-pink); }
+    .coun-welcome-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
     .coun-stat-card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 18px;
+      background: var(--surface); border-radius: var(--radius-lg); padding: 18px 20px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 18px;
     }
-    .coun-stat-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .coun-stat-num {
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-      margin-top: 4px;
-    }
-    .coun-stat-scope {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .coun-stat-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); }
+    .coun-stat-num { font-size: 1.7rem; font-weight: 800; color: var(--text-main); line-height: 1.15; margin-top: 4px; }
+    .coun-stat-scope { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .card {
@@ -348,206 +221,60 @@
     .card p { color: var(--text-muted); font-size: 0.93rem; }
     .slot-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-    /* Weekly Calendar System */
-    .cal-helper {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-top: 2px;
-    }
-    .week-nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0 10px;
-    }
+    .cal-helper { color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-top: 2px; }
+    .week-nav-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 10px; }
     .week-pill-btn {
-      padding: 11px 18px;
-      border-radius: var(--radius-pill);
-      background: #f5f1fc;
-      color: var(--text-main);
-      border: 1.5px solid transparent;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      padding: 11px 18px; border-radius: var(--radius-pill); background: #f5f1fc;
+      color: var(--text-main); border: 1.5px solid transparent; font-family: inherit;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
-    .week-pill-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: var(--primary);
-    }
+    .week-pill-btn.active { background: #ffffff; color: var(--primary); border-color: var(--primary); }
 
-    .status-legend-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 4px 0 14px;
-    }
-    .legend-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .legend-chip.approved {
-      background: #f3ecfc;
-      color: var(--primary);
-    }
-    .legend-chip.pending {
-      background: var(--pill-amber-bg);
-      color: var(--pill-amber-text);
-    }
-    .legend-chip.rescheduled {
-      background: var(--pill-blue-bg);
-      color: var(--pill-blue-text);
-    }
-    .legend-chip.blocked {
-      background: #f1ebfa;
-      color: var(--text-muted);
-    }
+    .status-legend-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+    .legend-chip { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 700; }
+    .legend-chip.approved { background: #f3ecfc; color: var(--primary); }
+    .legend-chip.pending { background: var(--pill-amber-bg); color: var(--pill-amber-text); }
+    .legend-chip.rescheduled { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+    .legend-chip.blocked { background: #f1ebfa; color: var(--text-muted); }
 
-    .ref-cal-scroll {
-      width: 100%;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .ref-cal-grid {
-      display: grid;
-      grid-template-columns: 92px repeat(7, minmax(112px, 1fr));
-      gap: 10px;
-      min-width: 720px;
-    }
+    .ref-cal-scroll { width: 100%; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .ref-cal-grid { display: grid; grid-template-columns: 92px repeat(7, minmax(112px, 1fr)); gap: 10px; min-width: 720px; }
     .ref-col-head {
-      background: #f3ecfc;
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.82rem;
-      line-height: 1.3;
+      background: #f3ecfc; color: var(--text-main); border-radius: 14px;
+      padding: 10px 8px; text-align: center; font-weight: 700; font-size: 0.82rem; line-height: 1.3;
     }
-    .ref-col-head span.day-sub {
-      display: block;
-      font-weight: 600;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .ref-col-head span.day-sub { display: block; font-weight: 600; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
     .ref-time-label {
-      background: #f3ecfc;
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 12px 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      background: #f3ecfc; color: var(--text-main); border-radius: 14px;
+      padding: 12px 8px; font-weight: 700; font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: center; text-align: center;
     }
     .ref-slot-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 14px;
-      min-height: 62px;
-      padding: 8px 10px;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 2px;
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      background: #ffffff; border: 1.5px solid var(--border-soft); border-radius: 14px;
+      min-height: 62px; padding: 8px 10px; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left;
     }
-    .ref-slot-card:active { transform: scale(0.98); }
-    .ref-slot-card.state-available {
-      background: #ffffff;
-      border-color: var(--border-soft);
-    }
-    .ref-slot-card.state-available .slot-main {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-    .ref-slot-card.state-blocked {
-      background: #efe7fa;
-      border-color: #dfd0f5;
-      align-items: center;
-      text-align: center;
-    }
-    .ref-slot-card.state-blocked .slot-main {
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 0.88rem;
-    }
-    .ref-slot-card.state-blocked .slot-sub {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-    .ref-slot-card.state-approved {
-      background: #f5effd;
-      border-color: #c9a8f2;
-    }
-    .ref-slot-card.state-approved .slot-main {
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
-    .ref-slot-card.state-pending {
-      background: #fef8e7;
-      border-color: #f3d285;
-    }
-    .ref-slot-card.state-pending .slot-main {
-      color: var(--pill-amber-text);
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
-    .ref-slot-card.state-rescheduled {
-      background: #ebf5fc;
-      border-color: #a9d5f2;
-    }
-    .ref-slot-card.state-rescheduled .slot-main {
-      color: #1d6fa5;
-      font-weight: 800;
-      font-size: 0.82rem;
-    }
+    .ref-slot-card.state-available .slot-main { color: var(--text-muted); font-weight: 600; font-size: 0.86rem; }
+    .ref-slot-card.state-blocked { background: #efe7fa; border-color: #dfd0f5; align-items: center; text-align: center; }
+    .ref-slot-card.state-blocked .slot-main { color: var(--text-main); font-weight: 800; font-size: 0.88rem; }
+    .ref-slot-card.state-blocked .slot-sub { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; }
+    .ref-slot-card.state-approved { background: #f5effd; border-color: #c9a8f2; }
+    .ref-slot-card.state-approved .slot-main { color: var(--primary); font-weight: 800; font-size: 0.82rem; }
+    .ref-slot-card.state-pending { background: #fef8e7; border-color: #f3d285; }
+    .ref-slot-card.state-pending .slot-main { color: var(--pill-amber-text); font-weight: 800; font-size: 0.82rem; }
+    .ref-slot-card.state-rescheduled { background: #ebf5fc; border-color: #a9d5f2; }
+    .ref-slot-card.state-rescheduled .slot-main { color: #1d6fa5; font-weight: 800; font-size: 0.82rem; }
     .slot-sub {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.74rem;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
+      color: var(--text-muted); font-weight: 600; font-size: 0.74rem;
+      line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
 
     .demo-reset-box {
-      background: #f4f3fa;
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      border: 1px solid var(--border-soft);
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
+      background: #f4f3fa; border-radius: var(--radius-lg); padding: 20px;
+      border: 1px solid var(--border-soft); margin-top: 16px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
     }
-    .appt-highlight {
-      outline: 2.5px solid var(--primary);
-      background: #faf5ff !important;
-      border-radius: 14px;
-      padding: 12px !important;
-    }
+    .appt-highlight { outline: 2.5px solid var(--primary); background: #faf5ff !important; border-radius: 14px; padding: 12px !important; }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -557,6 +284,14 @@
       border: 1.5px solid var(--border-soft); font-family: inherit; font-size: 0.94rem;
       background: #fcfbfe; color: var(--text-main);
     }
+    .check-row {
+      display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 14px;
+    }
+    .check-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.88rem; font-weight: 700; color: var(--text-main); cursor: pointer;
+    }
+    .check-label input { width: 18px; height: 18px; accent-color: var(--primary); }
 
     .chart-bars {
       display: flex; align-items: flex-end; justify-content: space-around;
@@ -571,18 +306,32 @@
       background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
       box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 14px;
     }
-    .poll-opt-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin: 8px 0 5px; }
+    .poll-card.is-deleted { opacity: 0.78; background: #faf9fd; }
+    .poll-meta-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .poll-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .poll-schedule-info { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+    .poll-actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .poll-opt-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin: 8px 0 5px; gap: 8px; }
     .poll-bar-bg { width: 100%; height: 8px; background: #e5def2; border-radius: 99px; overflow: hidden; }
     .poll-bar-fill { height: 100%; background: var(--grad-primary); border-radius: 99px; }
+
+    .voter-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: #f9f7fd; border: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+    }
+    .voter-item { padding: 4px 0; border-bottom: 1px dashed #e6e0f2; color: var(--text-muted); }
+    .voter-item:last-child { border-bottom: none; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(20, 16, 36, 0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #fff; width: 100%; max-width: 430px; border-radius: var(--radius-xl);
-      padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.2);
+      background: #fff; width: 100%; max-width: 460px; border-radius: var(--radius-xl);
+      padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
     }
 
     .toast {
@@ -597,11 +346,7 @@
       font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
     }
 
-    @media (max-width: 900px) {
-      .coun-layout {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 900px) { .coun-layout { grid-template-columns: 1fr; } }
     @media (max-width: 860px) {
       .nav-links {
         display: none; position: absolute; top: 68px; left: 14px; right: 14px;
@@ -809,7 +554,7 @@
 
         <section class="coun-main-panel">
           <div class="coun-hero-card">
-            <div class="coun-eyebrow">Independent Counsellor Workspace</div>
+            <div class="coun-eyebrow">Independent Counsellor Workspace • IST (+05:30)</div>
             <h1 class="coun-welcome-title" id="portalTitle">Welcome</h1>
             <p class="coun-welcome-sub" id="pWelcomeSub"></p>
           </div>
@@ -867,15 +612,42 @@
 
           <div id="pTab-polls" style="display:none;">
             <div class="card" style="margin-bottom:16px;">
-              <h3>Publish Student Poll</h3>
-              <div class="field"><label>Question</label><input id="pPollQ" /></div>
+              <h3>Create New Student Poll (IST)</h3>
+              <p class="cal-helper" style="margin-bottom:10px;">
+                Set opening and closing dates/times in India Standard Time (IST). Polls open and close automatically even when no counsellor is logged in.
+              </p>
+              <div class="field"><label>Poll Question *</label><input id="pPollQ" placeholder="e.g., Which stress-relief workshop should we host next?" /></div>
               <div class="form-grid">
-                <div class="field"><label>Option 1</label><input id="pPollO1" /></div>
-                <div class="field"><label>Option 2</label><input id="pPollO2" /></div>
-                <div class="field"><label>Option 3</label><input id="pPollO3" /></div>
-                <div class="field"><label>Option 4</label><input id="pPollO4" /></div>
+                <div class="field"><label>Option 1 *</label><input id="pPollO1" placeholder="Option 1" /></div>
+                <div class="field"><label>Option 2 *</label><input id="pPollO2" placeholder="Option 2" /></div>
+                <div class="field"><label>Option 3 (Optional)</label><input id="pPollO3" placeholder="Option 3" /></div>
+                <div class="field"><label>Option 4 (Optional)</label><input id="pPollO4" placeholder="Option 4" /></div>
               </div>
-              <button type="button" class="btn btn-primary" onclick="publishPPoll()">Publish Poll</button>
+
+              <div class="form-grid">
+                <div class="field"><label>Poll Opening Date (IST)</label><input type="date" id="pOpenDate" /></div>
+                <div class="field"><label>Poll Opening Time (IST)</label><input type="time" id="pOpenTime" /></div>
+                <div class="field"><label>Poll Closing Date (IST)</label><input type="date" id="pCloseDate" /></div>
+                <div class="field"><label>Poll Closing Time (IST)</label><input type="time" id="pCloseTime" /></div>
+              </div>
+
+              <div class="check-row">
+                <label class="check-label">
+                  <input type="checkbox" id="pAllowResults" checked />
+                  <span>Allow students to view results</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="pSingleVote" checked />
+                  <span>Allow only one vote per student</span>
+                </label>
+              </div>
+
+              <button type="button" class="btn btn-primary" onclick="publishPPoll()">Create &amp; Save Poll</button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <h3 style="font-size:1.12rem; font-weight:800;">All Polls (Scheduled, Active, Closed &amp; Deleted)</h3>
+              <span class="badge badge-blue" id="pIstClockBadge">IST Clock</span>
             </div>
             <div id="pPollsList"></div>
           </div>
@@ -922,6 +694,55 @@
     </div>
   </div>
 
+  <!-- EDIT POLL MODAL -->
+  <div class="modal-backdrop" id="editPollModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-weight:800;">Edit Poll &amp; IST Schedule</h3>
+        <button type="button" onclick="closeEditPollModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <div class="field"><label>Poll Question *</label><input id="epQ" /></div>
+      <div class="field"><label>Option 1 *</label><input id="epO1" /></div>
+      <div class="field"><label>Option 2 *</label><input id="epO2" /></div>
+      <div class="field"><label>Option 3 (Optional)</label><input id="epO3" /></div>
+      <div class="field"><label>Option 4 (Optional)</label><input id="epO4" /></div>
+      <div class="form-grid">
+        <div class="field"><label>Opening Date (IST)</label><input type="date" id="epOpenDate" /></div>
+        <div class="field"><label>Opening Time (IST)</label><input type="time" id="epOpenTime" /></div>
+        <div class="field"><label>Closing Date (IST)</label><input type="date" id="epCloseDate" /></div>
+        <div class="field"><label>Closing Time (IST)</label><input type="time" id="epCloseTime" /></div>
+      </div>
+      <div class="check-row">
+        <label class="check-label">
+          <input type="checkbox" id="epAllowResults" />
+          <span>Allow students to view results</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="epSingleVote" />
+          <span>Allow only one vote per student</span>
+        </label>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="saveEditedPoll()">Save Poll Changes</button>
+    </div>
+  </div>
+
+  <!-- PERMANENT DELETE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="deletePollModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-weight:800; color:#b91c1c;">Delete Poll Permanently?</h3>
+        <button type="button" onclick="closeDeletePollModal()" style="border:none; background:#f3f0fa; width:32px; height:32px; border-radius:50%; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:16px;" id="deletePollWarning">
+        This will mark the poll as Deleted and remove it from active student voting.
+      </p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeDeletePollModal()">Keep Poll</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeletePoll()">Yes, Delete Poll</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastBox"></div>
 
   <script>
@@ -940,33 +761,164 @@
       "kinnari@kes.edu.in": { name: "Kinnari Mehta Ma’am", shortLabel: "Kinnari Ma'am", pass: "+91 7021198239akayda" }
     };
 
-    const DEFAULT_POLLS = [
-      {
-        id: "poll_kinnari_1",
-        author: "By Kinnari Mehta",
-        duration: "Active Poll • 7 Days",
-        question: "Which Group Counselling topic would support you most this month?",
-        options: [
-          { text: "Managing Academic & Exam Pressure", votes: 14 },
-          { text: "Social Confidence & Public Speaking", votes: 11 },
-          { text: "Healthy Daily Routines & Focus", votes: 9 },
-          { text: "Positive Peer Communication", votes: 6 }
-        ],
-        voters: {}
-      },
-      {
-        id: "poll_vainavi_1",
-        author: "By Vainavi Khumta",
-        duration: "Active Poll • 3 Days",
-        question: "Which time window is easiest for you to attend Group Discussions?",
-        options: [
-          { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
-          { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
-          { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
-        ],
-        voters: {}
+    const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+    function nowISTDateObj() {
+      const utcMs = Date.now() + new Date().getTimezoneOffset() * 60000;
+      return new Date(utcMs + IST_OFFSET_MS);
+    }
+
+    function istPartsFromMs(ms) {
+      const d = new Date(ms + IST_OFFSET_MS);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      return { dateStr: `${y}-${m}-${day}`, timeStr: `${hh}:${mm}`, year: y, month: d.getUTCMonth(), day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() };
+    }
+
+    function istDateTimeToEpochMs(dateStr, timeStr) {
+      if (!dateStr || !timeStr) return null;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const [hh, mm] = timeStr.split(":").map(Number);
+      if ([y, m, d, hh, mm].some(Number.isNaN)) return null;
+      return Date.UTC(y, m - 1, d, hh, mm, 0) - IST_OFFSET_MS;
+    }
+
+    function formatISTDisplay(epochMs) {
+      if (typeof epochMs !== "number" || Number.isNaN(epochMs)) return "Not set";
+      const p = istPartsFromMs(epochMs);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const h12 = p.hour % 12 === 0 ? 12 : p.hour % 12;
+      const ampm = p.hour >= 12 ? "PM" : "AM";
+      return `${p.day} ${months[p.month]} ${p.year}, ${String(h12).padStart(2, "0")}:${p.minute} ${ampm} IST`;
+    }
+
+    function buildDefaultPolls() {
+      const base = istPartsFromMs(Date.now());
+      const openMs = istDateTimeToEpochMs(base.dateStr, "00:00");
+      const closeMs = openMs + 7 * 24 * 60 * 60 * 1000;
+      const close3Ms = openMs + 3 * 24 * 60 * 60 * 1000;
+      const openP = istPartsFromMs(openMs);
+      const closeP = istPartsFromMs(closeMs);
+      const close3P = istPartsFromMs(close3Ms);
+
+      return [
+        {
+          id: "poll_kinnari_1",
+          author: "Kinnari Mehta Ma’am",
+          duration: "Scheduled IST Window",
+          question: "Which Group Counselling topic would support you most this month?",
+          options: [
+            { text: "Managing Academic & Exam Pressure", votes: 14 },
+            { text: "Social Confidence & Public Speaking", votes: 11 },
+            { text: "Healthy Daily Routines & Focus", votes: 9 },
+            { text: "Positive Peer Communication", votes: 6 }
+          ],
+          openDate: openP.dateStr,
+          openTime: openP.timeStr,
+          closeDate: closeP.dateStr,
+          closeTime: closeP.timeStr,
+          openAtMs: openMs,
+          closeAtMs: closeMs,
+          manualOverride: null,
+          isDeleted: false,
+          deletedAtMs: null,
+          allowResults: true,
+          singleVote: true,
+          voters: {},
+          voteLog: []
+        },
+        {
+          id: "poll_vainavi_1",
+          author: "Vainavi Kumta Ma’am",
+          duration: "Scheduled IST Window",
+          question: "Which time window is easiest for you to attend Group Discussions?",
+          options: [
+            { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
+            { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
+            { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
+          ],
+          openDate: openP.dateStr,
+          openTime: openP.timeStr,
+          closeDate: close3P.dateStr,
+          closeTime: close3P.timeStr,
+          openAtMs: openMs,
+          closeAtMs: close3Ms,
+          manualOverride: null,
+          isDeleted: false,
+          deletedAtMs: null,
+          allowResults: true,
+          singleVote: true,
+          voters: {},
+          voteLog: []
+        }
+      ];
+    }
+
+    function normalizePoll(raw) {
+      const nowMs = Date.now();
+      const openMs = typeof raw.openAtMs === "number" ? raw.openAtMs : (istDateTimeToEpochMs(raw.openDate, raw.openTime) ?? (nowMs - 3600000));
+      const closeMs = typeof raw.closeAtMs === "number" ? raw.closeAtMs : (istDateTimeToEpochMs(raw.closeDate, raw.closeTime) ?? (nowMs + 7 * 86400000));
+      const oParts = istPartsFromMs(openMs);
+      const cParts = istPartsFromMs(closeMs);
+      return {
+        id: raw.id || ("poll_" + Math.random().toString(36).slice(2, 8)),
+        author: raw.author || "Counsellor",
+        duration: raw.duration || "IST Schedule",
+        question: raw.question || "",
+        options: Array.isArray(raw.options) ? raw.options.map(o => ({ text: o.text || "", votes: Number(o.votes) || 0 })) : [],
+        openDate: raw.openDate || oParts.dateStr,
+        openTime: raw.openTime || oParts.timeStr,
+        closeDate: raw.closeDate || cParts.dateStr,
+        closeTime: raw.closeTime || cParts.timeStr,
+        openAtMs: openMs,
+        closeAtMs: closeMs,
+        manualOverride: raw.manualOverride || null,
+        isDeleted: Boolean(raw.isDeleted),
+        deletedAtMs: raw.deletedAtMs || null,
+        allowResults: raw.allowResults !== undefined ? Boolean(raw.allowResults) : true,
+        singleVote: raw.singleVote !== undefined ? Boolean(raw.singleVote) : true,
+        voters: raw.voters && typeof raw.voters === "object" ? raw.voters : {},
+        voteLog: Array.isArray(raw.voteLog) ? raw.voteLog : []
+      };
+    }
+
+    function getPollsStore() {
+      const raw = getStore("polls", null);
+      if (!Array.isArray(raw) || raw.length === 0) {
+        const seeded = buildDefaultPolls();
+        setStore("polls", seeded);
+        return seeded;
       }
-    ];
+      return raw.map(normalizePoll);
+    }
+
+    function persistPollsState(polls) {
+      const normalized = polls.map(normalizePoll);
+      setStore("polls", normalized);
+      window.dispatchEvent(new CustomEvent("kes_polls_updated", { detail: normalized }));
+    }
+
+    function computePollStatus(poll, nowMs = Date.now()) {
+      if (poll.isDeleted) return "Deleted";
+      if (poll.manualOverride === "Closed") return "Closed";
+      if (poll.manualOverride === "Active") {
+        if (typeof poll.closeAtMs === "number" && nowMs >= poll.closeAtMs) return "Closed";
+        return "Active";
+      }
+      if (typeof poll.openAtMs === "number" && nowMs < poll.openAtMs) return "Scheduled";
+      if (typeof poll.closeAtMs === "number" && nowMs >= poll.closeAtMs) return "Closed";
+      return "Active";
+    }
+
+    function statusBadgeHTML(status) {
+      if (status === "Active") return `<span class="badge badge-green">Active</span>`;
+      if (status === "Scheduled") return `<span class="badge badge-amber">Scheduled</span>`;
+      if (status === "Closed") return `<span class="badge badge-pink">Closed</span>`;
+      return `<span class="badge badge-muted">Deleted</span>`;
+    }
 
     function getStore(k, f) {
       try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
@@ -976,13 +928,12 @@
     function showToast(m) {
       const t = document.getElementById("toastBox");
       t.textContent = m; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
+      setTimeout(() => t.classList.remove("show"), 3200);
     }
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
     function todayISO() {
-      const now = new Date();
-      return formatDateISO(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+      return istPartsFromMs(Date.now()).dateStr;
     }
     function parseDateParts(dStr) {
       const [y, m, d] = dStr.split("-").map(Number);
@@ -998,14 +949,9 @@
       const dt = parseDateParts(dStr);
       const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      return {
-        dayName: days[dt.getDay()],
-        monthDay: `${months[dt.getMonth()]} ${dt.getDate()}`
-      };
+      return { dayName: days[dt.getDay()], monthDay: `${months[dt.getMonth()]} ${dt.getDate()}` };
     }
-    function formatStartLabel(slotStr) {
-      return slotStr.split(" – ")[0].replace(/^0/, "");
-    }
+    function formatStartLabel(slotStr) { return slotStr.split(" – ")[0].replace(/^0/, ""); }
     function isSunday(dStr) {
       if (!dStr) return false;
       return parseDateParts(dStr).getDay() === 0;
@@ -1014,6 +960,20 @@
     let currentUser = getStore("currentUser", null);
     let editApptId = null;
     let pWeekOffset = 0;
+    let editingPollId = null;
+    let deletingPollId = null;
+
+    function initDefaultPollScheduleInputs() {
+      const nowP = istPartsFromMs(Date.now());
+      const closeDefaultMs = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      const closeP = istPartsFromMs(closeDefaultMs);
+      document.getElementById("pOpenDate").value = nowP.dateStr;
+      document.getElementById("pOpenTime").value = nowP.timeStr;
+      document.getElementById("pCloseDate").value = closeP.dateStr;
+      document.getElementById("pCloseTime").value = closeP.timeStr;
+      document.getElementById("pAllowResults").checked = true;
+      document.getElementById("pSingleVote").checked = true;
+    }
 
     function togglePDrawer() {
       const list = document.getElementById("pNavList");
@@ -1034,12 +994,7 @@
       const pass = document.getElementById("mPass").value;
       const staff = COUNSELLORS[email];
       if (!staff || pass !== staff.pass) return showToast("Incorrect counsellor password.");
-      currentUser = {
-        role: "counsellor",
-        email,
-        name: staff.name,
-        shortLabel: staff.shortLabel
-      };
+      currentUser = { role: "counsellor", email, name: staff.name, shortLabel: staff.shortLabel };
       setStore("currentUser", currentUser);
       closeStaffModal();
       showToast("Signed in as " + staff.name);
@@ -1073,10 +1028,11 @@
       document.getElementById("pSidebarSub").textContent = `${currentUser.name} • Restricted Counsellor Workspace`;
       document.getElementById("pShortBadge").lastElementChild.textContent = shortLabel;
       document.getElementById("portalTitle").innerHTML = `Welcome, <em>${shortLabel}</em>`;
-      document.getElementById("pWelcomeSub").textContent = `Signed in as ${currentUser.name}. Manage your assigned student requests, slot availability, weekly session analytics, and student polls.`;
+      document.getElementById("pWelcomeSub").textContent = `Signed in as ${currentUser.name}. Manage your assigned student requests, slot availability, weekly session analytics, and IST polls.`;
       document.getElementById("pAssignedScope").textContent = `Scoped to ${shortLabel}`;
       document.getElementById("pNavList").classList.remove("collapsed");
       document.getElementById("pDrawerToggle").setAttribute("aria-expanded", "true");
+      initDefaultPollScheduleInputs();
       renderPAppts();
       renderPCal();
       renderPStats();
@@ -1103,6 +1059,7 @@
       document.querySelectorAll("#counsellorPortalView .coun-nav-item").forEach(b => b.classList.remove("active"));
       document.getElementById("pTab-" + t).style.display = "block";
       if (btn) btn.classList.add("active");
+      if (t === "polls") renderPPolls();
     }
 
     function renderPAppts() {
@@ -1291,12 +1248,13 @@
       Object.keys(localStorage)
         .filter(k => k.startsWith(prefix) && k !== "kes_currentUser")
         .forEach(k => localStorage.removeItem(k));
-      setStore("polls", DEFAULT_POLLS);
+      persistPollsState(buildDefaultPolls());
       setStore("currentUser", keepSession);
       pWeekOffset = 0;
       document.getElementById("pBtnPrevWeek").classList.remove("active");
       document.getElementById("pBtnCurrWeek").classList.add("active");
       document.getElementById("pBtnNextWeek").classList.remove("active");
+      initDefaultPollScheduleInputs();
       showToast("Demo data reset.");
       renderPAppts();
       renderPCal();
@@ -1322,46 +1280,313 @@
         </div>`).join("");
     }
 
+    function publishPPoll() {
+      const q = document.getElementById("pPollQ").value.trim();
+      const opts = ["pPollO1", "pPollO2", "pPollO3", "pPollO4"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+      const openDate = document.getElementById("pOpenDate").value;
+      const openTime = document.getElementById("pOpenTime").value;
+      const closeDate = document.getElementById("pCloseDate").value;
+      const closeTime = document.getElementById("pCloseTime").value;
+      const allowResults = document.getElementById("pAllowResults").checked;
+      const singleVote = document.getElementById("pSingleVote").checked;
+
+      if (!q || opts.length < 2) return showToast("Enter a poll question and at least 2 options.");
+      const openMs = istDateTimeToEpochMs(openDate, openTime);
+      const closeMs = istDateTimeToEpochMs(closeDate, closeTime);
+      if (!openMs || !closeMs) return showToast("Select valid IST opening and closing dates and times.");
+      if (closeMs <= openMs) return showToast("Closing date/time must be after opening date/time.");
+
+      const polls = getPollsStore();
+      const authorName = (currentUser && currentUser.name) ? currentUser.name : "Counsellor";
+      polls.unshift({
+        id: "poll_" + Date.now(),
+        author: authorName,
+        duration: "Scheduled IST Window",
+        question: q,
+        options: opts.map(text => ({ text, votes: 0 })),
+        openDate,
+        openTime,
+        closeDate,
+        closeTime,
+        openAtMs: openMs,
+        closeAtMs: closeMs,
+        manualOverride: null,
+        isDeleted: false,
+        deletedAtMs: null,
+        allowResults,
+        singleVote,
+        voters: {},
+        voteLog: []
+      });
+
+      persistPollsState(polls);
+      ["pPollQ", "pPollO1", "pPollO2", "pPollO3", "pPollO4"].forEach(id => document.getElementById(id).value = "");
+      initDefaultPollScheduleInputs();
+      showToast("Poll created and scheduled in IST!");
+      renderPPolls();
+    }
+
+    function openPollAction(pollId) {
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === pollId);
+      if (idx === -1) return;
+      const nowMs = Date.now();
+      polls[idx].isDeleted = false;
+      polls[idx].deletedAtMs = null;
+      polls[idx].manualOverride = "Active";
+      if (typeof polls[idx].closeAtMs === "number" && nowMs >= polls[idx].closeAtMs) {
+        const nextCloseMs = nowMs + 7 * 24 * 60 * 60 * 1000;
+        const cp = istPartsFromMs(nextCloseMs);
+        polls[idx].closeAtMs = nextCloseMs;
+        polls[idx].closeDate = cp.dateStr;
+        polls[idx].closeTime = cp.timeStr;
+      }
+      persistPollsState(polls);
+      showToast("Poll opened for voting.");
+      renderPPolls();
+    }
+
+    function closePollAction(pollId) {
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === pollId);
+      if (idx === -1) return;
+      polls[idx].manualOverride = "Closed";
+      persistPollsState(polls);
+      showToast("Poll closed.");
+      renderPPolls();
+    }
+
+    function reopenPollAction(pollId) {
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === pollId);
+      if (idx === -1) return;
+      const nowMs = Date.now();
+      polls[idx].isDeleted = false;
+      polls[idx].deletedAtMs = null;
+      polls[idx].manualOverride = "Active";
+      if (typeof polls[idx].closeAtMs === "number" && nowMs >= polls[idx].closeAtMs) {
+        const nextCloseMs = nowMs + 7 * 24 * 60 * 60 * 1000;
+        const cp = istPartsFromMs(nextCloseMs);
+        polls[idx].closeAtMs = nextCloseMs;
+        polls[idx].closeDate = cp.dateStr;
+        polls[idx].closeTime = cp.timeStr;
+      }
+      persistPollsState(polls);
+      showToast("Poll reopened.");
+      renderPPolls();
+    }
+
+    function toggleResultsPermission(pollId) {
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === pollId);
+      if (idx === -1) return;
+      polls[idx].allowResults = !polls[idx].allowResults;
+      persistPollsState(polls);
+      showToast(polls[idx].allowResults ? "Student results enabled." : "Student results hidden.");
+      renderPPolls();
+    }
+
+    function openEditPollModal(pollId) {
+      const poll = getPollsStore().find(p => p.id === pollId);
+      if (!poll) return;
+      editingPollId = pollId;
+      document.getElementById("epQ").value = poll.question;
+      document.getElementById("epO1").value = poll.options[0]?.text || "";
+      document.getElementById("epO2").value = poll.options[1]?.text || "";
+      document.getElementById("epO3").value = poll.options[2]?.text || "";
+      document.getElementById("epO4").value = poll.options[3]?.text || "";
+      const op = istPartsFromMs(poll.openAtMs);
+      const cp = istPartsFromMs(poll.closeAtMs);
+      document.getElementById("epOpenDate").value = poll.openDate || op.dateStr;
+      document.getElementById("epOpenTime").value = poll.openTime || op.timeStr;
+      document.getElementById("epCloseDate").value = poll.closeDate || cp.dateStr;
+      document.getElementById("epCloseTime").value = poll.closeTime || cp.timeStr;
+      document.getElementById("epAllowResults").checked = Boolean(poll.allowResults);
+      document.getElementById("epSingleVote").checked = Boolean(poll.singleVote);
+      document.getElementById("editPollModal").classList.add("open");
+    }
+
+    function closeEditPollModal() {
+      editingPollId = null;
+      document.getElementById("editPollModal").classList.remove("open");
+    }
+
+    function saveEditedPoll() {
+      if (!editingPollId) return;
+      const q = document.getElementById("epQ").value.trim();
+      const texts = ["epO1", "epO2", "epO3", "epO4"].map(id => document.getElementById(id).value.trim());
+      const openDate = document.getElementById("epOpenDate").value;
+      const openTime = document.getElementById("epOpenTime").value;
+      const closeDate = document.getElementById("epCloseDate").value;
+      const closeTime = document.getElementById("epCloseTime").value;
+      const allowResults = document.getElementById("epAllowResults").checked;
+      const singleVote = document.getElementById("epSingleVote").checked;
+
+      const validTexts = texts.filter(Boolean);
+      if (!q || validTexts.length < 2) return showToast("Question and at least 2 options are required.");
+      const openMs = istDateTimeToEpochMs(openDate, openTime);
+      const closeMs = istDateTimeToEpochMs(closeDate, closeTime);
+      if (!openMs || !closeMs) return showToast("Select valid IST opening and closing dates/times.");
+      if (closeMs <= openMs) return showToast("Closing time must be after opening time.");
+
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === editingPollId);
+      if (idx === -1) return;
+
+      const oldOpts = polls[idx].options || [];
+      const nextOpts = validTexts.map((t, i) => ({
+        text: t,
+        votes: oldOpts[i] ? Number(oldOpts[i].votes) || 0 : 0
+      }));
+
+      polls[idx].question = q;
+      polls[idx].options = nextOpts;
+      polls[idx].openDate = openDate;
+      polls[idx].openTime = openTime;
+      polls[idx].closeDate = closeDate;
+      polls[idx].closeTime = closeTime;
+      polls[idx].openAtMs = openMs;
+      polls[idx].closeAtMs = closeMs;
+      polls[idx].allowResults = allowResults;
+      polls[idx].singleVote = singleVote;
+      if (polls[idx].manualOverride === "Closed" && Date.now() < closeMs) {
+        polls[idx].manualOverride = null;
+      }
+
+      persistPollsState(polls);
+      closeEditPollModal();
+      showToast("Poll updated.");
+      renderPPolls();
+    }
+
+    function openDeletePollModal(pollId) {
+      const poll = getPollsStore().find(p => p.id === pollId);
+      if (!poll) return;
+      deletingPollId = pollId;
+      document.getElementById("deletePollWarning").textContent =
+        `Permanently delete "${poll.question}"? Its status will become Deleted and students will no longer see it for voting.`;
+      document.getElementById("deletePollModal").classList.add("open");
+    }
+
+    function closeDeletePollModal() {
+      deletingPollId = null;
+      document.getElementById("deletePollModal").classList.remove("open");
+    }
+
+    function confirmDeletePoll() {
+      if (!deletingPollId) return;
+      const polls = getPollsStore();
+      const idx = polls.findIndex(p => p.id === deletingPollId);
+      if (idx > -1) {
+        polls[idx].isDeleted = true;
+        polls[idx].deletedAtMs = Date.now();
+        persistPollsState(polls);
+        showToast("Poll permanently deleted.");
+      }
+      closeDeletePollModal();
+      renderPPolls();
+    }
+
     function renderPPolls() {
-      const polls = getStore("polls", DEFAULT_POLLS);
-      document.getElementById("pPollsList").innerHTML = polls.map(p => {
-        const total = p.options.reduce((s, o) => s + o.votes, 0);
+      const clockEl = document.getElementById("pIstClockBadge");
+      if (clockEl) clockEl.textContent = "IST Now: " + formatISTDisplay(Date.now());
+
+      const listEl = document.getElementById("pPollsList");
+      if (!listEl) return;
+
+      const polls = getPollsStore();
+      const nowMs = Date.now();
+
+      listEl.innerHTML = polls.map(p => {
+        const status = computePollStatus(p, nowMs);
+        const total = p.options.reduce((s, o) => s + (Number(o.votes) || 0), 0);
+        const votersCount = Object.keys(p.voters || {}).length;
+        const recentVotes = (p.voteLog || []).slice(-5).reverse();
+
+        let controlButtons = "";
+        if (!p.isDeleted) {
+          if (status === "Closed" || status === "Scheduled") {
+            controlButtons += `<button type="button" class="btn btn-success btn-sm" onclick="openPollAction('${p.id}')">${status === "Closed" ? "Reopen / Open Poll" : "Open Poll Now"}</button>`;
+          } else {
+            controlButtons += `<button type="button" class="btn btn-danger btn-sm" onclick="closePollAction('${p.id}')">Close Poll</button>`;
+          }
+          controlButtons += `<button type="button" class="btn btn-card btn-sm" onclick="openEditPollModal('${p.id}')">Edit Poll</button>`;
+          controlButtons += `<button type="button" class="btn btn-soft btn-sm" onclick="toggleResultsPermission('${p.id}')">${p.allowResults ? "Hide Student Results" : "Show Student Results"}</button>`;
+          controlButtons += `<button type="button" class="btn btn-danger btn-sm" onclick="openDeletePollModal('${p.id}')">Delete Poll</button>`;
+        } else {
+          controlButtons += `<span class="badge badge-muted">Permanently Deleted (${formatISTDisplay(p.deletedAtMs)})</span>`;
+        }
+
         return `
-          <div class="poll-card">
-            <div style="display:flex; justify-content:space-between; gap:8px;">
-              <span class="badge badge-blue">${p.duration}</span>
-              <span class="badge badge-purple">${p.author}</span>
+          <div class="poll-card ${p.isDeleted ? "is-deleted" : ""}">
+            <div class="poll-meta-row">
+              <div class="poll-badges">
+                ${statusBadgeHTML(status)}
+                <span class="badge badge-purple">By ${p.author}</span>
+                <span class="badge badge-blue">${p.allowResults ? "Results Visible to Students" : "Results Hidden from Students"}</span>
+                <span class="badge badge-purple">${p.singleVote ? "1 Vote / Student" : "Multi-Vote"}</span>
+              </div>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">${total} vote(s) • ${votersCount} voter(s)</span>
             </div>
-            <div style="font-weight:800; margin-top:8px;">${p.question}</div>
+
+            <div style="font-weight:800; font-size:1.05rem; margin-top:10px;">${p.question}</div>
+            <div class="poll-schedule-info">
+              <strong>Opens (IST):</strong> ${formatISTDisplay(p.openAtMs)} &nbsp;•&nbsp;
+              <strong>Closes (IST):</strong> ${formatISTDisplay(p.closeAtMs)}
+            </div>
+
             ${p.options.map(o => {
-              const pct = total > 0 ? Math.round((o.votes / total) * 100) : 0;
-              return `<div class="poll-opt-top"><span>${o.text}</span><span>${pct}% (${o.votes})</span></div>
+              const votes = Number(o.votes) || 0;
+              const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
+              return `
+                <div class="poll-opt-top"><span>${o.text}</span><span>${pct}% (${votes})</span></div>
                 <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%;"></div></div>`;
             }).join("")}
+
+            <div class="voter-box">
+              <strong>Student Vote Records:</strong>
+              ${recentVotes.length ? recentVotes.map(v => `
+                <div class="voter-item">• <strong>${v.voterName || v.voterId}</strong> voted for <em>${v.optionText}</em> (${formatISTDisplay(v.votedAtMs)})</div>
+              `).join("") : `<div class="voter-item">No recorded student vote entries yet (${total} total tally).</div>`}
+            </div>
+
+            <div class="poll-actions-bar">
+              ${controlButtons}
+            </div>
           </div>`;
       }).join("");
     }
 
-    function publishPPoll() {
-      const q = document.getElementById("pPollQ").value.trim();
-      const opts = ["pPollO1", "pPollO2", "pPollO3", "pPollO4"].map(id => document.getElementById(id).value.trim()).filter(Boolean);
-      if (!q || opts.length < 2) return showToast("Enter a question and at least 2 options.");
-      const polls = getStore("polls", DEFAULT_POLLS);
-      polls.unshift({
-        id: "poll_" + Date.now(),
-        author: "By " + currentUser.name.replace(" Ma’am", ""),
-        duration: "Active Poll • 7 Days",
-        question: q,
-        options: opts.map(text => ({ text, votes: 0 })),
-        voters: {}
+    function runSchedulerTick() {
+      const polls = getPollsStore();
+      let changed = false;
+      const nowMs = Date.now();
+      polls.forEach(p => {
+        if (!p.isDeleted && p.manualOverride === "Active" && typeof p.closeAtMs === "number" && nowMs >= p.closeAtMs) {
+          p.manualOverride = null;
+          changed = true;
+        }
       });
-      setStore("polls", polls);
-      ["pPollQ", "pPollO1", "pPollO2", "pPollO3", "pPollO4"].forEach(id => document.getElementById(id).value = "");
-      showToast("Poll published!");
-      renderPPolls();
+      if (changed) persistPollsState(polls);
+      if (currentUser && currentUser.role === "counsellor") {
+        renderPPolls();
+      }
     }
 
+    window.addEventListener("storage", (e) => {
+      if (e.key === "kes_polls" && currentUser && currentUser.role === "counsellor") {
+        renderPPolls();
+      }
+    });
+    window.addEventListener("kes_polls_updated", () => {
+      if (currentUser && currentUser.role === "counsellor") {
+        renderPPolls();
+      }
+    });
+
+    getPollsStore();
     syncPortal();
+    setInterval(runSchedulerTick, 1000);
   </script>
 </body>
 </html>
