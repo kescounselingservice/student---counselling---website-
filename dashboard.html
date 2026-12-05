@@ -153,17 +153,23 @@
       background: var(--surface); border-radius: var(--radius-lg); padding: 20px;
       box-shadow: var(--shadow-card); border: 1px solid var(--border-soft); margin-bottom: 14px;
     }
+    .poll-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 8px; }
     .poll-opt-btn {
       width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px;
       border-radius: 14px; border: 1.5px solid var(--border-soft);
       background: #fcfbfe; font-family: inherit; font-weight: 700; font-size: 0.88rem;
       cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .poll-opt-btn:hover { border-color: var(--primary); background: #f8f3ff; }
+    .poll-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8f3ff; }
     .poll-opt-btn.voted { border-color: var(--primary); background: #f3ecfc; color: var(--primary); }
-    .poll-opt-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .poll-opt-btn:disabled { cursor: not-allowed; opacity: 0.72; background: #f4f3fa; }
+    .poll-opt-top { display: flex; justify-content: space-between; margin-bottom: 5px; gap: 8px; }
     .poll-bar-bg { width: 100%; height: 7px; background: #e5def2; border-radius: 99px; overflow: hidden; }
     .poll-bar-fill { height: 100%; background: var(--grad-primary); border-radius: 99px; }
+    .results-locked-note {
+      margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+      background: #f5f2fc; color: var(--text-muted); font-size: 0.84rem; font-weight: 600;
+    }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -242,7 +248,7 @@
       <div>
         <span class="badge badge-purple" id="dashBadge">Student &amp; Community Hub</span>
         <h1 id="dashHeading">Your <span>MindSpace Dashboard</span></h1>
-        <p id="dashSub">Track your counselling session requests, cancel if needed, and vote on upcoming group discussion polls.</p>
+        <p id="dashSub">Track your counselling session requests, cancel if needed, and vote in active IST polls.</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a href="book.html" class="btn btn-primary btn-sm">+ Book New Session</a>
@@ -250,7 +256,6 @@
       </div>
     </section>
 
-    <!-- STUDENT PROFILE / LOOKUP BAR -->
     <div class="card" style="margin-bottom:20px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h3>Student Profile &amp; Request Lookup</h3>
@@ -280,7 +285,6 @@
       <button type="button" class="tab-pill" onclick="switchDashTab('polls', this)">Student Polls</button>
     </div>
 
-    <!-- SESSIONS TAB -->
     <div id="dTab-bookings">
       <div class="cards-grid">
         <div class="card">
@@ -294,7 +298,6 @@
       </div>
     </div>
 
-    <!-- POLLS TAB -->
     <div id="dTab-polls" style="display:none;">
       <div id="dPollsList"></div>
     </div>
@@ -307,33 +310,147 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const DEFAULT_POLLS = [
-      {
-        id: "poll_kinnari_1",
-        author: "By Kinnari Mehta",
-        duration: "Active Poll • 7 Days",
-        question: "Which Group Counselling topic would support you most this month?",
-        options: [
-          { text: "Managing Academic & Exam Pressure", votes: 14 },
-          { text: "Social Confidence & Public Speaking", votes: 11 },
-          { text: "Healthy Daily Routines & Focus", votes: 9 },
-          { text: "Positive Peer Communication", votes: 6 }
-        ],
-        voters: {}
-      },
-      {
-        id: "poll_vainavi_1",
-        author: "By Vainavi Khumta",
-        duration: "Active Poll • 3 Days",
-        question: "Which time window is easiest for you to attend Group Discussions?",
-        options: [
-          { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
-          { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
-          { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
-        ],
-        voters: {}
+    const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+    function istPartsFromMs(ms) {
+      const d = new Date(ms + IST_OFFSET_MS);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      const hh = String(d.getUTCHours()).padStart(2, "0");
+      const mm = String(d.getUTCMinutes()).padStart(2, "0");
+      return { dateStr: `${y}-${m}-${day}`, timeStr: `${hh}:${mm}`, year: y, month: d.getUTCMonth(), day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() };
+    }
+
+    function istDateTimeToEpochMs(dateStr, timeStr) {
+      if (!dateStr || !timeStr) return null;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const [hh, mm] = timeStr.split(":").map(Number);
+      if ([y, m, d, hh, mm].some(Number.isNaN)) return null;
+      return Date.UTC(y, m - 1, d, hh, mm, 0) - IST_OFFSET_MS;
+    }
+
+    function formatISTDisplay(epochMs) {
+      if (typeof epochMs !== "number" || Number.isNaN(epochMs)) return "Not set";
+      const p = istPartsFromMs(epochMs);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const h12 = p.hour % 12 === 0 ? 12 : p.hour % 12;
+      const ampm = p.hour >= 12 ? "PM" : "AM";
+      return `${p.day} ${months[p.month]} ${p.year}, ${String(h12).padStart(2, "0")}:${p.minute} ${ampm} IST`;
+    }
+
+    function formatCountdown(targetMs, nowMs) {
+      const diff = Math.max(0, targetMs - nowMs);
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (days > 0) return `${days}d ${hrs}h ${mins}m`;
+      return `${hrs}h ${mins}m ${secs}s`;
+    }
+
+    function buildDefaultPolls() {
+      const base = istPartsFromMs(Date.now());
+      const openMs = istDateTimeToEpochMs(base.dateStr, "00:00");
+      const closeMs = openMs + 7 * 24 * 60 * 60 * 1000;
+      const close3Ms = openMs + 3 * 24 * 60 * 60 * 1000;
+      const openP = istPartsFromMs(openMs);
+      const closeP = istPartsFromMs(closeMs);
+      const close3P = istPartsFromMs(close3Ms);
+
+      return [
+        {
+          id: "poll_kinnari_1",
+          author: "Kinnari Mehta Ma’am",
+          duration: "Scheduled IST Window",
+          question: "Which Group Counselling topic would support you most this month?",
+          options: [
+            { text: "Managing Academic & Exam Pressure", votes: 14 },
+            { text: "Social Confidence & Public Speaking", votes: 11 },
+            { text: "Healthy Daily Routines & Focus", votes: 9 },
+            { text: "Positive Peer Communication", votes: 6 }
+          ],
+          openDate: openP.dateStr, openTime: openP.timeStr,
+          closeDate: closeP.dateStr, closeTime: closeP.timeStr,
+          openAtMs: openMs, closeAtMs: closeMs,
+          manualOverride: null, isDeleted: false, deletedAtMs: null,
+          allowResults: true, singleVote: true, voters: {}, voteLog: []
+        },
+        {
+          id: "poll_vainavi_1",
+          author: "Vainavi Kumta Ma’am",
+          duration: "Scheduled IST Window",
+          question: "Which time window is easiest for you to attend Group Discussions?",
+          options: [
+            { text: "Morning (10:30 AM – 11:30 AM)", votes: 8 },
+            { text: "Midday (12:30 PM – 02:00 PM)", votes: 15 },
+            { text: "Afternoon (03:00 PM – 04:00 PM)", votes: 10 }
+          ],
+          openDate: openP.dateStr, openTime: openP.timeStr,
+          closeDate: close3P.dateStr, closeTime: close3P.timeStr,
+          openAtMs: openMs, closeAtMs: close3Ms,
+          manualOverride: null, isDeleted: false, deletedAtMs: null,
+          allowResults: true, singleVote: true, voters: {}, voteLog: []
+        }
+      ];
+    }
+
+    function normalizePoll(raw) {
+      const nowMs = Date.now();
+      const openMs = typeof raw.openAtMs === "number" ? raw.openAtMs : (istDateTimeToEpochMs(raw.openDate, raw.openTime) ?? (nowMs - 3600000));
+      const closeMs = typeof raw.closeAtMs === "number" ? raw.closeAtMs : (istDateTimeToEpochMs(raw.closeDate, raw.closeTime) ?? (nowMs + 7 * 86400000));
+      const oParts = istPartsFromMs(openMs);
+      const cParts = istPartsFromMs(closeMs);
+      return {
+        id: raw.id || ("poll_" + Math.random().toString(36).slice(2, 8)),
+        author: raw.author || "Counsellor",
+        duration: raw.duration || "IST Schedule",
+        question: raw.question || "",
+        options: Array.isArray(raw.options) ? raw.options.map(o => ({ text: o.text || "", votes: Number(o.votes) || 0 })) : [],
+        openDate: raw.openDate || oParts.dateStr,
+        openTime: raw.openTime || oParts.timeStr,
+        closeDate: raw.closeDate || cParts.dateStr,
+        closeTime: raw.closeTime || cParts.timeStr,
+        openAtMs: openMs,
+        closeAtMs: closeMs,
+        manualOverride: raw.manualOverride || null,
+        isDeleted: Boolean(raw.isDeleted),
+        deletedAtMs: raw.deletedAtMs || null,
+        allowResults: raw.allowResults !== undefined ? Boolean(raw.allowResults) : true,
+        singleVote: raw.singleVote !== undefined ? Boolean(raw.singleVote) : true,
+        voters: raw.voters && typeof raw.voters === "object" ? raw.voters : {},
+        voteLog: Array.isArray(raw.voteLog) ? raw.voteLog : []
+      };
+    }
+
+    function getPollsStore() {
+      const raw = getStore("polls", null);
+      if (!Array.isArray(raw) || raw.length === 0) {
+        const seeded = buildDefaultPolls();
+        setStore("polls", seeded);
+        return seeded;
       }
-    ];
+      return raw.map(normalizePoll);
+    }
+
+    function persistPollsState(polls) {
+      const normalized = polls.map(normalizePoll);
+      setStore("polls", normalized);
+      window.dispatchEvent(new CustomEvent("kes_polls_updated", { detail: normalized }));
+    }
+
+    function computePollStatus(poll, nowMs = Date.now()) {
+      if (poll.isDeleted) return "Deleted";
+      if (poll.manualOverride === "Closed") return "Closed";
+      if (poll.manualOverride === "Active") {
+        if (typeof poll.closeAtMs === "number" && nowMs >= poll.closeAtMs) return "Closed";
+        return "Active";
+      }
+      if (typeof poll.openAtMs === "number" && nowMs < poll.openAtMs) return "Scheduled";
+      if (typeof poll.closeAtMs === "number" && nowMs >= poll.closeAtMs) return "Closed";
+      return "Active";
+    }
 
     function getStore(k, f) {
       try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
@@ -348,15 +465,22 @@
     function toggleMobileMenu() { document.getElementById("navLinks").classList.toggle("open"); }
     function closeMobileMenu() { document.getElementById("navLinks").classList.remove("open"); }
 
-    function getVoterKey() {
+    function getVoterIdentity() {
       const u = getStore("currentUser", null);
-      if (u && u.email) return u.email.toLowerCase();
+      const emailInput = document.getElementById("dEmail")?.value?.trim().toLowerCase();
+      const nameInput = document.getElementById("dName")?.value?.trim();
+      if (u && u.email) {
+        return { key: u.email.toLowerCase(), label: u.name || u.email };
+      }
+      if (emailInput) {
+        return { key: emailInput, label: nameInput || emailInput };
+      }
       let anon = localStorage.getItem("kes_anonVoter");
       if (!anon) {
         anon = "anon_" + Math.random().toString(36).slice(2, 10);
         localStorage.setItem("kes_anonVoter", anon);
       }
-      return anon;
+      return { key: anon, label: nameInput || "Student (" + anon.slice(-4) + ")" };
     }
 
     function switchDashTab(tab, btn) {
@@ -377,12 +501,7 @@
       if (existing && existing.role === "counsellor") {
         showToast("Counsellor session active. Filtering view by entered email.");
       } else {
-        setStore("currentUser", {
-          role: "student",
-          name: name || "Student",
-          email,
-          studentClass
-        });
+        setStore("currentUser", { role: "student", name: name || "Student", email, studentClass });
         showToast("Student profile saved.");
       }
       syncDashboard();
@@ -455,51 +574,136 @@
     }
 
     function votePoll(pollId, optIdx) {
-      const polls = getStore("polls", DEFAULT_POLLS);
-      const p = polls.find(x => x.id === pollId);
-      if (!p) return;
-      p.voters = p.voters || {};
-      const vk = getVoterKey();
-      const prev = p.voters[vk];
-      if (prev === optIdx) return showToast("You already selected this option.");
-      if (typeof prev === "number" && p.options[prev]) {
-        p.options[prev].votes = Math.max(0, p.options[prev].votes - 1);
+      const polls = getPollsStore();
+      const idx = polls.findIndex(x => x.id === pollId);
+      if (idx === -1) return;
+      const p = polls[idx];
+      const nowMs = Date.now();
+      const status = computePollStatus(p, nowMs);
+
+      if (status !== "Active") {
+        renderPolls();
+        return showToast("This poll is not open for voting right now.");
       }
-      p.options[optIdx].votes += 1;
-      p.voters[vk] = optIdx;
-      setStore("polls", polls);
+
+      const voter = getVoterIdentity();
+      p.voters = p.voters || {};
+      p.voteLog = p.voteLog || [];
+      const prev = p.voters[voter.key];
+
+      if (p.singleVote) {
+        if (typeof prev === "number") {
+          renderPolls();
+          return showToast("You have already cast your single vote in this poll.");
+        }
+        p.options[optIdx].votes = (Number(p.options[optIdx].votes) || 0) + 1;
+        p.voters[voter.key] = optIdx;
+        p.voteLog.push({
+          voterId: voter.key,
+          voterName: voter.label,
+          optionText: p.options[optIdx].text,
+          votedAtMs: nowMs
+        });
+      } else {
+        p.options[optIdx].votes = (Number(p.options[optIdx].votes) || 0) + 1;
+        p.voters[voter.key] = optIdx;
+        p.voteLog.push({
+          voterId: voter.key,
+          voterName: voter.label,
+          optionText: p.options[optIdx].text,
+          votedAtMs: nowMs
+        });
+      }
+
+      persistPollsState(polls);
       showToast("Vote recorded!");
       renderPolls();
     }
 
     function renderPolls() {
-      const polls = getStore("polls", DEFAULT_POLLS);
-      const vk = getVoterKey();
+      const nowMs = Date.now();
+      const polls = getPollsStore().filter(p => !p.isDeleted);
+      const voter = getVoterIdentity();
+
+      if (!polls.length) {
+        document.getElementById("dPollsList").innerHTML = `<div class="poll-card"><p>No polls available right now.</p></div>`;
+        return;
+      }
+
       document.getElementById("dPollsList").innerHTML = polls.map(p => {
-        const total = p.options.reduce((s, o) => s + o.votes, 0);
-        const myChoice = (p.voters || {})[vk];
+        const status = computePollStatus(p, nowMs);
+        const total = p.options.reduce((s, o) => s + (Number(o.votes) || 0), 0);
+        const myChoice = (p.voters || {})[voter.key];
+        const canVote = status === "Active" && (!p.singleVote || typeof myChoice !== "number");
+        const showResults = Boolean(p.allowResults);
+
+        let statusBadge = `<span class="badge badge-green">Active</span>`;
+        let timingText = `Closes: <strong>${formatISTDisplay(p.closeAtMs)}</strong> • Countdown: <strong>${formatCountdown(p.closeAtMs, nowMs)}</strong>`;
+
+        if (status === "Scheduled") {
+          statusBadge = `<span class="badge badge-amber">Scheduled</span>`;
+          timingText = `Opens: <strong>${formatISTDisplay(p.openAtMs)}</strong> • Starts in: <strong>${formatCountdown(p.openAtMs, nowMs)}</strong>`;
+        } else if (status === "Closed") {
+          statusBadge = `<span class="badge badge-pink">Closed</span>`;
+          timingText = `Closed on <strong>${formatISTDisplay(p.closeAtMs)}</strong> • Voting unavailable`;
+        }
+
         return `
           <div class="poll-card">
-            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span class="badge badge-blue">${p.duration}</span>
-              <span class="badge badge-purple">${p.author}</span>
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${statusBadge}
+                <span class="badge badge-purple">By ${p.author}</span>
+              </div>
+              <span class="badge badge-blue">${p.singleVote ? "1 Vote / Student" : "Multi-Vote"}</span>
             </div>
+
             <div style="font-weight:800; font-size:1.05rem; margin-top:10px;">${p.question}</div>
-            ${p.options.map((o, idx) => {
-              const pct = total > 0 ? Math.round((o.votes / total) * 100) : 0;
-              const isVoted = myChoice === idx;
+            <div class="poll-meta">${timingText}</div>
+
+            ${p.options.map((o, optIdx) => {
+              const votes = Number(o.votes) || 0;
+              const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
+              const isVoted = myChoice === optIdx;
+              const disabledAttr = canVote ? "" : "disabled";
+              const statsLabel = showResults ? `${pct}% (${votes})` : (isVoted ? "Voted" : "Hidden");
+              const barWidth = showResults ? pct : (isVoted ? 100 : 0);
+
               return `
-                <button type="button" class="poll-opt-btn ${isVoted ? "voted" : ""}" onclick="votePoll('${p.id}', ${idx})">
+                <button type="button" class="poll-opt-btn ${isVoted ? "voted" : ""}" ${disabledAttr} onclick="votePoll('${p.id}', ${optIdx})">
                   <div class="poll-opt-top">
                     <span>${isVoted ? "✓ " : ""}${o.text}</span>
-                    <span>${pct}% (${o.votes})</span>
+                    <span>${statsLabel}</span>
                   </div>
-                  <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${pct}%;"></div></div>
+                  <div class="poll-bar-bg"><div class="poll-bar-fill" style="width:${barWidth}%;"></div></div>
                 </button>`;
             }).join("")}
+
+            ${!showResults ? `<div class="results-locked-note">Poll results are currently restricted by the counsellor.</div>` : ""}
+            ${status === "Closed" ? `<div class="results-locked-note">Voting has ended for this poll.</div>` : ""}
+            ${status === "Scheduled" ? `<div class="results-locked-note">This poll is scheduled to open automatically in IST.</div>` : ""}
           </div>`;
       }).join("");
     }
+
+    function runDashboardSchedulerTick() {
+      const polls = getPollsStore();
+      let changed = false;
+      const nowMs = Date.now();
+      polls.forEach(p => {
+        if (!p.isDeleted && p.manualOverride === "Active" && typeof p.closeAtMs === "number" && nowMs >= p.closeAtMs) {
+          p.manualOverride = null;
+          changed = true;
+        }
+      });
+      if (changed) persistPollsState(polls);
+      renderPolls();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "kes_polls") renderPolls();
+    });
+    window.addEventListener("kes_polls_updated", () => renderPolls());
 
     function syncDashboard() {
       const u = getStore("currentUser", null);
@@ -507,7 +711,7 @@
       if (u && u.role === "counsellor") {
         document.getElementById("dashBadge").textContent = "Counsellor Signed In";
         document.getElementById("dashHeading").innerHTML = `Welcome, <span>${u.shortLabel || u.name}</span>`;
-        document.getElementById("dashSub").textContent = "Switch to the Counsellor Workspace to manage your calendar grid, requests, and polls.";
+        document.getElementById("dashSub").textContent = "Switch to the Counsellor Workspace to manage your calendar grid, requests, and IST polls.";
         document.getElementById("navStaffBtn").textContent = "Open Workspace";
         signOutBtn.style.display = "none";
       } else if (u && u.role === "student") {
@@ -522,11 +726,13 @@
         document.getElementById("dashHeading").innerHTML = `Your <span>MindSpace Dashboard</span>`;
         signOutBtn.style.display = "none";
       }
+      getPollsStore();
       renderBookings();
       renderPolls();
     }
 
     syncDashboard();
+    setInterval(runDashboardSchedulerTick, 1000);
   </script>
 </body>
 </html>
