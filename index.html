@@ -2,1043 +2,397 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KES MindSpace — Student Counselling</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KES MindSpace — Student Counselling &amp; Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f6f2fc;
-      --bg-hero: linear-gradient(180deg, #f3ecfc 0%, #fbf7fb 58%, #f5f2fa 100%);
+      --bg-page: #f8f7fc;
       --surface: #ffffff;
-      --surface-soft: #efeaf7;
-      --surface-pill: #f6f2fb;
-      --text-main: #181322;
-      --text-muted: #5a526b;
-      --border-soft: #e3daf2;
-      --border-input: #b8a8cf;
-      --accent-start: #7625e8;
-      --accent-end: #c61568;
-      --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-end));
-      --success: #156f3e;
-      --danger: #b42318;
-      --radius-card: 28px;
+      --text-main: #1b1729;
+      --text-muted: #6c6680;
+      --primary: #7426b8;
+      --primary-pink: #b31b76;
+      --grad-primary: linear-gradient(135deg, #6d28d9 0%, #8b2094 55%, #b31b76 100%);
+      --grad-hero: linear-gradient(155deg, #f3e8ff 0%, #fce7f3 50%, #e0f2fe 100%);
+      --pill-purple-bg: #f1ebfa;
+      --pill-purple-text: #7426b8;
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-text: #be185d;
+      --pill-blue-bg: #e2f2fc;
+      --pill-blue-text: #3b82b6;
+      --border-soft: #e6e0f2;
+      --shadow-card: 0 10px 30px -5px rgba(27, 23, 41, 0.06);
+      --radius-xl: 28px;
       --radius-lg: 22px;
-      --radius-input: 16px;
       --radius-pill: 999px;
-      --shadow-card: 0 14px 36px rgba(28, 18, 48, 0.07);
-      --shadow-modal: 0 24px 60px rgba(24, 15, 42, 0.24);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.5;
-      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 14px 14px 40px;
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
     }
-
-    /* Top Header Card */
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 14px;
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 1.12rem;
     }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
     .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #f8e9f1;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: var(--accent-end);
-      font-size: 1.2rem;
-      font-weight: 800;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #fce7f3; color: var(--primary-pink);
+      display: grid; place-items: center; flex-shrink: 0;
     }
+    .brand span em { font-style: normal; color: var(--primary-pink); }
 
-    .brand-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
     }
-
-    .brand-sub {
-      margin: 1px 0 0;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+    .nav-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--text-muted);
+      font-weight: 700; font-size: 0.88rem;
+      padding: 9px 14px; border-radius: var(--radius-pill);
+      transition: background 0.15s ease, color 0.15s ease;
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .nav-links a:hover {
+      background: #f5f0fc; color: var(--primary);
     }
-
-    .btn-gradient {
-      background: var(--accent-gradient);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 12px 20px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+    .nav-links a.active {
+      background: var(--grad-primary); color: #ffffff;
+      box-shadow: 0 6px 16px rgba(116, 38, 184, 0.24);
     }
+    .nav-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .btn-gradient:active {
-      transform: scale(0.98);
+    .nav-actions {
+      display: flex; align-items: center; gap: 8px;
     }
-
-    .btn-gradient:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--accent-start);
-      border: 1.5px solid #cbbbe4;
-      border-radius: var(--radius-pill);
-      padding: 11px 18px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: background-color 0.14s ease;
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-soft);
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--text-main);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 11px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background-color 0.14s ease;
-    }
-
-    .btn-soft:hover {
-      background: #e4ddf2;
-    }
-
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-soft);
-      color: var(--text-main);
-      font-size: 1.15rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    /* Hero Card */
-    .hero-card {
-      background: var(--bg-hero);
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 50%;
+      background: #f3ecfc; color: var(--text-main);
       border: 1px solid var(--border-soft);
-      border-radius: var(--radius-card);
-      padding: 24px 20px;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--radius-pill); font-family: inherit;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; border: none;
+      text-decoration: none; transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--grad-primary); color: #fff; box-shadow: 0 8px 20px rgba(139, 32, 148, 0.25); }
+    .btn-soft { background: var(--surface); color: var(--text-main); border: 1.5px solid var(--border-soft); }
+    .btn-sm { padding: 8px 15px; font-size: 0.84rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--radius-pill);
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .badge-purple { background: var(--pill-purple-bg); color: var(--pill-purple-text); }
+    .badge-pink { background: var(--pill-pink-bg); color: var(--pill-pink-text); }
+    .badge-blue { background: var(--pill-blue-bg); color: var(--pill-blue-text); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero {
+      background: var(--grad-hero); border-radius: var(--radius-xl); padding: 30px 22px;
+      border: 1px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-card); margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); font-weight: 800; line-height: 1.15; margin: 12px 0; }
+    .hero h1 span { color: var(--primary-pink); }
+    .hero p { color: var(--text-muted); max-width: 640px; font-size: 0.98rem; margin-bottom: 20px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius-lg); padding: 22px;
+      box-shadow: var(--shadow-card); border: 1px solid var(--border-soft);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .card h3 { font-size: 1.16rem; font-weight: 800; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
+
+    .auth-strip {
+      margin-top: 24px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-card);
-      margin-bottom: 16px;
-    }
-
-    .safe-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-pill);
-      padding: 8px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #261b3d;
-      margin-bottom: 16px;
-    }
-
-    .hero-title {
-      margin: 0 0 14px;
-      font-size: 2.05rem;
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
-
-    .hero-title .highlight {
-      color: var(--accent-end);
-    }
-
-    .hero-copy {
-      margin: 0 0 22px;
-      font-size: 1.02rem;
-      color: #2f283d;
-    }
-
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      width: 100%;
-    }
-
-    /* Session & Dashboard Card */
-    .dashboard-card,
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-card);
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .section-sub {
-      margin: 0 0 16px;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .status-banner {
-      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--surface-pill);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      gap: 14px;
+    }
+    .auth-strip h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+    .auth-strip p { color: var(--text-muted); font-size: 0.9rem; }
+
+    footer {
+      text-align: center; padding: 24px 16px; color: var(--text-muted);
+      font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
     }
 
-    .status-name {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .status-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .field-label span {
-      color: var(--accent-end);
-    }
-
-    .field-input,
-    .field-select {
-      width: 100%;
-      padding: 13px 15px;
-      font-size: 0.98rem;
-      color: var(--text-main);
-      background: var(--surface);
-      border: 1.5px solid var(--border-input);
-      border-radius: var(--radius-input);
-      outline: none;
-    }
-
-    .field-input:focus,
-    .field-select:focus {
-      border-color: var(--accent-start);
-      box-shadow: 0 0 0 3px rgba(118, 37, 232, 0.14);
-    }
-
-    .booking-list {
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .booking-item {
-      border: 1px solid var(--border-soft);
-      background: #faf8fd;
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .badge-pending {
-      background: #efe7fb;
-      color: var(--accent-start);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-
-    /* Dual-Auth Modal */
-    .auth-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(21, 14, 36, 0.48);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2000;
-    }
-
-    .auth-backdrop.is-open {
-      display: flex;
-    }
-
-    .auth-modal {
-      width: 100%;
-      max-width: 440px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border-radius: var(--radius-card);
-      padding: 24px;
-      box-shadow: var(--shadow-modal);
-    }
-
-    .auth-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .auth-badge {
-      display: inline-block;
-      background: var(--surface-soft);
-      color: var(--accent-start);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-    }
-
-    .auth-close {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: var(--surface-soft);
-      color: var(--text-main);
-      font-size: 1.3rem;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .auth-title {
-      margin: 14px 0 18px;
-      font-size: 1.7rem;
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-tabs {
-      background: var(--surface-soft);
-      border-radius: 22px;
-      padding: 8px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .auth-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.96rem;
-      font-weight: 600;
-      padding: 11px 14px;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .auth-tab.is-active {
-      background: var(--surface);
-      color: var(--accent-start);
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(24, 15, 42, 0.08);
-    }
-
-    .auth-tab--full {
-      grid-column: 1 / -1;
-      text-align: left;
-      padding-left: 16px;
-    }
-
-    .btn-demo {
-      width: 100%;
-      margin-top: 12px;
-      background: var(--surface-soft);
-      color: #241b36;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 13px 20px;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.14s ease;
-    }
-
-    .btn-demo:hover {
-      background: #e4ddf2;
-    }
-
-    .feedback {
-      min-height: 20px;
-      margin: 6px 0 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--danger);
-    }
-
-    .feedback.is-success {
-      color: var(--success);
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 14px; right: 14px;
+        background: #ffffff; flex-direction: column; align-items: stretch;
+        padding: 14px; border-radius: 24px;
+        box-shadow: 0 18px 40px rgba(27, 23, 41, 0.14);
+        border: 1px solid var(--border-soft);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 16px; font-size: 0.94rem; }
+      .menu-toggle { display: inline-flex; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="topbar">
-      <div class="brand-row">
-        <div class="brand-left">
-          <div class="brand-icon" aria-hidden="true">&#9829;</div>
-          <div>
-            <h1 class="brand-title">KES MindSpace</h1>
-            <p class="brand-sub">KES Shroff College Student Counselling</p>
-          </div>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>
+          </svg>
         </div>
-        <button type="button" id="menuToggleBtn" class="icon-btn" aria-label="Jump to booking form">&#9776;</button>
+        <span>KES <em>MindSpace</em></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html" class="active" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="about.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>About Us</span>
+        </a>
+        <a href="counsellor.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Counsellors</span>
+        </a>
+        <a href="book.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Book Session</span>
+        </a>
+        <a href="resources.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Resources</span>
+        </a>
+        <a href="dashboard.html" onclick="closeMobileMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn btn-primary btn-sm" id="navPortalBtn">Student Login</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="navCounsellorLoginBtn">Counsellor Login</a>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
-      <div class="header-actions">
-        <button type="button" id="headerAuthBtn" class="btn-gradient">&#8594;] Sign In / Register</button>
-      </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero-card" aria-label="Welcome to KES MindSpace">
-      <div class="safe-pill">&#10024; KES SHROFF COLLEGE &middot; SAFE SPACE</div>
-      <h2 class="hero-title">A calm space to <span class="highlight">talk,</span><br />reflect, and feel supported.</h2>
-      <p class="hero-copy">
-        MindSpace is a student-friendly counselling booking platform designed for KES Shroff College students to care for their mental and emotional well-being&mdash;whether navigating academic pressure, building confidence, or talking through personal concerns.
-      </p>
-      <div class="cta-stack">
-        <div class="cta-row">
-          <a href="#bookingSection" id="heroBookBtn" class="btn-gradient">&#128197; Book a Session</a>
-          <a href="#servicesSection" class="btn-outline">Explore Services</a>
-        </div>
-        <button type="button" id="heroSignUpBtn" class="btn-outline">Student Sign Up</button>
-      </div>
-    </section>
-
-    <!-- Persistent Student / Counsellor Dashboard -->
-    <section id="dashboardSection" class="dashboard-card" aria-label="Student Dashboard">
-      <h2 class="section-title">Student &amp; Session Status</h2>
-      <p class="section-sub">Your session stays active across page refreshes until you sign out.</p>
-
-      <div class="status-banner">
-        <div>
-          <div id="dashUserName" class="status-name">Guest Visitor</div>
-          <div id="dashUserMeta" class="status-meta">Sign in or try Demo Student (Aarav) to save your dashboard session.</div>
-        </div>
-        <button type="button" id="signOutBtn" class="btn-soft" hidden>Sign Out</button>
-      </div>
-
-      <div id="myBookingsList" class="booking-list"></div>
-    </section>
-
-    <!-- Session Booking Form -->
-    <section id="bookingSection" class="section-card" aria-label="Book a Counselling Session">
-      <h2 class="section-title">Book a Counselling Session</h2>
-      <p class="section-sub">Choose your counsellor, preferred date, and an open time slot.</p>
-
-      <form id="bookingForm" novalidate>
-        <div class="field-group">
-          <label for="counsellorSelect" class="field-label">Select Counsellor <span>*</span></label>
-          <select id="counsellorSelect" class="field-select">
-            <option value="Vainavi Kumta">Vainavi Kumta</option>
-            <option value="Kinnari Mehta">Kinnari Mehta</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="sessionDateInput" class="field-label">Preferred Date <span>*</span></label>
-          <input id="sessionDateInput" type="date" class="field-input" required />
-        </div>
-
-        <div class="field-group">
-          <label for="timeSlotSelect" class="field-label">Time Slot <span>*</span></label>
-          <select id="timeSlotSelect" class="field-select"></select>
-        </div>
-
-        <div class="field-group">
-          <label for="studentNameField" class="field-label">Student Name <span>*</span></label>
-          <input id="studentNameField" type="text" class="field-input" placeholder="Enter your full name" required />
-        </div>
-
-        <div class="field-group">
-          <label for="studentEmailField" class="field-label">Student Email <span>*</span></label>
-          <input id="studentEmailField" type="email" class="field-input" placeholder="name@example.com" required />
-        </div>
-
-        <p id="bookingFeedback" class="feedback" role="alert" aria-live="polite"></p>
-
-        <button type="submit" id="bookSubmitBtn" class="btn-gradient" style="width: 100%;">Request Session</button>
-      </form>
-    </section>
-
-    <!-- Services Summary -->
-    <section id="servicesSection" class="section-card" aria-label="Counselling Services">
-      <h2 class="section-title">Explore Services</h2>
-      <p class="section-sub">One-on-one confidential sessions for stress, academics, relationships, and self-growth.</p>
-      <button type="button" id="servicesSignInBtn" class="btn-soft">Open Dual-Auth Portal</button>
-    </section>
-  </div>
-
-  <!-- Dual-Auth Portal Modal -->
-  <div id="authBackdrop" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="auth-modal">
-      <div class="auth-top-row">
-        <span class="auth-badge">Dual-Auth Portal</span>
-        <button type="button" id="closeAuthBtn" class="auth-close" aria-label="Close portal">&times;</button>
-      </div>
-
-      <h2 id="authModalTitle" class="auth-title">Access KES MindSpace</h2>
-
-      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-        <button type="button" class="auth-tab is-active" data-mode="student-login" role="tab" aria-selected="true">
-          Student Login
-        </button>
-        <button type="button" class="auth-tab" data-mode="student-signup" role="tab" aria-selected="false">
-          Student Sign Up
-        </button>
-        <button type="button" class="auth-tab auth-tab--full" data-mode="counsellor-login" role="tab" aria-selected="false">
-          Counsellor Login
-        </button>
-      </div>
-
-      <form id="authForm" novalidate>
-        <div id="nameFieldGroup" class="field-group" hidden>
-          <label for="fullNameInput" class="field-label">Full Name <span>*</span></label>
-          <input id="fullNameInput" name="fullName" type="text" class="field-input" placeholder="Enter your full name" autocomplete="name" />
-        </div>
-
-        <div class="field-group">
-          <label id="emailLabel" for="emailInput" class="field-label">Student Email <span>*</span></label>
-          <input id="emailInput" name="email" type="email" class="field-input" placeholder="e.g. aarav.sharma@example.com" autocomplete="email" required />
-        </div>
-
-        <div class="field-group">
-          <label for="passwordInput" class="field-label">Password <span>*</span></label>
-          <input id="passwordInput" name="password" type="password" class="field-input" placeholder="Enter your password" autocomplete="current-password" required />
-        </div>
-
-        <p id="authFeedback" class="feedback" role="alert" aria-live="polite"></p>
-
-        <button type="submit" id="submitAuthBtn" class="btn-gradient" style="width: 100%;">
-          Sign In as Student
-        </button>
-
-        <button type="button" id="demoStudentBtn" class="btn-demo">
-          Try Demo Student (Aarav)
-        </button>
-      </form>
     </div>
-  </div>
+  </header>
 
-  <script>
-    (function () {
-      const SESSION_KEY = "kes_mindspace_session_v1";
-      const BOOKINGS_KEY = "kes_mindspace_bookings_v1";
+  <main class="container">
+    <section class="hero">
+      <span class="badge badge-purple">KES Shroff College • Confidential Student Support</span>
+      <h1>A Safe Space to <span>Talk, Reflect &amp; Grow</span></h1>
+      <p>
+        Book confidential one-hour individual or group counselling sessions with our verified college counsellors, Vainavi Kumta Ma’am and Kinnari Mehta Ma’am, Monday to Saturday (10:00 AM – 5:00 PM).
+      </p>
+      <div class="hero-actions">
+        <a href="book.html" class="btn btn-primary">Book a Session</a>
+        <a href="counsellor.html" class="btn btn-soft">Meet Counsellors</a>
+        <a href="dashboard.html" class="btn btn-soft" id="heroPortalBtn">Student Portal</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft" id="heroCounsellorBtn">Counsellor Login</a>
+      </div>
+    </section>
 
-      const TIME_SLOTS = [
-        "10:00 AM – 11:00 AM",
-        "11:00 AM – 12:00 PM",
-        "12:00 PM – 01:00 PM",
-        "01:00 PM – 02:00 PM",
-        "02:00 PM – 03:00 PM",
-        "03:00 PM – 04:00 PM",
-        "04:00 PM – 05:00 PM"
-      ];
+    <section class="cards-grid">
+      <div class="card">
+        <div>
+          <span class="badge badge-purple">1-on-1 Support</span>
+          <h3 style="margin-top:10px;">Individual Counselling</h3>
+          <p style="margin-top:6px;">Private, non-judgmental sessions focused on exam stress, anxiety, confidence, personal decisions, and emotional well-being.</p>
+        </div>
+        <a href="book.html" class="btn btn-soft btn-sm">Schedule 1-Hour Slot</a>
+      </div>
 
-      const MODE_CONFIG = {
-        "student-login": {
-          role: "student",
-          showName: false,
-          emailLabelText: "Student Email",
-          emailPlaceholder: "e.g. aarav.sharma@example.com",
-          passwordAutocomplete: "current-password",
-          submitText: "Sign In as Student",
-          showDemo: true
-        },
-        "student-signup": {
-          role: "student",
-          showName: true,
-          emailLabelText: "Student Email",
-          emailPlaceholder: "e.g. aarav.sharma@example.com",
-          passwordAutocomplete: "new-password",
-          submitText: "Create Student Account",
-          showDemo: false
-        },
-        "counsellor-login": {
+      <div class="card">
+        <div>
+          <span class="badge badge-pink">Peer Circles</span>
+          <h3 style="margin-top:10px;">Group Counselling</h3>
+          <p style="margin-top:6px;">Guided peer discussions on academic balance, communication skills, and healthy daily routines led by KES counsellors.</p>
+        </div>
+        <a href="dashboard.html#polls-card" class="btn btn-soft btn-sm">Vote on Upcoming Topics</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="badge badge-blue">Self-Help Hub</span>
+          <h3 style="margin-top:10px;">Wellness Resources</h3>
+          <p style="margin-top:6px;">Practical grounding exercises, exam focus guides, and campus support contacts available anytime.</p>
+        </div>
+        <a href="resources.html" class="btn btn-soft btn-sm">Explore Resources</a>
+      </div>
+    </section>
+
+    <section class="auth-strip" id="portalStatusCard">
+      <div>
+        <h3 id="homeAuthTitle">Student Signup, Login &amp; Counsellor Access</h3>
+        <p id="homeAuthSubtitle">Students can register or sign in to their personal dashboard. Authorised counsellors sign in directly to the counsellor workspace.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="dashboard.html#student-signup" class="btn btn-primary btn-sm" id="homeAuthAction">Student Login / Signup</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="homeCounsellorAction">Counsellor Login</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAvlP2UXDZbStQcISpsTXFtUrDPTG8yRl0",
+      authDomain: "student-counselling-c6395.firebaseapp.com",
+      projectId: "student-counselling-c6395",
+      storageBucket: "student-counselling-c6395.firebasestorage.app",
+      messagingSenderId: "959304254300",
+      appId: "1:959304254300:web:e4161f9857aa39b8da7799",
+      measurementId: "G-NYPXX2PXC9"
+    };
+
+    const AUTHORISED_COUNSELLORS = {
+      "vainavi@kes.edu.in": "Vainavi Kumta Ma’am",
+      "kinnari@kes.edu.in": "Kinnari Mehta Ma’am"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.toggleMobileMenu = function () {
+      document.getElementById("navLinks").classList.toggle("open");
+    };
+
+    window.closeMobileMenu = function () {
+      document.getElementById("navLinks").classList.remove("open");
+    };
+
+    function resolveVerifiedRole(email, firestoreRole, firestoreName) {
+      const normalizedEmail = (email || "").trim().toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(AUTHORISED_COUNSELLORS, normalizedEmail)) {
+        return {
           role: "counsellor",
-          showName: false,
-          emailLabelText: "Counsellor Email",
-          emailPlaceholder: "counsellor@kes.edu.in",
-          passwordAutocomplete: "current-password",
-          submitText: "Sign In as Counsellor",
-          showDemo: false
-        }
-      };
-
-      // Elements
-      const headerAuthBtn = document.getElementById("headerAuthBtn");
-      const heroSignUpBtn = document.getElementById("heroSignUpBtn");
-      const servicesSignInBtn = document.getElementById("servicesSignInBtn");
-      const menuToggleBtn = document.getElementById("menuToggleBtn");
-      const signOutBtn = document.getElementById("signOutBtn");
-
-      const dashUserName = document.getElementById("dashUserName");
-      const dashUserMeta = document.getElementById("dashUserMeta");
-      const myBookingsList = document.getElementById("myBookingsList");
-
-      const bookingForm = document.getElementById("bookingForm");
-      const counsellorSelect = document.getElementById("counsellorSelect");
-      const sessionDateInput = document.getElementById("sessionDateInput");
-      const timeSlotSelect = document.getElementById("timeSlotSelect");
-      const studentNameField = document.getElementById("studentNameField");
-      const studentEmailField = document.getElementById("studentEmailField");
-      const bookingFeedback = document.getElementById("bookingFeedback");
-      const bookSubmitBtn = document.getElementById("bookSubmitBtn");
-
-      const backdrop = document.getElementById("authBackdrop");
-      const closeAuthBtn = document.getElementById("closeAuthBtn");
-      const tabs = Array.from(document.querySelectorAll(".auth-tab"));
-      const authForm = document.getElementById("authForm");
-      const nameFieldGroup = document.getElementById("nameFieldGroup");
-      const fullNameInput = document.getElementById("fullNameInput");
-      const emailLabel = document.getElementById("emailLabel");
-      const emailInput = document.getElementById("emailInput");
-      const passwordInput = document.getElementById("passwordInput");
-      const submitAuthBtn = document.getElementById("submitAuthBtn");
-      const demoStudentBtn = document.getElementById("demoStudentBtn");
-      const authFeedback = document.getElementById("authFeedback");
-
-      let currentMode = "student-login";
-
-      function readJSON(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function writeJSON(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (_) {}
-      }
-
-      function getSession() {
-        return readJSON(SESSION_KEY, null);
-      }
-
-      function saveSession(session) {
-        writeJSON(SESSION_KEY, session);
-        syncUIWithSession(session);
-      }
-
-      function clearSession() {
-        try {
-          localStorage.removeItem(SESSION_KEY);
-        } catch (_) {}
-        syncUIWithSession(null);
-      }
-
-      function setAuthFeedback(msg, ok = false) {
-        authFeedback.textContent = msg;
-        authFeedback.classList.toggle("is-success", ok);
-      }
-
-      function setBookingFeedback(msg, ok = false) {
-        bookingFeedback.textContent = msg;
-        bookingFeedback.classList.toggle("is-success", ok);
-      }
-
-      function setMode(mode) {
-        if (!MODE_CONFIG[mode]) return;
-        currentMode = mode;
-        const cfg = MODE_CONFIG[mode];
-
-        tabs.forEach((tab) => {
-          const active = tab.dataset.mode === mode;
-          tab.classList.toggle("is-active", active);
-          tab.setAttribute("aria-selected", String(active));
-        });
-
-        nameFieldGroup.hidden = !cfg.showName;
-        fullNameInput.required = cfg.showName;
-        emailLabel.innerHTML = `${cfg.emailLabelText} <span>*</span>`;
-        emailInput.placeholder = cfg.emailPlaceholder;
-        passwordInput.autocomplete = cfg.passwordAutocomplete;
-        submitAuthBtn.textContent = cfg.submitText;
-        demoStudentBtn.hidden = !cfg.showDemo;
-        setAuthFeedback("");
-      }
-
-      function openModal(mode = "student-login") {
-        setMode(mode);
-        backdrop.classList.add("is-open");
-        document.body.style.overflow = "hidden";
-        setTimeout(() => {
-          (currentMode === "student-signup" ? fullNameInput : emailInput).focus();
-        }, 20);
-      }
-
-      function closeModal() {
-        backdrop.classList.remove("is-open");
-        document.body.style.overflow = "";
-        setAuthFeedback("");
-      }
-
-      function getBookedSlotSet(counsellor, dateStr) {
-        const bookings = readJSON(BOOKINGS_KEY, []);
-        return new Set(
-          bookings
-            .filter((b) => b.counsellor === counsellor && b.date === dateStr)
-            .map((b) => b.slot)
-        );
-      }
-
-      function renderTimeSlots() {
-        const counsellor = counsellorSelect.value;
-        const dateStr = sessionDateInput.value;
-        const bookedSet = getBookedSlotSet(counsellor, dateStr);
-        const previousVal = timeSlotSelect.value;
-
-        timeSlotSelect.innerHTML = "";
-        let firstAvailable = "";
-
-        TIME_SLOTS.forEach((slot) => {
-          const isBooked = bookedSet.has(slot);
-          const opt = document.createElement("option");
-          opt.value = slot;
-          opt.textContent = isBooked ? `${slot} — Booked` : slot;
-          opt.disabled = isBooked;
-          if (!isBooked && !firstAvailable) {
-            firstAvailable = slot;
-          }
-          timeSlotSelect.appendChild(opt);
-        });
-
-        if (previousVal && !bookedSet.has(previousVal)) {
-          timeSlotSelect.value = previousVal;
-        } else if (firstAvailable) {
-          timeSlotSelect.value = firstAvailable;
-        }
-      }
-
-      function renderBookings() {
-        const bookings = readJSON(BOOKINGS_KEY, []);
-        myBookingsList.innerHTML = "";
-
-        if (!bookings.length) {
-          const empty = document.createElement("div");
-          empty.className = "status-meta";
-          empty.textContent = "No session requests yet.";
-          myBookingsList.appendChild(empty);
-          return;
-        }
-
-        bookings.slice().reverse().forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "booking-item";
-          row.innerHTML = `
-            <div>
-              <strong>${item.counsellor}</strong><br />
-              <span class="status-meta">${item.date} &middot; ${item.slot}</span>
-            </div>
-            <span class="badge-pending">${item.status || "Pending"}</span>
-          `;
-          myBookingsList.appendChild(row);
-        });
-      }
-
-      function syncUIWithSession(session) {
-        if (!session) {
-          dashUserName.textContent = "Guest Visitor";
-          dashUserMeta.textContent = "Sign in or try Demo Student (Aarav) to keep your session across reloads.";
-          signOutBtn.hidden = true;
-          headerAuthBtn.innerHTML = "&#8594;] Sign In / Register";
-          return;
-        }
-
-        const roleText = session.role === "counsellor" ? "Counsellor" : "Student";
-        dashUserName.textContent = `${session.name} (${roleText})`;
-        dashUserMeta.textContent = session.email;
-        signOutBtn.hidden = false;
-        headerAuthBtn.textContent = "Account Active";
-
-        if (!studentNameField.value.trim()) {
-          studentNameField.value = session.name || "";
-        }
-        if (!studentEmailField.value.trim()) {
-          studentEmailField.value = session.email || "";
-        }
-      }
-
-      function validateAuthForm() {
-        const cfg = MODE_CONFIG[currentMode];
-        const nameVal = fullNameInput.value.trim();
-        const emailVal = emailInput.value.trim();
-        const passVal = passwordInput.value;
-
-        if (cfg.showName && nameVal.length < 2) {
-          fullNameInput.focus();
-          return { ok: false, error: "Please enter your full name." };
-        }
-        if (!emailVal || !emailVal.includes("@")) {
-          emailInput.focus();
-          return { ok: false, error: "Please enter a valid email address." };
-        }
-        if (passVal.length < 6) {
-          passwordInput.focus();
-          return { ok: false, error: "Password must be at least 6 characters." };
-        }
-        return { ok: true, data: { name: nameVal, email: emailVal } };
-      }
-
-      function handleAuthSubmit(event) {
-        event.preventDefault();
-        const check = validateAuthForm();
-        if (!check.ok) {
-          setAuthFeedback(check.error, false);
-          return;
-        }
-
-        const cfg = MODE_CONFIG[currentMode];
-        const prevText = submitAuthBtn.textContent;
-        submitAuthBtn.disabled = true;
-        submitAuthBtn.textContent = "Signing in...";
-        setAuthFeedback("");
-
-        try {
-          const session = {
-            role: cfg.role,
-            mode: currentMode,
-            name: check.data.name || check.data.email.split("@")[0],
-            email: check.data.email,
-            signedInAt: Date.now()
-          };
-          saveSession(session);
-          setAuthFeedback("Signed in successfully.", true);
-          setTimeout(() => {
-            closeModal();
-          }, 220);
-        } catch (err) {
-          setAuthFeedback(err?.message || "Could not sign in.", false);
-        } finally {
-          submitAuthBtn.disabled = false;
-          submitAuthBtn.textContent = prevText;
-        }
-      }
-
-      function handleDemoStudent() {
-        const demoSession = {
-          role: "student",
-          mode: "demo-student",
-          name: "Aarav Sharma",
-          email: "aarav.sharma@example.com",
-          isDemo: true,
-          signedInAt: Date.now()
+          name: AUTHORISED_COUNSELLORS[normalizedEmail]
         };
-        saveSession(demoSession);
-        setAuthFeedback("Signed in as Demo Student (Aarav).", true);
-        setTimeout(() => {
-          closeModal();
-        }, 200);
       }
-
-      function handleBookingSubmit(event) {
-        event.preventDefault();
-        const counsellor = counsellorSelect.value;
-        const dateStr = sessionDateInput.value;
-        const slot = timeSlotSelect.value;
-        const nameVal = studentNameField.value.trim();
-        const emailVal = studentEmailField.value.trim();
-
-        if (!dateStr) {
-          setBookingFeedback("Please choose a preferred date.", false);
-          return;
-        }
-        if (!slot || timeSlotSelect.selectedOptions[0]?.disabled) {
-          setBookingFeedback("Please choose an open time slot.", false);
-          return;
-        }
-        if (nameVal.length < 2) {
-          setBookingFeedback("Please enter student name.", false);
-          return;
-        }
-        if (!emailVal || !emailVal.includes("@")) {
-          setBookingFeedback("Please enter a valid student email.", false);
-          return;
-        }
-
-        bookSubmitBtn.disabled = true;
-        const bookings = readJSON(BOOKINGS_KEY, []);
-        bookings.push({
-          counsellor,
-          date: dateStr,
-          slot,
-          studentName: nameVal,
-          studentEmail: emailVal,
-          status: "Pending"
-        });
-        writeJSON(BOOKINGS_KEY, bookings);
-        renderTimeSlots();
-        renderBookings();
-        setBookingFeedback("Session request saved to your dashboard.", true);
-        bookSubmitBtn.disabled = false;
-      }
-
-      // Event listeners
-      headerAuthBtn.addEventListener("click", () => openModal("student-login"));
-      heroSignUpBtn.addEventListener("click", () => openModal("student-signup"));
-      servicesSignInBtn.addEventListener("click", () => openModal("student-login"));
-      signOutBtn.addEventListener("click", clearSession);
-
-      menuToggleBtn.addEventListener("click", () => {
-        document.getElementById("bookingSection")?.scrollIntoView({ behavior: "smooth" });
-      });
-
-      closeAuthBtn.addEventListener("click", closeModal);
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModal();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
-          closeModal();
-        }
-      });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => setMode(tab.dataset.mode));
-      });
-
-      authForm.addEventListener("submit", handleAuthSubmit);
-      demoStudentBtn.addEventListener("click", handleDemoStudent);
-
-      counsellorSelect.addEventListener("change", renderTimeSlots);
-      sessionDateInput.addEventListener("change", renderTimeSlots);
-      bookingForm.addEventListener("submit", handleBookingSubmit);
-
-      // Initialize defaults & restore session
-      if (!sessionDateInput.value) {
-        const today = new Date().toISOString().split("T")[0];
-        sessionDateInput.value = today;
-      }
-
-      syncUIWithSession(getSession());
-      renderTimeSlots();
-      renderBookings();
-
-      window.MindSpacePortal = {
-        openAuth: openModal,
-        closeAuth: closeModal,
-        getSession,
-        clearSession
+      return {
+        role: "student",
+        name: firestoreName || (email ? email.split("@")[0] : "Student")
       };
-    })();
+    }
+
+    function applySessionUI(userProfile) {
+      const navBtn = document.getElementById("navPortalBtn");
+      const navCounsellorBtn = document.getElementById("navCounsellorLoginBtn");
+      const heroBtn = document.getElementById("heroPortalBtn");
+      const heroCounsellorBtn = document.getElementById("heroCounsellorBtn");
+      const titleEl = document.getElementById("homeAuthTitle");
+      const subEl = document.getElementById("homeAuthSubtitle");
+      const actionEl = document.getElementById("homeAuthAction");
+      const counsellorActionEl = document.getElementById("homeCounsellorAction");
+
+      if (userProfile && userProfile.name) {
+        const verified = resolveVerifiedRole(userProfile.email, userProfile.role, userProfile.name);
+        const isCounsellor = verified.role === "counsellor";
+        navBtn.textContent = isCounsellor ? "Counsellor Desk" : "My Dashboard";
+        navCounsellorBtn.style.display = isCounsellor ? "none" : "inline-flex";
+        heroBtn.textContent = isCounsellor ? "Open Counsellor Workspace" : "Open My Dashboard";
+        heroCounsellorBtn.style.display = isCounsellor ? "none" : "inline-flex";
+        titleEl.textContent = `Signed in as ${verified.name}`;
+        subEl.textContent = `${isCounsellor ? "Authorised Counsellor" : "Student"} portal ready • ${userProfile.email || ""}`;
+        actionEl.textContent = isCounsellor ? "Go to Counsellor Desk" : "Go to Student Dashboard";
+        actionEl.href = "dashboard.html";
+        counsellorActionEl.style.display = "none";
+        try {
+          localStorage.setItem("kes_currentUser", JSON.stringify({ ...userProfile, name: verified.name, role: verified.role }));
+        } catch {}
+      } else {
+        navBtn.textContent = "Student Login";
+        navCounsellorBtn.style.display = "inline-flex";
+        heroBtn.textContent = "Student Portal";
+        heroCounsellorBtn.style.display = "inline-flex";
+        titleEl.textContent = "Student Signup, Login & Counsellor Access";
+        subEl.textContent = "Students can register or sign in to their personal dashboard. Authorised counsellors sign in directly to the counsellor workspace.";
+        actionEl.textContent = "Student Login / Signup";
+        actionEl.href = "dashboard.html#student-signup";
+        counsellorActionEl.style.display = "inline-flex";
+        try {
+          localStorage.removeItem("kes_currentUser");
+        } catch {}
+      }
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem("kes_currentUser"));
+      if (cached && cached.name) applySessionUI(cached);
+    } catch {}
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        applySessionUI(null);
+        return;
+      }
+
+      let firestoreRole = "student";
+      let firestoreName = user.displayName || user.email.split("@")[0];
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.role) firestoreRole = data.role;
+          if (data.name) firestoreName = data.name;
+        }
+      } catch (err) {
+        console.error("Failed to fetch user profile:", err);
+      }
+
+      const verified = resolveVerifiedRole(user.email, firestoreRole, firestoreName);
+      applySessionUI({
+        uid: user.uid,
+        email: user.email,
+        name: verified.name,
+        role: verified.role
+      });
+    });
   </script>
 </body>
 </html>
+      
+
+Can change it and give me updated code
