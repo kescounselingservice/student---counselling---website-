@@ -179,10 +179,13 @@
       gap: 10px;
     }
 
-    /* Auth Gate Card */
-    .auth-wrapper {
-      max-width: 520px;
-      margin: 24px auto;
+    /* Dual Auth Gate */
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 18px auto;
     }
 
     .auth-tabs {
@@ -210,6 +213,16 @@
       background: var(--surface);
       color: var(--accent-dark);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .counsellor-banner {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
 
     .field {
@@ -355,6 +368,21 @@
 
     .btn-primary:hover {
       background: var(--accent-dark);
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .btn-secondary {
@@ -554,11 +582,11 @@
       <div class="role-pill" id="sidebarRoleBadge">Guest</div>
 
       <nav class="nav" aria-label="Dashboard sections">
-        <button class="active" type="button" id="navOverview">Overview</button>
-        <button type="button" onclick="scrollToSection('checkin-card')">Daily Check-In</button>
-        <button type="button" onclick="scrollToSection('bookings-card')">Session Bookings</button>
-        <button type="button" onclick="scrollToSection('polls-card')">Wellness Polls</button>
-        <button type="button" onclick="scrollToSection('profile-card')">My Profile</button>
+        <button class="active" type="button" id="navOverview" onclick="scrollToSection('workspaceSection')">Overview</button>
+        <button type="button" id="navCheckinBtn" onclick="scrollToSection('checkin-card')">Daily Check-In</button>
+        <button type="button" id="navBookingsBtn" onclick="scrollToSection('bookings-card')">Session Bookings</button>
+        <button type="button" id="navPollsBtn" onclick="scrollToSection('polls-card')">Wellness Polls</button>
+        <button type="button" id="navProfileBtn" onclick="scrollToSection('profile-card')">My Profile</button>
         <button type="button" id="navCounsellorBtn" class="hidden" onclick="scrollToSection('counsellor-workspace')">Counsellor Desk</button>
         <a href="index.html">← Back to Home</a>
       </nav>
@@ -577,173 +605,204 @@
         </div>
         <div class="topbar-actions" id="sessionBar">
           <span id="userEmailLabel" class="card-sub" style="margin:0;"></span>
-          <button type="button" class="btn-secondary hidden" id="logoutBtn">Sign Out</button>
+          <button type="button" class="btn-secondary hidden" id="logoutBtn">Log Out</button>
         </div>
       </header>
 
-      <!-- Authentication Gate -->
-      <section class="auth-wrapper card" id="authSection">
-        <h2>Sign In or Create Account</h2>
-        <p class="card-sub">Connect with your KES MindSpace account to save reflections, book sessions, vote in polls, or manage the counsellor workspace.</p>
+      <!-- Dual Authentication Gate: Student Signup/Login + Counsellor Login Only -->
+      <section class="auth-grid" id="authSection">
+        <!-- 1. Student Signup & Login -->
+        <div class="card" id="student-signup">
+          <h2>Student Account</h2>
+          <p class="card-sub">Create a new student account or sign in to access your personal wellness dashboard, bookings, and polls.</p>
 
-        <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
-          <button type="button" class="auth-tab" id="tabSignup">Sign Up</button>
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tabStudentLogin">Student Login</button>
+            <button type="button" class="auth-tab" id="tabStudentSignup">Student Signup</button>
+          </div>
+
+          <form id="studentAuthForm">
+            <div class="field hidden" id="studentNameField">
+              <label for="studentName">Student Full Name</label>
+              <input type="text" id="studentName" placeholder="e.g., Aarav Sharma" />
+            </div>
+
+            <div class="field hidden" id="studentClassField">
+              <label for="studentClass">Class / Stream</label>
+              <input type="text" id="studentClass" placeholder="e.g., Class 11 Arts" />
+            </div>
+
+            <div class="field">
+              <label for="studentEmail">Student Email Address</label>
+              <input type="email" id="studentEmail" required placeholder="student@kes.edu.in" />
+            </div>
+
+            <div class="field">
+              <label for="studentPassword">Password</label>
+              <input type="password" id="studentPassword" required minlength="6" placeholder="Enter your password" />
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;" id="studentAuthSubmitBtn">Student Login</button>
+            <div class="error-msg" id="studentAuthError"></div>
+          </form>
         </div>
 
-        <form id="authForm">
-          <div class="field hidden" id="nameField">
-            <label for="authName">Full Name</label>
-            <input type="text" id="authName" placeholder="e.g., Aarav Sharma" />
+        <!-- 2. Authorised Counsellor Login Only -->
+        <div class="card" id="counsellor-login">
+          <h2>Counsellor Login</h2>
+          <p class="card-sub">Restricted access for authorised KES counsellors only. Public counsellor registration is disabled.</p>
+
+          <div class="counsellor-banner">
+            Authorised accounts: <strong>Vainavi Kumta Ma’am</strong> &amp; <strong>Kinnari Mehta Ma’am</strong>
           </div>
 
-          <div class="field hidden" id="roleField">
-            <label for="authRole">Account Role</label>
-            <select id="authRole">
-              <option value="student">Student</option>
-              <option value="counsellor">Counsellor</option>
-            </select>
-          </div>
+          <form id="counsellorAuthForm">
+            <div class="field">
+              <label for="counsellorAccountSelect">Select Counsellor</label>
+              <select id="counsellorAccountSelect">
+                <option value="vainavi@kes.edu.in">Vainavi Kumta Ma’am (vainavi@kes.edu.in)</option>
+                <option value="kinnari@kes.edu.in">Kinnari Mehta Ma’am (kinnari@kes.edu.in)</option>
+              </select>
+            </div>
 
-          <div class="field hidden" id="classField">
-            <label for="authClass">Class / Stream / Department</label>
-            <input type="text" id="authClass" placeholder="e.g., FYJC Arts / Counselling Dept" />
-          </div>
+            <div class="field">
+              <label for="counsellorEmail">Counsellor Email</label>
+              <input type="email" id="counsellorEmail" required value="vainavi@kes.edu.in" autocomplete="username" />
+            </div>
 
-          <div class="field">
-            <label for="authEmail">Email Address</label>
-            <input type="email" id="authEmail" required placeholder="you@kes.edu.in" />
-          </div>
+            <div class="field">
+              <label for="counsellorPassword">Counsellor Password</label>
+              <input type="password" id="counsellorPassword" required minlength="6" placeholder="Enter counsellor password" autocomplete="current-password" />
+            </div>
 
-          <div class="field">
-            <label for="authPassword">Password</label>
-            <input type="password" id="authPassword" required minlength="6" placeholder="At least 6 characters" />
-          </div>
-
-          <button type="submit" class="btn-primary" style="width:100%;" id="authSubmitBtn">Sign In</button>
-          <div class="error-msg" id="authError"></div>
-        </form>
+            <button type="submit" class="btn-purple" style="width:100%;" id="counsellorAuthSubmitBtn">Sign In to Counsellor Desk</button>
+            <div class="error-msg" id="counsellorAuthError"></div>
+          </form>
+        </div>
       </section>
 
       <!-- Authenticated Workspace -->
       <div id="workspaceSection" class="hidden">
         <section class="stats-grid" aria-label="Key wellness metrics">
           <div class="card">
-            <div class="stat-label">Current Mood</div>
+            <div class="stat-label" id="stat1Label">Current Mood</div>
             <div class="stat-value" id="stat-mood">—</div>
           </div>
           <div class="card">
-            <div class="stat-label">Check-In Streak</div>
+            <div class="stat-label" id="stat2Label">Check-In Streak</div>
             <div class="stat-value" id="stat-streak">0 days</div>
           </div>
           <div class="card">
-            <div class="stat-label">Total Reflections</div>
+            <div class="stat-label" id="stat3Label">Total Reflections</div>
             <div class="stat-value" id="stat-count">0</div>
           </div>
           <div class="card">
-            <div class="stat-label">My Bookings</div>
+            <div class="stat-label" id="stat4Label">My Bookings</div>
             <div class="stat-value" id="stat-bookings">0</div>
           </div>
         </section>
 
-        <div class="content-grid">
-          <div class="stack">
-            <section class="card" id="checkin-card">
-              <h2>Daily Mood &amp; Reflection</h2>
-              <p class="card-sub">How are you feeling right now? Saved securely to your account.</p>
-              <div class="mood-row" id="mood-options">
-                <button type="button" class="mood-btn" data-mood="Calm">Calm</button>
-                <button type="button" class="mood-btn" data-mood="Grateful">Grateful</button>
-                <button type="button" class="mood-btn" data-mood="Tired">Tired</button>
-                <button type="button" class="mood-btn" data-mood="Anxious">Anxious</button>
-                <button type="button" class="mood-btn" data-mood="Overwhelmed">Overwhelmed</button>
-              </div>
-              <textarea id="note-input" placeholder="Write a quick note about your day, thoughts, or one small win..."></textarea>
-              <button type="button" class="btn-primary" id="save-btn">Save Check-In</button>
-              <span class="status-msg" id="save-status"></span>
-            </section>
+        <!-- Student Dashboard Sections -->
+        <div id="studentDashboardSections">
+          <div class="content-grid">
+            <div class="stack">
+              <section class="card" id="checkin-card">
+                <h2>Daily Mood &amp; Reflection</h2>
+                <p class="card-sub">How are you feeling right now? Saved privately to your student account.</p>
+                <div class="mood-row" id="mood-options">
+                  <button type="button" class="mood-btn" data-mood="Calm">Calm</button>
+                  <button type="button" class="mood-btn" data-mood="Grateful">Grateful</button>
+                  <button type="button" class="mood-btn" data-mood="Tired">Tired</button>
+                  <button type="button" class="mood-btn" data-mood="Anxious">Anxious</button>
+                  <button type="button" class="mood-btn" data-mood="Overwhelmed">Overwhelmed</button>
+                </div>
+                <textarea id="note-input" placeholder="Write a quick note about your day, thoughts, or one small win..."></textarea>
+                <button type="button" class="btn-primary" id="save-btn">Save Check-In</button>
+                <span class="status-msg" id="save-status"></span>
+              </section>
 
-            <section class="card" id="bookings-card">
-              <h2>Book a Counselling Session</h2>
-              <p class="card-sub">Request a session with Vainavi Kumta Ma’am or Kinnari Mehta Ma’am (Mon–Sat, 10:00 AM – 5:00 PM).</p>
-              <form id="bookingForm">
-                <div class="booking-row">
-                  <div class="field" style="margin-bottom:0;">
-                    <label for="bookingCounsellor">Counsellor</label>
-                    <select id="bookingCounsellor">
-                      <option value="Vainavi Kumta Ma’am">Vainavi Kumta Ma’am</option>
-                      <option value="Kinnari Mehta Ma’am">Kinnari Mehta Ma’am</option>
-                    </select>
+              <section class="card" id="bookings-card">
+                <h2>Book a Counselling Session</h2>
+                <p class="card-sub">Request a session with Vainavi Kumta Ma’am or Kinnari Mehta Ma’am (Mon–Sat, 10:00 AM – 5:00 PM).</p>
+                <form id="bookingForm">
+                  <div class="booking-row">
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="bookingCounsellor">Counsellor</label>
+                      <select id="bookingCounsellor">
+                        <option value="Vainavi Kumta Ma’am">Vainavi Kumta Ma’am</option>
+                        <option value="Kinnari Mehta Ma’am">Kinnari Mehta Ma’am</option>
+                      </select>
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="bookingDate">Date</label>
+                      <input type="date" id="bookingDate" required />
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                      <label for="bookingSlot">Time Slot</label>
+                      <select id="bookingSlot">
+                        <option value="10:00 AM – 11:00 AM">10:00 AM – 11:00 AM</option>
+                        <option value="11:30 AM – 12:30 PM">11:30 AM – 12:30 PM</option>
+                        <option value="01:30 PM – 02:30 PM">01:30 PM – 02:30 PM</option>
+                        <option value="03:00 PM – 04:00 PM">03:00 PM – 04:00 PM</option>
+                      </select>
+                    </div>
                   </div>
-                  <div class="field" style="margin-bottom:0;">
-                    <label for="bookingDate">Date</label>
-                    <input type="date" id="bookingDate" required />
+                  <div class="field">
+                    <label for="bookingTopic">Topic / Session Type</label>
+                    <input type="text" id="bookingTopic" required placeholder="e.g., 1-on-1 Exam Stress or Group Circle" />
                   </div>
-                  <div class="field" style="margin-bottom:0;">
-                    <label for="bookingSlot">Time Slot</label>
-                    <select id="bookingSlot">
-                      <option value="10:00 AM – 11:00 AM">10:00 AM – 11:00 AM</option>
-                      <option value="11:30 AM – 12:30 PM">11:30 AM – 12:30 PM</option>
-                      <option value="01:30 PM – 02:30 PM">01:30 PM – 02:30 PM</option>
-                      <option value="03:00 PM – 04:00 PM">03:00 PM – 04:00 PM</option>
-                    </select>
+                  <button type="submit" class="btn-primary" id="bookingSubmitBtn">Request Session</button>
+                  <span class="status-msg" id="bookingStatus"></span>
+                </form>
+
+                <h3 style="font-size:0.95rem; font-weight:700; margin:16px 0 8px;">Your Session Requests</h3>
+                <ul class="item-list" id="myBookingsList"></ul>
+              </section>
+            </div>
+
+            <div class="stack">
+              <section class="card" id="breath-card">
+                <h2>Guided Box Breathing</h2>
+                <div class="breath-box">
+                  <div class="breath-circle" id="breath-circle">Ready</div>
+                  <button type="button" class="btn-primary" id="breath-toggle">Start 4-4-4-4 Session</button>
+                </div>
+              </section>
+
+              <section class="card" id="polls-card">
+                <h2>Active Wellness Polls</h2>
+                <p class="card-sub">Vote on upcoming group session topics and campus initiatives.</p>
+                <div id="pollsContainer"></div>
+              </section>
+
+              <section class="card" id="history-card">
+                <h2>My Recent Check-Ins</h2>
+                <ul class="item-list" id="log-list"></ul>
+              </section>
+
+              <section class="card" id="profile-card">
+                <h2>My Student Profile</h2>
+                <form id="profileForm">
+                  <div class="field">
+                    <label for="profileName">Display Name</label>
+                    <input type="text" id="profileName" required />
                   </div>
-                </div>
-                <div class="field">
-                  <label for="bookingTopic">Topic / Session Type</label>
-                  <input type="text" id="bookingTopic" required placeholder="e.g., 1-on-1 Exam Stress or Group Circle" />
-                </div>
-                <button type="submit" class="btn-primary" id="bookingSubmitBtn">Request Session</button>
-                <span class="status-msg" id="bookingStatus"></span>
-              </form>
-
-              <h3 style="font-size:0.95rem; font-weight:700; margin:16px 0 8px;">Your Session Requests</h3>
-              <ul class="item-list" id="myBookingsList"></ul>
-            </section>
-          </div>
-
-          <div class="stack">
-            <section class="card" id="breath-card">
-              <h2>Guided Box Breathing</h2>
-              <div class="breath-box">
-                <div class="breath-circle" id="breath-circle">Ready</div>
-                <button type="button" class="btn-primary" id="breath-toggle">Start 4-4-4-4 Session</button>
-              </div>
-            </section>
-
-            <section class="card" id="polls-card">
-              <h2>Active Wellness Polls</h2>
-              <p class="card-sub">Vote on upcoming group session topics and campus initiatives.</p>
-              <div id="pollsContainer"></div>
-            </section>
-
-            <section class="card" id="history-card">
-              <h2>Recent Check-Ins</h2>
-              <ul class="item-list" id="log-list"></ul>
-            </section>
-
-            <section class="card" id="profile-card">
-              <h2>My Profile</h2>
-              <form id="profileForm">
-                <div class="field">
-                  <label for="profileName">Display Name</label>
-                  <input type="text" id="profileName" required />
-                </div>
-                <div class="field">
-                  <label for="profileClass">Class / Stream / Role Note</label>
-                  <input type="text" id="profileClass" placeholder="e.g., Class 11 Arts" />
-                </div>
-                <button type="submit" class="btn-primary" id="profileSaveBtn">Update Profile</button>
-                <span class="status-msg" id="profileStatus"></span>
-              </form>
-            </section>
+                  <div class="field">
+                    <label for="profileClass">Class / Stream</label>
+                    <input type="text" id="profileClass" placeholder="e.g., Class 11 Arts" />
+                  </div>
+                  <button type="submit" class="btn-primary" id="profileSaveBtn">Update Profile</button>
+                  <span class="status-msg" id="profileStatus"></span>
+                </form>
+              </section>
+            </div>
           </div>
         </div>
 
-        <!-- Counsellor Workspace -->
+        <!-- Counsellor Workspace (Strictly Protected for Authorised Counsellors Only) -->
         <section class="card hidden" id="counsellor-workspace" style="margin-top:20px;">
           <h2>Counsellor Workspace</h2>
-          <p class="card-sub">Review student appointment requests, manage weekly availability, launch polls, and inspect student profiles.</p>
+          <p class="card-sub">Manage student appointment requests, weekly schedule, wellness polls, and student profiles.</p>
 
           <div class="content-grid" style="margin-bottom:20px;">
             <div>
@@ -762,7 +821,7 @@
                   <label for="pollOptions">Options (comma-separated)</label>
                   <input type="text" id="pollOptions" required placeholder="Exam Anxiety, Time Management, Peer Confidence" />
                 </div>
-                <button type="submit" class="btn-primary">Publish Poll</button>
+                <button type="submit" class="btn-purple">Publish Poll</button>
                 <span class="status-msg" id="pollStatus"></span>
               </form>
             </div>
@@ -819,6 +878,11 @@
       measurementId: "G-NYPXX2PXC9"
     };
 
+    const AUTHORISED_COUNSELLORS = {
+      "vainavi@kes.edu.in": "Vainavi Kumta Ma’am",
+      "kinnari@kes.edu.in": "Kinnari Mehta Ma’am"
+    };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -827,7 +891,7 @@
     let currentProfile = null;
     let selectedMood = "";
     let breathTimer = null;
-    let authMode = "login";
+    let studentAuthMode = "login";
     let unsubscribers = [];
 
     // DOM Elements
@@ -839,16 +903,22 @@
     const logoutBtn = document.getElementById("logoutBtn");
     const authSection = document.getElementById("authSection");
     const workspaceSection = document.getElementById("workspaceSection");
+    const studentDashboardSections = document.getElementById("studentDashboardSections");
     const counsellorWorkspace = document.getElementById("counsellor-workspace");
 
-    const tabLogin = document.getElementById("tabLogin");
-    const tabSignup = document.getElementById("tabSignup");
-    const nameField = document.getElementById("nameField");
-    const roleField = document.getElementById("roleField");
-    const classField = document.getElementById("classField");
-    const authForm = document.getElementById("authForm");
-    const authSubmitBtn = document.getElementById("authSubmitBtn");
-    const authError = document.getElementById("authError");
+    const tabStudentLogin = document.getElementById("tabStudentLogin");
+    const tabStudentSignup = document.getElementById("tabStudentSignup");
+    const studentNameField = document.getElementById("studentNameField");
+    const studentClassField = document.getElementById("studentClassField");
+    const studentAuthForm = document.getElementById("studentAuthForm");
+    const studentAuthSubmitBtn = document.getElementById("studentAuthSubmitBtn");
+    const studentAuthError = document.getElementById("studentAuthError");
+
+    const counsellorAccountSelect = document.getElementById("counsellorAccountSelect");
+    const counsellorEmailInput = document.getElementById("counsellorEmail");
+    const counsellorAuthForm = document.getElementById("counsellorAuthForm");
+    const counsellorAuthSubmitBtn = document.getElementById("counsellorAuthSubmitBtn");
+    const counsellorAuthError = document.getElementById("counsellorAuthError");
 
     const moodButtons = document.querySelectorAll(".mood-btn");
     const noteInput = document.getElementById("note-input");
@@ -870,7 +940,21 @@
       timeZone: "Asia/Kolkata"
     });
 
+    function isAuthorisedCounsellorEmail(email) {
+      return Object.prototype.hasOwnProperty.call(
+        AUTHORISED_COUNSELLORS,
+        (email || "").trim().toLowerCase()
+      );
+    }
+
+    function getAuthorisedCounsellorName(email) {
+      return AUTHORISED_COUNSELLORS[(email || "").trim().toLowerCase()] || "Counsellor";
+    }
+
     window.scrollToSection = function (id) {
+      if (id === "counsellor-workspace" && currentProfile?.role !== "counsellor") {
+        return;
+      }
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: "smooth" });
     };
@@ -888,35 +972,39 @@
       return div.innerHTML;
     }
 
-    // Auth Tabs
-    function setAuthMode(mode) {
-      authMode = mode;
+    // Student Auth Tabs
+    function setStudentAuthMode(mode) {
+      studentAuthMode = mode;
       const isSignup = mode === "signup";
-      tabLogin.classList.toggle("active", !isSignup);
-      tabSignup.classList.toggle("active", isSignup);
-      nameField.classList.toggle("hidden", !isSignup);
-      roleField.classList.toggle("hidden", !isSignup);
-      classField.classList.toggle("hidden", !isSignup);
-      authSubmitBtn.textContent = isSignup ? "Create Account" : "Sign In";
-      authError.textContent = "";
+      tabStudentLogin.classList.toggle("active", !isSignup);
+      tabStudentSignup.classList.toggle("active", isSignup);
+      studentNameField.classList.toggle("hidden", !isSignup);
+      studentClassField.classList.toggle("hidden", !isSignup);
+      studentAuthSubmitBtn.textContent = isSignup ? "Create Student Account" : "Student Login";
+      studentAuthError.textContent = "";
     }
 
-    tabLogin.addEventListener("click", () => setAuthMode("login"));
-    tabSignup.addEventListener("click", () => setAuthMode("signup"));
+    tabStudentLogin.addEventListener("click", () => setStudentAuthMode("login"));
+    tabStudentSignup.addEventListener("click", () => setStudentAuthMode("signup"));
 
-    authForm.addEventListener("submit", async (e) => {
+    studentAuthForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      authError.textContent = "";
-      authSubmitBtn.disabled = true;
+      studentAuthError.textContent = "";
+      studentAuthSubmitBtn.disabled = true;
 
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
+      const email = document.getElementById("studentEmail").value.trim().toLowerCase();
+      const password = document.getElementById("studentPassword").value;
+
+      if (isAuthorisedCounsellorEmail(email)) {
+        studentAuthError.textContent = "Please use the Counsellor Login form for authorised counsellor accounts.";
+        studentAuthSubmitBtn.disabled = false;
+        return;
+      }
 
       try {
-        if (authMode === "signup") {
-          const name = document.getElementById("authName").value.trim() || email.split("@")[0];
-          const role = document.getElementById("authRole").value;
-          const classInfo = document.getElementById("authClass").value.trim();
+        if (studentAuthMode === "signup") {
+          const name = document.getElementById("studentName").value.trim() || email.split("@")[0];
+          const classInfo = document.getElementById("studentClass").value.trim();
 
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await updateProfile(cred.user, { displayName: name });
@@ -924,7 +1012,7 @@
             uid: cred.user.uid,
             name,
             email,
-            role,
+            role: "student",
             classInfo,
             createdAt: serverTimestamp()
           });
@@ -932,9 +1020,51 @@
           await signInWithEmailAndPassword(auth, email, password);
         }
       } catch (err) {
-        authError.textContent = err.message || "Authentication failed.";
+        studentAuthError.textContent = err.message || "Student authentication failed.";
       } finally {
-        authSubmitBtn.disabled = false;
+        studentAuthSubmitBtn.disabled = false;
+      }
+    });
+
+    // Counsellor Login (Strictly Vainavi Kumta Ma'am & Kinnari Mehta Ma'am)
+    counsellorAccountSelect.addEventListener("change", () => {
+      counsellorEmailInput.value = counsellorAccountSelect.value;
+      counsellorAuthError.textContent = "";
+    });
+
+    counsellorAuthForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      counsellorAuthError.textContent = "";
+      counsellorAuthSubmitBtn.disabled = true;
+
+      const email = counsellorEmailInput.value.trim().toLowerCase();
+      const password = document.getElementById("counsellorPassword").value;
+
+      if (!isAuthorisedCounsellorEmail(email)) {
+        counsellorAuthError.textContent = "Unauthorised email. Only Vainavi Kumta Ma’am and Kinnari Mehta Ma’am can log in as counsellors.";
+        counsellorAuthSubmitBtn.disabled = false;
+        return;
+      }
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const verifiedName = getAuthorisedCounsellorName(cred.user.email);
+        await updateProfile(cred.user, { displayName: verifiedName });
+        await setDoc(
+          doc(db, "users", cred.user.uid),
+          {
+            uid: cred.user.uid,
+            name: verifiedName,
+            email: cred.user.email.toLowerCase(),
+            role: "counsellor",
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        counsellorAuthError.textContent = err.message || "Counsellor login failed.";
+      } finally {
+        counsellorAuthSubmitBtn.disabled = false;
       }
     });
 
@@ -1000,7 +1130,7 @@
     });
 
     saveBtn.addEventListener("click", async () => {
-      if (!currentUser) return;
+      if (!currentUser || currentProfile?.role !== "student") return;
       if (!selectedMood) {
         saveStatus.textContent = "Please pick a mood first.";
         return;
@@ -1026,7 +1156,7 @@
           createdAt: serverTimestamp()
         });
         noteInput.value = "";
-        saveStatus.textContent = "Saved to Firebase.";
+        saveStatus.textContent = "Saved to your account.";
         setTimeout(() => (saveStatus.textContent = ""), 2500);
       } catch (err) {
         saveStatus.textContent = "Could not save check-in.";
@@ -1044,7 +1174,7 @@
 
     bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
+      if (!currentUser || currentProfile?.role !== "student") return;
 
       const counsellor = document.getElementById("bookingCounsellor").value;
       const date = document.getElementById("bookingDate").value;
@@ -1097,6 +1227,7 @@
     }
 
     window.updateBookingStatus = async function (bookingId, status) {
+      if (!currentUser || currentProfile?.role !== "counsellor") return;
       try {
         await updateDoc(doc(db, "bookings", bookingId), { status });
       } catch (err) {
@@ -1168,7 +1299,7 @@
     if (createPollForm) {
       createPollForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!currentUser) return;
+        if (!currentUser || currentProfile?.role !== "counsellor") return;
         const question = document.getElementById("pollQuestion").value.trim();
         const rawOpts = document.getElementById("pollOptions").value.split(",").map((s) => s.trim()).filter(Boolean);
         if (!question || rawOpts.length < 2) return;
@@ -1253,7 +1384,10 @@
     profileForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      const newName = document.getElementById("profileName").value.trim();
+      const newName =
+        currentProfile?.role === "counsellor"
+          ? getAuthorisedCounsellorName(currentUser.email)
+          : document.getElementById("profileName").value.trim();
       const newClass = document.getElementById("profileClass").value.trim();
       if (!newName) return;
 
@@ -1261,7 +1395,7 @@
         await updateProfile(currentUser, { displayName: newName });
         await setDoc(
           doc(db, "users", currentUser.uid),
-          { name: newName, classInfo: newClass, updatedAt: serverTimestamp() },
+          { name: newName, classInfo: newClass, role: currentProfile.role, updatedAt: serverTimestamp() },
           { merge: true }
         );
         currentProfile = { ...currentProfile, name: newName, classInfo: newClass };
@@ -1316,48 +1450,47 @@
       clearListeners();
       const isCounsellor = profile.role === "counsellor";
 
-      // User's check-ins
-      const qCheckins = query(
-        collection(db, "checkins"),
-        where("uid", "==", user.uid),
-        orderBy("createdAt", "desc")
-      );
-      unsubscribers.push(
-        onSnapshot(qCheckins, (snap) => {
-          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderCheckins(rows);
-        })
-      );
+      if (!isCounsellor) {
+        // Strictly scoped to logged-in student's own UID
+        const qCheckins = query(
+          collection(db, "checkins"),
+          where("uid", "==", user.uid),
+          orderBy("createdAt", "desc")
+        );
+        unsubscribers.push(
+          onSnapshot(qCheckins, (snap) => {
+            const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderCheckins(rows);
+          })
+        );
 
-      // User's bookings
-      const qMyBookings = query(
-        collection(db, "bookings"),
-        where("studentUid", "==", user.uid),
-        orderBy("createdAt", "desc")
-      );
-      unsubscribers.push(
-        onSnapshot(qMyBookings, (snap) => {
-          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderMyBookings(rows);
-        })
-      );
+        const qMyBookings = query(
+          collection(db, "bookings"),
+          where("studentUid", "==", user.uid),
+          orderBy("createdAt", "desc")
+        );
+        unsubscribers.push(
+          onSnapshot(qMyBookings, (snap) => {
+            const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderMyBookings(rows);
+          })
+        );
 
-      // Polls
-      const qPolls = query(collection(db, "polls"), orderBy("createdAt", "desc"));
-      unsubscribers.push(
-        onSnapshot(qPolls, (snap) => {
-          const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderPolls(rows);
-        })
-      );
-
-      // Counsellor-only collections
-      if (isCounsellor) {
+        const qPolls = query(collection(db, "polls"), orderBy("createdAt", "desc"));
+        unsubscribers.push(
+          onSnapshot(qPolls, (snap) => {
+            const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderPolls(rows);
+          })
+        );
+      } else {
+        // Counsellor-only collections
         const qAllBookings = query(collection(db, "bookings"), orderBy("createdAt", "desc"));
         unsubscribers.push(
           onSnapshot(qAllBookings, (snap) => {
             const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             renderAllBookings(rows);
+            statBookings.textContent = String(rows.length);
           })
         );
 
@@ -1367,6 +1500,7 @@
             const listEl = document.getElementById("studentProfilesList");
             if (!listEl) return;
             const students = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            statCount.textContent = String(students.length);
             if (!students.length) {
               listEl.innerHTML = `<li class="list-box">No student profiles registered yet.</li>`;
               return;
@@ -1397,6 +1531,7 @@
         currentProfile = null;
         authSection.classList.remove("hidden");
         workspaceSection.classList.add("hidden");
+        studentDashboardSections.classList.add("hidden");
         counsellorWorkspace.classList.add("hidden");
         navCounsellorBtn.classList.add("hidden");
         logoutBtn.classList.add("hidden");
@@ -1407,18 +1542,28 @@
         return;
       }
 
+      const emailLower = (user.email || "").trim().toLowerCase();
+      const verifiedCounsellor = isAuthorisedCounsellorEmail(emailLower);
+
       let profile = {
         uid: user.uid,
-        email: user.email,
-        name: user.displayName || user.email.split("@")[0],
-        role: "student",
+        email: emailLower,
+        name: verifiedCounsellor
+          ? getAuthorisedCounsellorName(emailLower)
+          : (user.displayName || emailLower.split("@")[0]),
+        role: verifiedCounsellor ? "counsellor" : "student",
         classInfo: ""
       };
 
       try {
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists()) {
-          profile = { ...profile, ...snap.data() };
+          const data = snap.data();
+          profile.classInfo = data.classInfo || "";
+          if (!verifiedCounsellor) {
+            profile.name = data.name || profile.name;
+            profile.role = "student";
+          }
         }
       } catch (err) {
         console.error("Error loading profile:", err);
@@ -1432,13 +1577,33 @@
       greetingEl.textContent = `Welcome, ${profile.name}`;
 
       const isCounsellor = profile.role === "counsellor";
-      roleBadgeEl.textContent = isCounsellor ? "Counsellor" : "Student";
+      roleBadgeEl.textContent = isCounsellor ? "Authorised Counsellor" : "Student";
       roleBadgeEl.classList.toggle("counsellor", isCounsellor);
+
+      // Strict UI & access separation
+      studentDashboardSections.classList.toggle("hidden", isCounsellor);
       counsellorWorkspace.classList.toggle("hidden", !isCounsellor);
       navCounsellorBtn.classList.toggle("hidden", !isCounsellor);
+      document.getElementById("navCheckinBtn").classList.toggle("hidden", isCounsellor);
+      document.getElementById("navBookingsBtn").classList.toggle("hidden", isCounsellor);
+      document.getElementById("navPollsBtn").classList.toggle("hidden", isCounsellor);
+      document.getElementById("navProfileBtn").classList.toggle("hidden", isCounsellor);
 
-      document.getElementById("profileName").value = profile.name || "";
-      document.getElementById("profileClass").value = profile.classInfo || "";
+      if (isCounsellor) {
+        document.getElementById("stat1Label").textContent = "Active Counsellor";
+        statMood.textContent = profile.name.split(" ")[0];
+        document.getElementById("stat2Label").textContent = "Schedule Hours";
+        statStreak.textContent = "Mon–Sat IST";
+        document.getElementById("stat3Label").textContent = "Registered Students";
+        document.getElementById("stat4Label").textContent = "Total Bookings";
+      } else {
+        document.getElementById("stat1Label").textContent = "Current Mood";
+        document.getElementById("stat2Label").textContent = "Check-In Streak";
+        document.getElementById("stat3Label").textContent = "Total Reflections";
+        document.getElementById("stat4Label").textContent = "My Bookings";
+        document.getElementById("profileName").value = profile.name || "";
+        document.getElementById("profileClass").value = profile.classInfo || "";
+      }
 
       try {
         localStorage.setItem(
