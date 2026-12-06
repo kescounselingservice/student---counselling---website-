@@ -1,1 +1,526 @@
+/* ==========================================================================
+   KES MindSpace – Dual Authentication Portal Stylesheet (auth.css)
+   Palette: Purple & Lavender | Layout: Rounded Modal, Soft Shadows, Responsive
+   ========================================================================== */
 
+:root {
+  --ms-overlay-bg: rgba(29, 18, 52, 0.58);
+  --ms-modal-bg: #ffffff;
+  --ms-surface-lavender: #efe9fb;
+  --ms-input-bg: #f1ebfc;
+  --ms-input-border: #d5c4f5;
+  --ms-input-focus-border: #7e22ce;
+  --ms-input-focus-ring: rgba(126, 34, 206, 0.16);
+
+  --ms-ink-primary: #181326;
+  --ms-ink-secondary: #4d4563;
+  --ms-ink-muted: #8b82a2;
+  --ms-purple-deep: #6b21a8;
+  --ms-purple-brand: #7e22ce;
+  --ms-magenta-brand: #b81d8d;
+
+  --ms-gradient-cta: linear-gradient(90deg, #6d28d9 0%, #86198f 55%, #be185d 100%);
+  --ms-gradient-cta-hover: linear-gradient(90deg, #5b21b6 0%, #701a75 55%, #9d174d 100%);
+
+  --ms-notice-bg: #fef3c7;
+  --ms-notice-border: #f59e0b;
+  --ms-notice-ink: #292014;
+
+  --ms-error-bg: #fee2e2;
+  --ms-error-ink: #991b1b;
+  --ms-success-bg: #dcfce7;
+  --ms-success-ink: #166534;
+
+  --ms-radius-modal: 28px;
+  --ms-radius-card: 22px;
+  --ms-radius-notice: 18px;
+  --ms-radius-pill: 999px;
+
+  --ms-shadow-modal: 0 24px 60px rgba(24, 15, 48, 0.28);
+  --ms-shadow-tab: 0 4px 14px rgba(107, 33, 168, 0.12);
+  --ms-shadow-cta: 0 10px 22px rgba(126, 34, 206, 0.26);
+  --ms-shadow-cta-hover: 0 14px 28px rgba(126, 34, 206, 0.36);
+
+  --ms-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ms-transition-fast: 0.16s ease;
+  --ms-transition-med: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Backdrop & Scroll Lock */
+.ms-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--ms-overlay-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--ms-transition-med), visibility var(--ms-transition-med);
+}
+
+.ms-auth-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.ms-modal-open {
+  overflow: hidden;
+}
+
+/* Main Rounded White Login Popup */
+.ms-auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 432px;
+  max-height: 92vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  background: var(--ms-modal-bg);
+  border-radius: var(--ms-radius-modal);
+  padding: 26px 24px 28px;
+  box-shadow: var(--ms-shadow-modal);
+  font-family: var(--ms-font-sans);
+  color: var(--ms-ink-primary);
+  transform: translateY(16px) scale(0.98);
+  transition: transform var(--ms-transition-med);
+}
+
+.ms-auth-backdrop.is-open .ms-auth-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ms-auth-modal *,
+.ms-auth-modal *::before,
+.ms-auth-modal *::after {
+  box-sizing: border-box;
+}
+
+/* Modal Header: Badge, Heading & Close Button */
+.ms-auth-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ms-portal-badge {
+  display: inline-block;
+  background: var(--ms-surface-lavender);
+  color: var(--ms-purple-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  padding: 5px 12px;
+  border-radius: var(--ms-radius-pill);
+  margin-bottom: 8px;
+}
+
+.ms-auth-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink-primary);
+}
+
+.ms-close-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid #dcd7e8;
+  background: #ffffff;
+  color: #2b243b;
+  font-family: var(--ms-font-sans);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--ms-transition-fast), border-color var(--ms-transition-fast), transform var(--ms-transition-fast);
+}
+
+.ms-close-btn:hover {
+  background: var(--ms-surface-lavender);
+  border-color: var(--ms-input-border);
+  transform: scale(1.04);
+}
+
+.ms-close-btn:active {
+  transform: scale(0.96);
+}
+
+/* Three Navigation Options Container */
+.ms-tab-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--ms-surface-lavender);
+  padding: 10px;
+  border-radius: var(--ms-radius-card);
+  margin-bottom: 18px;
+}
+
+.ms-tab-btn {
+  border: none;
+  background: transparent;
+  color: #352d48;
+  font-family: var(--ms-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 10px 14px;
+  border-radius: var(--ms-radius-pill);
+  cursor: pointer;
+  text-align: center;
+  transition: background var(--ms-transition-med), color var(--ms-transition-med), box-shadow var(--ms-transition-med), transform var(--ms-transition-fast);
+}
+
+.ms-tab-btn[data-tab="counsellor-login"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: fit-content;
+  padding: 10px 20px;
+}
+
+.ms-tab-btn:hover:not(.is-active) {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ms-purple-deep);
+}
+
+.ms-tab-btn.is-active {
+  background: #ffffff;
+  color: var(--ms-purple-deep);
+  font-weight: 700;
+  box-shadow: var(--ms-shadow-tab);
+}
+
+/* Status / Error / Success Alert Banner */
+.ms-alert {
+  display: none;
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ms-alert.is-error {
+  display: block;
+  background: var(--ms-error-bg);
+  color: var(--ms-error-ink);
+  border: 1px solid #fecaca;
+}
+
+.ms-alert.is-success {
+  display: block;
+  background: var(--ms-success-bg);
+  color: var(--ms-success-ink);
+  border: 1px solid #bbf7d0;
+}
+
+/* Tab Panels */
+.ms-auth-panel {
+  display: none;
+}
+
+.ms-auth-panel.is-active {
+  display: block;
+  animation: msPanelFadeIn 0.22s ease;
+}
+
+@keyframes msPanelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Yellow Restricted Staff Notice */
+.ms-staff-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--ms-notice-bg);
+  color: var(--ms-notice-ink);
+  border-radius: var(--ms-radius-notice);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  font-size: 0.87rem;
+  line-height: 1.48;
+}
+
+.ms-staff-notice-icon {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ms-staff-notice p {
+  margin: 0;
+}
+
+/* Form Fields & Rounded Lavender Inputs */
+.ms-field-group {
+  margin-bottom: 16px;
+}
+
+.ms-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ms-ink-primary);
+  margin-bottom: 8px;
+}
+
+.ms-req {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.ms-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ms-input {
+  width: 100%;
+  background: var(--ms-input-bg);
+  border: 1.5px solid var(--ms-input-border);
+  border-radius: var(--ms-radius-pill);
+  padding: 13px 18px;
+  font-family: var(--ms-font-sans);
+  font-size: 0.93rem;
+  line-height: 1.35;
+  color: var(--ms-ink-primary);
+  outline: none;
+  transition: background var(--ms-transition-fast), border-color var(--ms-transition-fast), box-shadow var(--ms-transition-fast);
+}
+
+.ms-input-wrap .ms-input {
+  padding-right: 62px;
+}
+
+.ms-input::placeholder {
+  color: var(--ms-ink-muted);
+  opacity: 1;
+}
+
+.ms-input:hover {
+  border-color: #c2abf0;
+}
+
+.ms-input:focus {
+  background: #ffffff;
+  border-color: var(--ms-input-focus-border);
+  box-shadow: 0 0 0 3.5px var(--ms-input-focus-ring);
+}
+
+.ms-toggle-pass {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--ms-purple-deep);
+  font-family: var(--ms-font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--ms-radius-pill);
+  cursor: pointer;
+  transition: background var(--ms-transition-fast);
+}
+
+.ms-toggle-pass:hover {
+  background: var(--ms-surface-lavender);
+}
+
+/* Helper / Reset Link Row */
+.ms-link-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+  margin-bottom: 14px;
+}
+
+.ms-text-link {
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-family: var(--ms-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ms-purple-deep);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ms-text-link:hover {
+  color: var(--ms-magenta-brand);
+}
+
+/* Primary Purple-to-Magenta Gradient Submit Button */
+.ms-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ms-gradient-cta);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--ms-radius-pill);
+  padding: 13px 26px;
+  margin-top: 4px;
+  font-family: var(--ms-font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: var(--ms-shadow-cta);
+  transition: transform var(--ms-transition-fast), box-shadow var(--ms-transition-fast), background var(--ms-transition-fast), opacity var(--ms-transition-fast);
+}
+
+.ms-submit-btn.is-full {
+  width: 100%;
+}
+
+.ms-submit-btn:hover:not(:disabled) {
+  background: var(--ms-gradient-cta-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ms-shadow-cta-hover);
+}
+
+.ms-submit-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+.ms-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Divider & Pre-configured Counsellor Quick Access */
+.ms-divider {
+  border: 0;
+  border-top: 1px solid #ece6f7;
+  margin: 22px 0 18px;
+}
+
+.ms-quick-heading {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ms-ink-primary);
+}
+
+.ms-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ms-quick-btn {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 245px;
+  text-align: left;
+  background: #ffffff;
+  color: var(--ms-purple-deep);
+  border: 1.6px solid var(--ms-purple-deep);
+  border-radius: var(--ms-radius-pill);
+  padding: 11px 22px;
+  font-family: var(--ms-font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background var(--ms-transition-fast), color var(--ms-transition-fast), transform var(--ms-transition-fast), box-shadow var(--ms-transition-fast);
+}
+
+.ms-quick-btn:hover {
+  background: var(--ms-surface-lavender);
+  transform: translateX(2px);
+}
+
+.ms-quick-btn.is-selected {
+  background: var(--ms-surface-lavender);
+  border-color: var(--ms-purple-brand);
+  box-shadow: 0 0 0 3px var(--ms-input-focus-ring);
+}
+
+/* Focus Accessibility */
+.ms-auth-modal :focus-visible {
+  outline: 2.5px solid var(--ms-purple-brand);
+  outline-offset: 2px;
+}
+
+/* Responsive Adjustments (iPhone, Tablets, Desktops) */
+@media (max-width: 480px) {
+  .ms-auth-backdrop {
+    padding: 12px;
+  }
+
+  .ms-auth-modal {
+    padding: 22px 18px 24px;
+    border-radius: 24px;
+    max-height: 94vh;
+  }
+
+  .ms-auth-title {
+    font-size: 1.32rem;
+  }
+
+  .ms-tab-switcher {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .ms-tab-btn {
+    font-size: 0.85rem;
+    padding: 9px 10px;
+  }
+
+  .ms-input {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+
+  .ms-submit-btn {
+    width: 100%;
+    padding: 13px 20px;
+  }
+
+  .ms-quick-btn {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .ms-auth-modal {
+    max-width: 440px;
+    padding: 28px 28px 30px;
+  }
+}
