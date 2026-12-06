@@ -1,96 +1,54 @@
-// firebase-config.js — Single Firebase App, Auth & Firestore Instance for KES MindSpace
-import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+// firebase-config.js
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyAvlP2UXDZbStQcISpsTXFtUrDPTG8yRl0",
   authDomain: "student-counselling-c6395.firebaseapp.com",
   projectId: "student-counselling-c6395",
-  storageBucket: "student-counselling-c6395.firebasestorage.app",
+  storageBucket: "student-counselling-c6395.appspot.com",
   messagingSenderId: "959304254300",
-  appId: "1:959304254300:web:e4161f9857aa39b8da7799",
-  measurementId: "G-NYPXX2PXC9"
+  appId: "1:959304254300:web:e4161f9857aa39b8da7799"
 };
 
-export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Strictly two authorised counsellors — public counsellor registration is disabled.
-// Passcodes are never stored in client code; authenticate via Firebase Authentication.
+/**
+ * STRICT ALLOWLIST: Only these two KES Shroff College counsellors are permitted.
+ * Public sign-up for counsellors is completely disabled.
+ * Create these two accounts once in Firebase Console -> Authentication -> Users
+ * using your assigned passcodes (+917021198239akayda and +918169583603akayda).
+ */
 export const AUTHORISED_COUNSELLORS = Object.freeze({
-  KINNARI_MAM: {
+  "KINNARI MAM": {
     id: "KINNARI MAM",
     displayName: "Kinnari Mehta Ma’am",
     shortLabel: "Kinnari Ma'am (Kinnari Mehta)",
-    authEmail: "kinnari@kes.edu.in",
-    aliases: [
-      "KINNARI MAM",
-      "KINNARI MEHTA",
-      "KINNARI.MEHTA",
-      "KINNARI@KES.EDU.IN",
-      "KINNARI.MEHTA@KESMINDSPACE.INTERNAL"
-    ],
+    authEmail: "kinnari.mehta@kesmindspace.internal",
     role: "counsellor"
   },
-  VAINAVI_MAM: {
+  "VAINAVI MAM": {
     id: "VAINAVI MAM",
     displayName: "Vainavi Kumta Ma’am",
     shortLabel: "Vainavi Ma'am (Vainavi Kumta)",
-    authEmail: "vainavi@kes.edu.in",
-    aliases: [
-      "VAINAVI MAM",
-      "VAINAVI KUMTA",
-      "VAINAVI.KUMTA",
-      "VAINAVI.KHUMTA",
-      "VAINAVI@KES.EDU.IN",
-      "VAINAVI.KUMTA@KESMINDSPACE.INTERNAL"
-    ],
+    authEmail: "vainavi.kumta@kesmindspace.internal",
     role: "counsellor"
   }
 });
 
+// Helper to normalise quick-access or manual username entry
 export function resolveCounsellorAccount(rawInput) {
-  if (!rawInput || typeof rawInput !== "string") return null;
+  if (!rawInput) return null;
   const cleaned = rawInput.trim().toUpperCase();
-  if (!cleaned) return null;
-
-  for (const entry of Object.values(AUTHORISED_COUNSELLORS)) {
-    if (entry.aliases.includes(cleaned)) {
-      return entry;
-    }
+  if (AUTHORISED_COUNSELLORS[cleaned]) return AUTHORISED_COUNSELLORS[cleaned];
+  if (cleaned === "KINNARI.MEHTA" || cleaned === "KINNARI MEHTA") {
+    return AUTHORISED_COUNSELLORS["KINNARI MAM"];
+  }
+  if (cleaned === "VAINAVI.KUMTA" || cleaned === "VAINAVI.KHUMTA" || cleaned === "VAINAVI KUMTA") {
+    return AUTHORISED_COUNSELLORS["VAINAVI MAM"];
   }
   return null;
-}
-
-export function resolveCounsellorByEmail(email) {
-  if (!email || typeof email !== "string") return null;
-  const cleaned = email.trim().toLowerCase();
-  for (const entry of Object.values(AUTHORISED_COUNSELLORS)) {
-    if (
-      entry.authEmail.toLowerCase() === cleaned ||
-      entry.aliases.some((alias) => alias.toLowerCase() === cleaned)
-    ) {
-      return entry;
-    }
-  }
-  return null;
-}
-
-export function resolveVerifiedRole({ email, firestoreRole, firestoreName }) {
-  const matchedCounsellor = resolveCounsellorByEmail(email);
-  if (matchedCounsellor) {
-    return {
-      role: "counsellor",
-      name: matchedCounsellor.displayName,
-      counsellorId: matchedCounsellor.id
-    };
-  }
-
-  return {
-    role: firestoreRole === "counsellor" ? "student" : (firestoreRole || "student"),
-    name: firestoreName || (email ? email.split("@")[0] : "Student"),
-    counsellorId: null
-  };
 }
