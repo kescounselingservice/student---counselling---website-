@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="auth.css" />
   <style>
     :root {
       --bg-page: #f8f7fc;
@@ -205,8 +204,8 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="dashboard.html" class="btn btn-primary btn-sm" id="navPortalBtn" data-open-auth="student-login">Student Login</a>
-        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="navCounsellorLoginBtn" data-open-auth="counsellor-login">Counsellor Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm" id="navPortalBtn">Student Login</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="navCounsellorLoginBtn">Counsellor Login</a>
         <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -222,8 +221,8 @@
       <div class="hero-actions">
         <a href="book.html" class="btn btn-primary">Book a Session</a>
         <a href="counsellor.html" class="btn btn-soft">Meet Counsellors</a>
-        <a href="dashboard.html" class="btn btn-soft" id="heroPortalBtn" data-open-auth="student-login">Student Portal</a>
-        <a href="dashboard.html#counsellor-login" class="btn btn-soft" id="heroCounsellorBtn" data-open-auth="counsellor-login">Counsellor Login</a>
+        <a href="dashboard.html" class="btn btn-soft" id="heroPortalBtn">Student Portal</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft" id="heroCounsellorBtn">Counsellor Login</a>
       </div>
     </section>
 
@@ -262,8 +261,8 @@
         <p id="homeAuthSubtitle">Students can register or sign in to their personal dashboard. Authorised counsellors sign in directly to the counsellor workspace.</p>
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="dashboard.html#student-signup" class="btn btn-primary btn-sm" id="homeAuthAction" data-open-auth="student-signup">Student Login / Signup</a>
-        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="homeCounsellorAction" data-open-auth="counsellor-login">Counsellor Login</a>
+        <a href="dashboard.html#student-signup" class="btn btn-primary btn-sm" id="homeAuthAction">Student Login / Signup</a>
+        <a href="dashboard.html#counsellor-login" class="btn btn-soft btn-sm" id="homeCounsellorAction">Counsellor Login</a>
       </div>
     </section>
   </main>
@@ -272,140 +271,51 @@
     KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
   </footer>
 
-  <!-- Dual-Auth Portal Modal -->
-  <div id="msAuthBackdrop" class="ms-auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="msAuthHeading">
-    <div class="ms-auth-modal">
-      <div class="ms-auth-header">
-        <div>
-          <span class="ms-portal-badge">Dual-Auth Portal</span>
-          <h2 id="msAuthHeading" class="ms-auth-title">Access KES MindSpace</h2>
-        </div>
-        <button type="button" id="msCloseAuthBtn" class="ms-close-btn" aria-label="Close login modal">&times;</button>
-      </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-      <div class="ms-tab-switcher" role="tablist" aria-label="Authentication mode">
-        <button type="button" class="ms-tab-btn" role="tab" data-tab="student-login" aria-selected="false">
-          Student Login
-        </button>
-        <button type="button" class="ms-tab-btn" role="tab" data-tab="student-signup" aria-selected="false">
-          Student Sign Up
-        </button>
-        <button type="button" class="ms-tab-btn is-active" role="tab" data-tab="counsellor-login" aria-selected="true">
-          Counsellor Login
-        </button>
-      </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAvlP2UXDZbStQcISpsTXFtUrDPTG8yRl0",
+      authDomain: "student-counselling-c6395.firebaseapp.com",
+      projectId: "student-counselling-c6395",
+      storageBucket: "student-counselling-c6395.firebasestorage.app",
+      messagingSenderId: "959304254300",
+      appId: "1:959304254300:web:e4161f9857aa39b8da7799",
+      measurementId: "G-NYPXX2PXC9"
+    };
 
-      <div id="msAuthAlert" class="ms-alert" role="alert"></div>
+    const AUTHORISED_COUNSELLORS = {
+      "vainavi@kes.edu.in": "Vainavi Kumta Ma’am",
+      "kinnari@kes.edu.in": "Kinnari Mehta Ma’am"
+    };
 
-      <form id="msStudentLoginForm" class="ms-auth-panel" data-panel="student-login" novalidate>
-        <div class="ms-field-group">
-          <label class="ms-label" for="stuLoginEmail">College / Personal Email <span class="ms-req">*</span></label>
-          <input id="stuLoginEmail" type="email" class="ms-input" placeholder="e.g. student@kes.edu.in" autocomplete="email" required />
-        </div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-        <div class="ms-field-group">
-          <label class="ms-label" for="stuLoginPass">Password <span class="ms-req">*</span></label>
-          <div class="ms-input-wrap">
-            <input id="stuLoginPass" type="password" class="ms-input" placeholder="Enter your password" autocomplete="current-password" required />
-            <button type="button" class="ms-toggle-pass" data-target="stuLoginPass">Show</button>
-          </div>
-        </div>
-
-        <div class="ms-link-row">
-          <button type="button" id="msForgotPassBtn" class="ms-text-link">Forgot password?</button>
-        </div>
-
-        <button type="submit" class="ms-submit-btn is-full">Sign In to Student Space</button>
-      </form>
-
-      <form id="msStudentSignupForm" class="ms-auth-panel" data-panel="student-signup" novalidate>
-        <div class="ms-field-group">
-          <label class="ms-label" for="stuSignupName">Full Name <span class="ms-req">*</span></label>
-          <input id="stuSignupName" type="text" class="ms-input" placeholder="Enter your full name" autocomplete="name" required />
-        </div>
-
-        <div class="ms-field-group">
-          <label class="ms-label" for="stuSignupEmail">Email Address <span class="ms-req">*</span></label>
-          <input id="stuSignupEmail" type="email" class="ms-input" placeholder="e.g. student@kes.edu.in" autocomplete="email" required />
-        </div>
-
-        <div class="ms-field-group">
-          <label class="ms-label" for="stuSignupPass">Create Password <span class="ms-req">*</span></label>
-          <div class="ms-input-wrap">
-            <input id="stuSignupPass" type="password" class="ms-input" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required />
-            <button type="button" class="ms-toggle-pass" data-target="stuSignupPass">Show</button>
-          </div>
-        </div>
-
-        <button type="submit" class="ms-submit-btn is-full">Create Student Account</button>
-      </form>
-
-      <form id="msCounsellorLoginForm" class="ms-auth-panel is-active" data-panel="counsellor-login" novalidate>
-        <div class="ms-staff-notice">
-          <span class="ms-staff-notice-icon" aria-hidden="true">&#9888;</span>
-          <div>
-            <strong>Restricted Staff Portal:</strong> Counsellor accounts are administrator-provisioned for verified KES Shroff College counsellors only. Public sign-up is strictly disabled.
-          </div>
-        </div>
-
-        <div class="ms-field-group">
-          <label class="ms-label" for="staffUsername">Staff Username / ID <span class="ms-req">*</span></label>
-          <input
-            id="staffUsername"
-            type="text"
-            class="ms-input"
-            placeholder="e.g. kinnari.mehta or vainavi.khumta"
-            autocomplete="username"
-            required
-          />
-        </div>
-
-        <div class="ms-field-group">
-          <label class="ms-label" for="staffPasscode">Staff Passcode <span class="ms-req">*</span></label>
-          <div class="ms-input-wrap">
-            <input
-              id="staffPasscode"
-              type="password"
-              class="ms-input"
-              placeholder="Enter administrator-assigned passcode"
-              autocomplete="current-password"
-              required
-            />
-            <button type="button" class="ms-toggle-pass" data-target="staffPasscode">Show</button>
-          </div>
-        </div>
-
-        <button type="submit" class="ms-submit-btn">Sign In to Staff Workspace</button>
-
-        <hr class="ms-divider" />
-
-        <p class="ms-quick-heading">Pre-configured Verified Counsellor Accounts (Quick Access):</p>
-        <div class="ms-quick-list">
-          <button type="button" class="ms-quick-btn" data-staff-id="KINNARI MAM">
-            Kinnari Ma'am (Kinnari Mehta)
-          </button>
-          <button type="button" class="ms-quick-btn" data-staff-id="VAINAVI MAM">
-            Vainavi Ma'am (Vainavi Kumta)
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script>
     window.toggleMobileMenu = function () {
-      document.getElementById("navLinks")?.classList.toggle("open");
+      document.getElementById("navLinks").classList.toggle("open");
     };
 
     window.closeMobileMenu = function () {
-      document.getElementById("navLinks")?.classList.remove("open");
+      document.getElementById("navLinks").classList.remove("open");
     };
-  </script>
 
-  <script type="module">
-    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import { auth, db, resolveVerifiedRole } from "./firebase-config.js";
+    function resolveVerifiedRole(email, firestoreRole, firestoreName) {
+      const normalizedEmail = (email || "").trim().toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(AUTHORISED_COUNSELLORS, normalizedEmail)) {
+        return {
+          role: "counsellor",
+          name: AUTHORISED_COUNSELLORS[normalizedEmail]
+        };
+      }
+      return {
+        role: "student",
+        name: firestoreName || (email ? email.split("@")[0] : "Student")
+      };
+    }
 
     function applySessionUI(userProfile) {
       const navBtn = document.getElementById("navPortalBtn");
@@ -418,73 +328,30 @@
       const counsellorActionEl = document.getElementById("homeCounsellorAction");
 
       if (userProfile && userProfile.name) {
-        const verified = resolveVerifiedRole({
-          email: userProfile.email,
-          firestoreRole: userProfile.role,
-          firestoreName: userProfile.name
-        });
+        const verified = resolveVerifiedRole(userProfile.email, userProfile.role, userProfile.name);
         const isCounsellor = verified.role === "counsellor";
-
         navBtn.textContent = isCounsellor ? "Counsellor Desk" : "My Dashboard";
-        navBtn.removeAttribute("data-open-auth");
-        navBtn.href = isCounsellor
-          ? `dashboard.html?role=counsellor&staff=${encodeURIComponent(verified.counsellorId || "")}`
-          : "dashboard.html?role=student";
-
         navCounsellorBtn.style.display = isCounsellor ? "none" : "inline-flex";
-
         heroBtn.textContent = isCounsellor ? "Open Counsellor Workspace" : "Open My Dashboard";
-        heroBtn.removeAttribute("data-open-auth");
-        heroBtn.href = navBtn.href;
-
         heroCounsellorBtn.style.display = isCounsellor ? "none" : "inline-flex";
-
         titleEl.textContent = `Signed in as ${verified.name}`;
         subEl.textContent = `${isCounsellor ? "Authorised Counsellor" : "Student"} portal ready • ${userProfile.email || ""}`;
         actionEl.textContent = isCounsellor ? "Go to Counsellor Desk" : "Go to Student Dashboard";
-        actionEl.removeAttribute("data-open-auth");
-        actionEl.href = navBtn.href;
+        actionEl.href = "dashboard.html";
         counsellorActionEl.style.display = "none";
-
         try {
-          localStorage.setItem(
-            "kes_currentUser",
-            JSON.stringify({
-              ...userProfile,
-              name: verified.name,
-              role: verified.role,
-              counsellorId: verified.counsellorId || null
-            })
-          );
+          localStorage.setItem("kes_currentUser", JSON.stringify({ ...userProfile, name: verified.name, role: verified.role }));
         } catch {}
       } else {
         navBtn.textContent = "Student Login";
-        navBtn.setAttribute("data-open-auth", "student-login");
-        navBtn.href = "dashboard.html";
-
         navCounsellorBtn.style.display = "inline-flex";
-        navCounsellorBtn.setAttribute("data-open-auth", "counsellor-login");
-        navCounsellorBtn.href = "dashboard.html#counsellor-login";
-
         heroBtn.textContent = "Student Portal";
-        heroBtn.setAttribute("data-open-auth", "student-login");
-        heroBtn.href = "dashboard.html";
-
         heroCounsellorBtn.style.display = "inline-flex";
-        heroCounsellorBtn.setAttribute("data-open-auth", "counsellor-login");
-        heroCounsellorBtn.href = "dashboard.html#counsellor-login";
-
         titleEl.textContent = "Student Signup, Login & Counsellor Access";
         subEl.textContent = "Students can register or sign in to their personal dashboard. Authorised counsellors sign in directly to the counsellor workspace.";
-
         actionEl.textContent = "Student Login / Signup";
-        actionEl.setAttribute("data-open-auth", "student-signup");
         actionEl.href = "dashboard.html#student-signup";
-
         counsellorActionEl.style.display = "inline-flex";
-        counsellorActionEl.setAttribute("data-open-auth", "counsellor-login");
-        counsellorActionEl.href = "dashboard.html#counsellor-login";
-
         try {
           localStorage.removeItem("kes_currentUser");
         } catch {}
@@ -503,8 +370,7 @@
       }
 
       let firestoreRole = "student";
-      let firestoreName = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
-
+      let firestoreName = user.displayName || user.email.split("@")[0];
       try {
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists()) {
@@ -516,22 +382,14 @@
         console.error("Failed to fetch user profile:", err);
       }
 
-      const verified = resolveVerifiedRole({
-        email: user.email,
-        firestoreRole,
-        firestoreName
-      });
-
+      const verified = resolveVerifiedRole(user.email, firestoreRole, firestoreName);
       applySessionUI({
         uid: user.uid,
         email: user.email,
         name: verified.name,
-        role: verified.role,
-        counsellorId: verified.counsellorId || null
+        role: verified.role
       });
     });
   </script>
-
-  <script type="module" src="auth.js"></script>
 </body>
 </html>
