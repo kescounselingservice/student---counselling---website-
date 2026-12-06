@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* Unified Navigation System */
     header {
       position: sticky; top: 0; z-index: 90;
       background: rgba(255, 255, 255, 0.94);
@@ -130,6 +129,22 @@
     .card h3 { font-size: 1.16rem; font-weight: 800; }
     .card p { color: var(--text-muted); font-size: 0.92rem; }
 
+    .auth-strip {
+      margin-top: 24px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .auth-strip h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+    .auth-strip p { color: var(--text-muted); font-size: 0.9rem; }
+
     footer {
       text-align: center; padding: 24px 16px; color: var(--text-muted);
       font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
@@ -205,7 +220,7 @@
       <div class="hero-actions">
         <a href="book.html" class="btn btn-primary">Book a Session</a>
         <a href="counsellor.html" class="btn btn-soft">Meet Counsellors</a>
-        <a href="dashboard.html" class="btn btn-soft">Student &amp; Staff Portal</a>
+        <a href="dashboard.html" class="btn btn-soft" id="heroPortalBtn">Student &amp; Staff Portal</a>
       </div>
     </section>
 
@@ -225,7 +240,7 @@
           <h3 style="margin-top:10px;">Group Counselling</h3>
           <p style="margin-top:6px;">Guided peer discussions on academic balance, communication skills, and healthy daily routines led by KES counsellors.</p>
         </div>
-        <a href="dashboard.html" class="btn btn-soft btn-sm">Vote on Upcoming Topics</a>
+        <a href="dashboard.html#polls" class="btn btn-soft btn-sm">Vote on Upcoming Topics</a>
       </div>
 
       <div class="card">
@@ -237,26 +252,109 @@
         <a href="resources.html" class="btn btn-soft btn-sm">Explore Resources</a>
       </div>
     </section>
+
+    <section class="auth-strip" id="portalStatusCard">
+      <div>
+        <h3 id="homeAuthTitle">Student &amp; Counsellor Account Access</h3>
+        <p id="homeAuthSubtitle">Sign in or create an account on the portal to sync check-ins, bookings, and polls in Firebase.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="dashboard.html" class="btn btn-primary btn-sm" id="homeAuthAction">Open Portal</a>
+      </div>
+    </section>
   </main>
 
   <footer>
     KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
   </footer>
 
-  <script>
-    function toggleMobileMenu() {
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAvlP2UXDZbStQcISpsTXFtUrDPTG8yRl0",
+      authDomain: "student-counselling-c6395.firebaseapp.com",
+      projectId: "student-counselling-c6395",
+      storageBucket: "student-counselling-c6395.firebasestorage.app",
+      messagingSenderId: "959304254300",
+      appId: "1:959304254300:web:e4161f9857aa39b8da7799",
+      measurementId: "G-NYPXX2PXC9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.toggleMobileMenu = function () {
       document.getElementById("navLinks").classList.toggle("open");
-    }
-    function closeMobileMenu() {
+    };
+
+    window.closeMobileMenu = function () {
       document.getElementById("navLinks").classList.remove("open");
-    }
-    try {
-      const u = JSON.parse(localStorage.getItem("kes_currentUser"));
-      if (u && u.name) {
-        const btn = document.getElementById("navPortalBtn");
-        btn.textContent = u.role === "counsellor" ? "Workspace" : "My Dashboard";
+    };
+
+    function applySessionUI(userProfile) {
+      const navBtn = document.getElementById("navPortalBtn");
+      const heroBtn = document.getElementById("heroPortalBtn");
+      const titleEl = document.getElementById("homeAuthTitle");
+      const subEl = document.getElementById("homeAuthSubtitle");
+      const actionEl = document.getElementById("homeAuthAction");
+
+      if (userProfile && userProfile.name) {
+        const isCounsellor = userProfile.role === "counsellor";
+        navBtn.textContent = isCounsellor ? "Workspace" : "My Dashboard";
+        heroBtn.textContent = isCounsellor ? "Open Counsellor Workspace" : "Open My Dashboard";
+        titleEl.textContent = `Signed in as ${userProfile.name}`;
+        subEl.textContent = `${isCounsellor ? "Counsellor" : "Student"} portal ready • ${userProfile.email || ""}`;
+        actionEl.textContent = isCounsellor ? "Go to Workspace" : "Go to Dashboard";
+        try {
+          localStorage.setItem("kes_currentUser", JSON.stringify(userProfile));
+        } catch {}
+      } else {
+        navBtn.textContent = "Portal Login";
+        heroBtn.textContent = "Student & Staff Portal";
+        titleEl.textContent = "Student & Counsellor Account Access";
+        subEl.textContent = "Sign in or create an account on the portal to sync check-ins, bookings, and polls in Firebase.";
+        actionEl.textContent = "Sign In / Sign Up";
+        try {
+          localStorage.removeItem("kes_currentUser");
+        } catch {}
       }
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem("kes_currentUser"));
+      if (cached && cached.name) applySessionUI(cached);
     } catch {}
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        applySessionUI(null);
+        return;
+      }
+
+      let role = "student";
+      let name = user.displayName || user.email.split("@")[0];
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.role) role = data.role;
+          if (data.name) name = data.name;
+        }
+      } catch (err) {
+        console.error("Failed to fetch user profile:", err);
+      }
+
+      applySessionUI({
+        uid: user.uid,
+        email: user.email,
+        name,
+        role
+      });
+    });
   </script>
 </body>
 </html>
