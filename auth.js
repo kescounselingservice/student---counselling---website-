@@ -1,4 +1,3 @@
-// auth.js — Complete Dual Authentication & Role Guard for KES MindSpace
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -6,23 +5,24 @@ import {
   sendPasswordResetEmail,
   signOut,
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
   doc,
   getDoc,
   setDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
   auth,
   db,
   AUTHORISED_COUNSELLORS,
-  resolveCounsellorAccount
+  resolveCounsellorAccount,
+  resolveCounsellorByEmail,
+  resolveVerifiedRole
 } from "./firebase-config.js";
 
-// DOM Elements
 const backdrop = document.getElementById("msAuthBackdrop");
 const closeBtn = document.getElementById("msCloseAuthBtn");
 const alertBox = document.getElementById("msAuthAlert");
@@ -38,7 +38,6 @@ const staffUsernameInput = document.getElementById("staffUsername");
 const staffPasscodeInput = document.getElementById("staffPasscode");
 const quickAccessBtns = document.querySelectorAll(".ms-quick-btn");
 
-// --- UI Helpers ---
 function showAlert(message, type = "error") {
   if (!alertBox) return;
   alertBox.textContent = message;
@@ -56,11 +55,13 @@ export function openAuthModal(defaultTab = "counsellor-login") {
   switchTab(defaultTab);
   clearAlert();
   backdrop.classList.add("is-open");
+  document.body.classList.add("ms-modal-open");
 }
 
 export function closeAuthModal() {
   if (!backdrop) return;
   backdrop.classList.remove("is-open");
+  document.body.classList.remove("ms-modal-open");
   clearAlert();
 }
 
@@ -76,7 +77,6 @@ function switchTab(tabName) {
   });
 }
 
-// --- Modal Event Wiring ---
 if (backdrop) {
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -94,7 +94,6 @@ if (backdrop) {
     }
   });
 
-  // Show/Hide password toggles
   document.querySelectorAll(".ms-toggle-pass").forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const target = document.getElementById(toggle.dataset.target);
@@ -105,28 +104,51 @@ if (backdrop) {
     });
   });
 
-  // Quick-access buttons ONLY fill username — never bypass password authentication
+  // Quick-access buttons fill the official counsellor ID only — never bypass authentication
   quickAccessBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const staffId = btn.dataset.staffId;
-      staffUsernameInput.value = staffId;
+      const selected = resolveCounsellorAccount(btn.dataset.staffId);
+      if (staffUsernameInput && selected) {
+        staffUsernameInput.value = selected.counsellorId;
+      }
       quickAccessBtns.forEach((b) => b.classList.remove("is-selected"));
       btn.classList.add("is-selected");
       clearAlert();
-      staffPasscodeInput.focus();
+      staffPasscodeInput?.focus();
     });
   });
 }
 
-// Bind any existing navbar/CTA buttons with [data-open-auth]
-document.querySelectorAll("[data-open-auth]").forEach((trigger) => {
-  trigger.addEventListener("click", (e) => {
-    e.preventDefault();
-    openAuthModal(trigger.dataset.openAuth || "student-login");
-  });
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-open-auth]");
+  if (!trigger) return;
+  e.preventDefault();
+  openAuthModal(trigger.dataset.openAuth || "student-login");
 });
 
-// --- 1. Student Login ---
+async function ensureStudentProfile(user, explicitName = "") {
+  const userRef = doc(db, "users", user.uid);
+  const snap = await getDoc(userRef);
+  const resolvedName = explicitName || user.displayName || (user.email ? user.email.split("@")[0] : "Student");
+
+  if (!snap.exists()) {
+    await setDoc(userRef, {
+      uid: user.uid,
+      name: resolvedName,
+      email: (user.email || "").toLowerCase(),
+      course: "FYJC Arts",
+      college: "KES Shroff College",
+      role: "student",
+      privacyConsent: true,
+      createdAt: serverTimestamp()
+    });
+    return { name: resolvedName, course: "FYJC Arts", college: "KES Shroff College" };
+  }
+
+  return snap.data();
+}
+
+// 1. Student Login
 studentLoginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -138,9 +160,8 @@ studentLoginForm?.addEventListener("submit", async (e) => {
     return showAlert("Please enter both your email and password.");
   }
 
-  // Prevent counsellor internal emails from logging in via student tab
-  if (email.endsWith("@kesmindspace.internal")) {
-    return showAlert("Staff accounts must sign in through the Counsellor Login tab.");
+  if (Boolean(resolveCounsellorByEmail(email))) {
+    return showAlert("Counsellor accounts must sign in through the Counsellor Login tab.");
   }
 
   const submitBtn = studentLoginForm.querySelector("button[type='submit']");
@@ -149,10 +170,10 @@ studentLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, email, password);
     await ensureStudentProfile(cred.user);
-    showAlert("Welcome back! Redirecting to your Student Dashboard...", "success");
+    showAlert("Signed in! Opening your Student Dashboard...", "success");
     setTimeout(() => {
       window.location.href = "dashboard.html?role=student";
-    }, 650);
+    }, 500);
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
@@ -160,7 +181,7 @@ studentLoginForm?.addEventListener("submit", async (e) => {
   }
 });
 
-// --- 2. Student Sign Up ---
+// 2. Student Sign Up
 studentSignupForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -170,11 +191,11 @@ studentSignupForm?.addEventListener("submit", async (e) => {
   const password = document.getElementById("stuSignupPass").value;
 
   if (!fullName || !email || password.length < 6) {
-    return showAlert("Please enter your full name, valid email, and a password of at least 6 characters.");
+    return showAlert("Please enter your full name, email, and a password of at least 6 characters.");
   }
 
-  if (email.endsWith("@kesmindspace.internal")) {
-    return showAlert("Reserved staff domain cannot be used for student registration.");
+  if (Boolean(resolveCounsellorByEmail(email))) {
+    return showAlert("Public counsellor sign-up is disabled. That ID is reserved for staff.");
   }
 
   const submitBtn = studentSignupForm.querySelector("button[type='submit']");
@@ -183,20 +204,11 @@ studentSignupForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: fullName });
-
-    // Role is strictly locked to 'student' — Firestore rules reject any client attempt to set 'counsellor'
-    await setDoc(doc(db, "users", cred.user.uid), {
-      uid: cred.user.uid,
-      name: fullName,
-      email: email,
-      role: "student",
-      createdAt: serverTimestamp()
-    });
-
-    showAlert("Account created! Opening your Student Dashboard...", "success");
+    await ensureStudentProfile(cred.user, fullName);
+    showAlert("Student account created! Opening your dashboard...", "success");
     setTimeout(() => {
       window.location.href = "dashboard.html?role=student";
-    }, 700);
+    }, 600);
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
@@ -204,35 +216,35 @@ studentSignupForm?.addEventListener("submit", async (e) => {
   }
 });
 
-// --- 3. Student Password Reset ---
+// 3. Student Password Reset
 forgotPassBtn?.addEventListener("click", async () => {
   clearAlert();
   const email = document.getElementById("stuLoginEmail").value.trim().toLowerCase();
   if (!email) {
-    return showAlert("Enter your registered student email address first, then click Forgot password.");
+    return showAlert("Enter your registered student email first, then click Forgot password.");
   }
-  if (email.endsWith("@kesmindspace.internal")) {
+  if (Boolean(resolveCounsellorByEmail(email))) {
     return showAlert("Staff passcodes are managed by the KES MindSpace administrator.");
   }
   try {
     await sendPasswordResetEmail(auth, email);
-    showAlert("Password reset link sent to your email inbox.", "success");
+    showAlert("Password reset link sent to your email address.", "success");
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   }
 });
 
-// --- 4. Restricted Counsellor Login (ONLY Vainavi Ma'am & Kinnari Ma'am) ---
+// 4. Restricted Counsellor Login (vainavi@kes.edu.in & kinnari@kes.edu.in only)
 counsellorLoginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
 
-  const rawUsername = staffUsernameInput.value;
-  const passcode = staffPasscodeInput.value;
+  const rawId = staffUsernameInput?.value || "";
+  const passcode = staffPasscodeInput?.value || "";
 
-  const matchedCounsellor = resolveCounsellorAccount(rawUsername);
+  const matchedCounsellor = resolveCounsellorAccount(rawId);
   if (!matchedCounsellor) {
-    return showAlert("Access Denied: Unauthorised Staff Username / ID.");
+    return showAlert("Access Denied: Invalid or unauthorised Counsellor ID.");
   }
 
   if (!passcode) {
@@ -245,47 +257,41 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, matchedCounsellor.authEmail, passcode);
 
-    // Server-verified Firestore role & allowlist check (never trust frontend state alone)
-    const staffRef = doc(db, "counsellors", cred.user.uid);
-    const staffSnap = await getDoc(staffRef);
-
-    if (!staffSnap.exists() || staffSnap.data().role !== "counsellor" || staffSnap.data().active !== true) {
+    // Confirm signed-in Firebase account matches the requested counsellor ID and Firestore allowlist
+    if ((cred.user.email || "").toLowerCase() !== matchedCounsellor.authEmail.toLowerCase()) {
       await signOut(auth);
-      return showAlert("Security Verification Failed: Counsellor profile not provisioned in Firestore.");
+      return showAlert("Account mismatch detected. Access denied.");
     }
 
-    showAlert(`Verified: Welcome, ${matchedCounsellor.displayName}. Loading Staff Workspace...`, "success");
+    const staffSnap = await getDoc(doc(db, "counsellors", cred.user.uid));
+    if (
+      !staffSnap.exists() ||
+      staffSnap.data().role !== "counsellor" ||
+      staffSnap.data().active !== true
+    ) {
+      await signOut(auth);
+      return showAlert("Counsellor account is not active in Firestore (/counsellors/{uid}).");
+    }
+
+    showAlert(`Welcome, ${matchedCounsellor.displayName}. Opening your Counsellor Workspace...`, "success");
     setTimeout(() => {
       window.location.href = `dashboard.html?role=counsellor&staff=${encodeURIComponent(matchedCounsellor.id)}`;
-    }, 650);
+    }, 550);
   } catch (err) {
-    showAlert("Invalid Staff Passcode or unprovisioned administrator account.");
+    showAlert("Invalid Counsellor ID or passcode.");
   } finally {
     submitBtn.disabled = false;
   }
 });
 
-// --- Route Protection & Global Auth State Listener ---
-async function ensureStudentProfile(user) {
-  const userRef = doc(db, "users", user.uid);
-  const snap = await getDoc(userRef);
-  if (!snap.exists()) {
-    await setDoc(userRef, {
-      uid: user.uid,
-      name: user.displayName || "KES Student",
-      email: user.email,
-      role: "student",
-      createdAt: serverTimestamp()
-    });
-  }
-}
-
 export async function logoutUser() {
+  try {
+    localStorage.removeItem("kes_currentUser");
+  } catch {}
   await signOut(auth);
   window.location.href = "index.html";
 }
 
-// Protect dashboard.html against unauthorised or cross-role access
 onAuthStateChanged(auth, async (user) => {
   const isDashboard = window.location.pathname.endsWith("dashboard.html");
 
@@ -293,41 +299,73 @@ onAuthStateChanged(auth, async (user) => {
     if (isDashboard) {
       window.location.replace("index.html");
     }
+    document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: null }));
     return;
   }
 
-  // Verify true server-side role from Firestore
+  const matchedByEmail = resolveCounsellorByEmail(user.email);
+  let firestoreRole = "student";
+  let firestoreName = user.displayName || (user.email ? user.email.split("@")[0] : "Student");
+  let profileData = {};
+
   const counsellorSnap = await getDoc(doc(db, "counsellors", user.uid));
   const isVerifiedCounsellor =
+    Boolean(matchedByEmail) &&
     counsellorSnap.exists() &&
     counsellorSnap.data().role === "counsellor" &&
-    counsellorSnap.data().active === true &&
-    Object.values(AUTHORISED_COUNSELLORS).some((c) => c.authEmail === user.email);
+    counsellorSnap.data().active === true;
 
-  const currentRole = isVerifiedCounsellor ? "counsellor" : "student";
+  if (isVerifiedCounsellor) {
+    firestoreRole = "counsellor";
+    firestoreName = matchedByEmail.displayName;
+    profileData = counsellorSnap.data();
+  } else {
+    profileData = await ensureStudentProfile(user);
+    firestoreRole = "student";
+    firestoreName = profileData.name || firestoreName;
+  }
 
-  // Expose verified session globally so existing bookings, calendars, and polls keep working
-  window.KES_MINDSPACE_USER = {
-    uid: user.uid,
+  const verified = resolveVerifiedRole({
     email: user.email,
-    role: currentRole,
-    displayName: isVerifiedCounsellor
-      ? counsellorSnap.data().displayName
-      : (user.displayName || "KES Student"),
-    counsellorId: isVerifiedCounsellor ? counsellorSnap.data().staffId : null
-  };
-
-  document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: window.KES_MINDSPACE_USER }));
+    firestoreRole,
+    firestoreName
+  });
 
   if (isDashboard) {
     const params = new URLSearchParams(window.location.search);
     const requestedRole = params.get("role");
 
-    // Block students from accessing counsellor dashboard views
-    if (currentRole === "student" && requestedRole === "counsellor") {
+    // Never allow students to view counsellor dashboard routes
+    if (verified.role === "student" && requestedRole === "counsellor") {
       window.location.replace("dashboard.html?role=student");
+      return;
+    }
+
+    // Keep each counsellor locked to their own counsellor workspace parameter
+    if (verified.role === "counsellor" && requestedRole === "counsellor") {
+      const requestedStaff = (params.get("staff") || "").toUpperCase();
+      if (requestedStaff && requestedStaff !== verified.counsellorId) {
+        window.location.replace(
+          `dashboard.html?role=counsellor&staff=${encodeURIComponent(verified.counsellorId)}`
+        );
+        return;
+      }
     }
   }
+
+  const sessionPayload = {
+    uid: user.uid,
+    email: user.email,
+    role: verified.role,
+    displayName: verified.name,
+    counsellorId: verified.counsellorId || null,
+    counsellorEmail: verified.counsellorEmail || null,
+    course: profileData.course || "FYJC Arts",
+    college: profileData.college || "KES Shroff College"
+  };
+
+  window.KES_MINDSPACE_USER = sessionPayload;
+  document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: sessionPayload }));
 });
 
 function mapFirebaseError(code) {
@@ -335,21 +373,20 @@ function mapFirebaseError(code) {
     case "auth/invalid-credential":
     case "auth/wrong-password":
     case "auth/user-not-found":
-      return "Incorrect email or password. Please check your credentials and try again.";
+      return "Incorrect email or password. Please check your details and try again.";
     case "auth/email-already-in-use":
-      return "An account with this email already exists. Please use Student Login.";
+      return "This email is already registered. Please sign in under Student Login.";
     case "auth/weak-password":
-      return "Password must be at least 6 characters long.";
+      return "Password must be at least 6 characters.";
     case "auth/invalid-email":
       return "Please enter a valid email address.";
     case "auth/too-many-requests":
-      return "Too many failed attempts. Please wait a moment and try again.";
+      return "Too many attempts. Please wait a short while and try again.";
     default:
-      return "Authentication failed. Please verify your details and try again.";
+      return "Authentication failed. Please try again.";
   }
 }
 
-// Attach global logout handler to any #logoutBtn in dashboard.html or index.html
 document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
   e.preventDefault();
   logoutUser();
