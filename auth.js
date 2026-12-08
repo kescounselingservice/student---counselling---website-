@@ -65,14 +65,6 @@ export function closeAuthModal() {
   clearAlert();
 }
 
-window.openAuthModal = openAuthModal;
-window.closeAuthModal = closeAuthModal;
-
-function isBookingPage() {
-  return window.location.pathname.toLowerCase().endsWith("/book.html") ||
-    window.location.pathname.toLowerCase() === "book.html";
-}
-
 function switchTab(tabName) {
   clearAlert();
   tabButtons.forEach((btn) => {
@@ -178,16 +170,10 @@ studentLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, email, password);
     await ensureStudentProfile(cred.user);
-    showAlert("Signed in! You can now continue.", "success");
-    if (isBookingPage()) {
-      setTimeout(() => {
-        closeAuthModal();
-      }, 350);
-    } else {
-      setTimeout(() => {
-        window.location.href = "dashboard.html?role=student";
-      }, 500);
-    }
+    showAlert("Signed in! Opening your Student Dashboard...", "success");
+    setTimeout(() => {
+      window.location.href = "dashboard.html?role=student";
+    }, 500);
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
@@ -219,16 +205,10 @@ studentSignupForm?.addEventListener("submit", async (e) => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: fullName });
     await ensureStudentProfile(cred.user, fullName);
-    showAlert("Student account created! You can now book a session.", "success");
-    if (isBookingPage()) {
-      setTimeout(() => {
-        closeAuthModal();
-      }, 400);
-    } else {
-      setTimeout(() => {
-        window.location.href = "dashboard.html?role=student";
-      }, 600);
-    }
+    showAlert("Student account created! Opening your dashboard...", "success");
+    setTimeout(() => {
+      window.location.href = "dashboard.html?role=student";
+    }, 600);
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
@@ -277,6 +257,7 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, matchedCounsellor.authEmail, passcode);
 
+    // Confirm signed-in Firebase account matches the requested counsellor ID and Firestore allowlist
     if ((cred.user.email || "").toLowerCase() !== matchedCounsellor.authEmail.toLowerCase()) {
       await signOut(auth);
       return showAlert("Account mismatch detected. Access denied.");
@@ -315,7 +296,9 @@ onAuthStateChanged(auth, async (user) => {
   const isDashboard = window.location.pathname.endsWith("dashboard.html");
 
   if (!user) {
-    window.KES_MINDSPACE_USER = null;
+    if (isDashboard) {
+      window.location.replace("index.html");
+    }
     document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: null }));
     return;
   }
@@ -352,11 +335,13 @@ onAuthStateChanged(auth, async (user) => {
     const params = new URLSearchParams(window.location.search);
     const requestedRole = params.get("role");
 
+    // Never allow students to view counsellor dashboard routes
     if (verified.role === "student" && requestedRole === "counsellor") {
       window.location.replace("dashboard.html?role=student");
       return;
     }
 
+    // Keep each counsellor locked to their own counsellor workspace parameter
     if (verified.role === "counsellor" && requestedRole === "counsellor") {
       const requestedStaff = (params.get("staff") || "").toUpperCase();
       if (requestedStaff && requestedStaff !== verified.counsellorId) {
