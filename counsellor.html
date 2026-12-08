@@ -651,7 +651,7 @@
             <div class="card" style="margin-bottom:16px;">
               <h3>Create New Student Poll (IST)</h3>
               <p class="cal-helper" style="margin-bottom:10px;">
-                Set opening and closing dates/times in India Standard Time (IST). Polls open and close automatically even when no counsellor is logged in.
+                Set opening and closing dates/times in India Standard Time (IST). Polls sync directly to the Student Dashboard.
               </p>
               <div class="field"><label>Poll Question *</label><input id="pPollQ" placeholder="e.g., Which stress-relief workshop should we host next?" /></div>
               <div class="form-grid">
@@ -793,6 +793,104 @@
 
   <div class="toast" id="toastBox"></div>
 
+  <script type="module">
+    import {
+      collection,
+      getDocs,
+      setDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import { db } from "./firebase-config.js";
+
+    window.__syncPollToFirestore = async function (pollObj) {
+      try {
+        const votesMap = {};
+        (pollObj.options || []).forEach((o, i) => {
+          votesMap[i] = Number(o.votes) || 0;
+        });
+        await setDoc(
+          doc(db, "polls", pollObj.id),
+          {
+            question: pollObj.question,
+            options: (pollObj.options || []).map((o) => o.text),
+            votes: votesMap,
+            voters: pollObj.voters || {},
+            status: pollObj.isDeleted
+              ? "deleted"
+              : pollObj.manualOverride === "Closed"
+              ? "closed"
+              : "active",
+            openAtMs: pollObj.openAtMs || null,
+            closeAtMs: pollObj.closeAtMs || null,
+            manualOverride: pollObj.manualOverride || null,
+            allowResults: pollObj.allowResults !== false,
+            singleVote: pollObj.singleVote !== false,
+            isDeleted: Boolean(pollObj.isDeleted),
+            createdBy: pollObj.author || "Counsellor",
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn("Firestore poll sync notice:", err.message);
+      }
+    };
+
+    window.__pullFirestorePollsIntoLocal = async function () {
+      try {
+        const snap = await getDocs(collection(db, "polls"));
+        if (snap.empty) return;
+        const localPolls = JSON.parse(localStorage.getItem("kes_polls") || "[]");
+        const mapById = new Map(localPolls.map((p) => [p.id, p]));
+
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const existing = mapById.get(docSnap.id) || {};
+          const rawOpts = Array.isArray(d.options) ? d.options : [];
+          const mergedOpts = rawOpts.map((opt, idx) => {
+            const label = typeof opt === "string" ? opt : opt?.text || "";
+            const fsVotes =
+              d.votes && typeof d.votes[idx] === "number"
+                ? d.votes[idx]
+                : typeof opt === "object"
+                ? Number(opt.votes) || 0
+                : 0;
+            return { text: label, votes: fsVotes };
+          });
+
+          mapById.set(docSnap.id, {
+            ...existing,
+            id: docSnap.id,
+            author: d.createdBy || existing.author || "Counsellor",
+            question: d.question || existing.question || "",
+            options: mergedOpts.length ? mergedOpts : existing.options || [],
+            voters: d.voters || existing.voters || {},
+            allowResults: d.allowResults !== undefined ? Boolean(d.allowResults) : existing.allowResults !== false,
+            singleVote: d.singleVote !== undefined ? Boolean(d.singleVote) : existing.singleVote !== false,
+            isDeleted: Boolean(d.isDeleted),
+            manualOverride:
+              d.status === "closed"
+                ? "Closed"
+                : d.manualOverride !== undefined
+                ? d.manualOverride
+                : existing.manualOverride || null,
+            openAtMs: d.openAtMs || existing.openAtMs || Date.now() - 3600000,
+            closeAtMs: d.closeAtMs || existing.closeAtMs || Date.now() + 7 * 86400000
+          });
+        });
+
+        const mergedList = Array.from(mapById.values());
+        localStorage.setItem("kes_polls", JSON.stringify(mergedList));
+        window.dispatchEvent(new CustomEvent("kes_polls_updated", { detail: mergedList }));
+      } catch (err) {
+        console.warn("Pull Firestore polls notice:", err.message);
+      }
+    };
+
+    window.__pullFirestorePollsIntoLocal();
+  </script>
+
   <script>
     const SLOTS = [
       "10:00 AM – 11:00 AM",
@@ -925,6 +1023,9 @@
     function persistPollsState(polls) {
       const normalized = polls.map(normalizePoll);
       setStore("polls", normalized);
+      if (typeof window.__syncPollToFirestore === "function") {
+        normalized.forEach((p) => window.__syncPollToFirestore(p));
+      }
       window.dispatchEvent(new CustomEvent("kes_polls_updated", { detail: normalized }));
     }
 
@@ -998,7 +1099,6 @@
 
       const recordsByKey = new Map();
 
-      // 1. Students with explicit profile matching this counsellor
       Object.values(profilesMap).forEach(prof => {
         if (!prof || !prof.email) return;
         const key = normalizeEmailKey(prof.email);
@@ -1020,7 +1120,6 @@
         }
       });
 
-      // 2. Merge students from this counsellor's appointments
       appts.forEach(a => {
         const key = normalizeEmailKey(a.studentEmail) || ("appt_" + (a.studentName || "student").toLowerCase().replace(/\s+/g, "_"));
         const prof = normalizeEmailKey(a.studentEmail) ? profilesMap[normalizeEmailKey(a.studentEmail)] : null;
@@ -1043,7 +1142,6 @@
         recordsByKey.get(key).sessions.push(a);
       });
 
-      // 3. Attach poll votes on this counsellor's polls for matching students
       polls.forEach(p => {
         (p.voteLog || []).forEach(v => {
           const vKey = normalizeEmailKey(v.voterEmail || v.voterId);
@@ -1247,7 +1345,13 @@
       document.getElementById("pTab-" + t).style.display = "block";
       if (btn) btn.classList.add("active");
       if (t === "students") renderPStudents();
-      if (t === "polls") renderPPolls();
+      if (t === "polls") {
+        if (typeof window.__pullFirestorePollsIntoLocal === "function") {
+          window.__pullFirestorePollsIntoLocal().then(() => renderPPolls());
+        } else {
+          renderPPolls();
+        }
+      }
     }
 
     function renderPAppts() {
@@ -1515,7 +1619,7 @@
       persistPollsState(polls);
       ["pPollQ", "pPollO1", "pPollO2", "pPollO3", "pPollO4"].forEach(id => document.getElementById(id).value = "");
       initDefaultPollScheduleInputs();
-      showToast("Poll created and scheduled in IST!");
+      showToast("Poll created and synced to Student Dashboard!");
       renderPPolls();
     }
 
