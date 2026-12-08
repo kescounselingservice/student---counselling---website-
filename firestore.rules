@@ -1,3 +1,4 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -13,7 +14,10 @@ service cloud.firestore {
           get(/databases/$(database)/documents/counsellors/$(request.auth.uid)).data.role == 'counsellor' &&
           get(/databases/$(database)/documents/counsellors/$(request.auth.uid)).data.active == true
         ) ||
-        request.auth.token.email in ['vainavi@kes.edu.in', 'kinnari@kes.edu.in']
+        request.auth.token.email in [
+          'vainavi@kes.edu.in',
+          'kinnari@kes.edu.in'
+        ]
       );
     }
 
@@ -28,52 +32,111 @@ service cloud.firestore {
     }
 
     function isValidStudentVoteUpdate() {
-      let existingVoters = resource.data.voters is map ? resource.data.voters : {};
-      let nextVoters = request.resource.data.voters is map ? request.resource.data.voters : {};
-      let singleVoteRequired = resource.data.singleVote == null || resource.data.singleVote == true;
+      let oldVoters = resource.data.voters;
+      let newVoters = request.resource.data.voters;
+      let oldVotes = resource.data.votes;
+      let newVotes = request.resource.data.votes;
+
+      let selectedOption = newVoters[request.auth.uid];
+      let optionKey = string(selectedOption);
 
       return isSignedIn()
         && !isPollClosedForVoting()
-        && (!singleVoteRequired || !(request.auth.uid in existingVoters))
-        && nextVoters[request.auth.uid] != null
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'voters', 'options', 'updatedAt']);
+
+        // Require valid existing poll structure
+        && resource.data.options is list
+        && oldVoters is map
+        && newVoters is map
+        && oldVotes is map
+        && newVotes is map
+
+        // Only allow single voting
+        && (resource.data.singleVote == null ||
+            resource.data.singleVote == true)
+        && !(request.auth.uid in oldVoters)
+
+        // Validate selected option
+        && selectedOption is int
+        && selectedOption >= 0
+        && selectedOption < resource.data.options.size()
+
+        // Only the student's own voter entry can change
+        && newVoters.diff(oldVoters).affectedKeys().hasOnly([
+          request.auth.uid
+        ])
+        && newVoters.diff(oldVoters).affectedKeys().hasAll([
+          request.auth.uid
+        ])
+
+        // Only the selected option's vote count can increase
+        && optionKey in oldVotes
+        && oldVotes[optionKey] is number
+        && newVotes.diff(oldVotes).affectedKeys().hasOnly([
+          optionKey
+        ])
+        && newVotes.diff(oldVotes).affectedKeys().hasAll([
+          optionKey
+        ])
+        && newVotes[optionKey] == oldVotes[optionKey] + 1
+
+        // Poll questions and options cannot be changed by students
+        && request.resource.data.options == resource.data.options
+        && request.resource.data.question == resource.data.question
+
+        // Restrict top-level changes
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['votes', 'voters', 'updatedAt'])
+
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasAll(['votes', 'voters']);
     }
 
-    // Counsellor profiles & role verification
+    // Counsellor profiles
     match /counsellors/{counsellorId} {
       allow read: if isSignedIn();
       allow create, update, delete: if isCounsellor();
     }
 
-    // Student & user profiles
+    // Student profiles
     match /users/{userId} {
-      allow read: if isSignedIn() && (request.auth.uid == userId || isCounsellor());
-      allow create, update: if isSignedIn() && request.auth.uid == userId;
+      allow read: if isSignedIn() &&
+        (request.auth.uid == userId || isCounsellor());
+
+      allow create, update: if isSignedIn() &&
+        request.auth.uid == userId;
+
       allow delete: if isCounsellor();
     }
 
-    // Counselling session bookings
+    // Counselling bookings
     match /bookings/{bookingId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn();
+
       allow update: if isSignedIn() && (
         isCounsellor() ||
         resource.data.studentUid == request.auth.uid
       );
+
       allow delete: if isCounsellor();
     }
 
-    // Counsellor schedules (if used)
+    // Counsellor schedules
     match /counsellor_schedules/{scheduleId} {
       allow read: if isSignedIn();
       allow write: if isCounsellor();
     }
 
-    // Wellness polls & student voting
+    // Wellness polls and student voting
     match /polls/{pollId} {
       allow read: if isSignedIn();
+
       allow create, delete: if isCounsellor();
-      allow update: if isCounsellor() || isValidStudentVoteUpdate();
+
+      allow update: if isCounsellor() ||
+        isValidStudentVoteUpdate();
     }
   }
 }
