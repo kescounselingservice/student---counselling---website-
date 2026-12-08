@@ -120,6 +120,24 @@
     .dash-banner h1 { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 800; margin-top: 8px; }
     .dash-banner p { color: var(--text-muted); font-size: 0.92rem; margin-top: 4px; }
 
+    .auth-gate-notice {
+      display: none;
+      background: #fff7ed;
+      border: 1.5px solid #fed7aa;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .auth-gate-notice.show { display: flex; }
+    .auth-gate-title { font-size: 0.98rem; font-weight: 800; color: #9a3412; }
+    .auth-gate-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+    .auth-gate-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px; margin-bottom: 22px;
@@ -167,10 +185,7 @@
     }
     .session-meta { font-size: 0.84rem; color: var(--text-muted); }
 
-    /* Student Home Polls Section */
-    .polls-home-section {
-      margin-bottom: 22px;
-    }
+    .polls-home-section { margin-bottom: 22px; }
     .polls-home-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 14px;
@@ -194,21 +209,11 @@
       padding: 10px 12px; border: 1.5px solid var(--border-soft); border-radius: 14px;
       margin-bottom: 8px; background: #ffffff;
     }
-    .poll-option.is-voted-choice {
-      border-color: var(--primary); background: #f6f0ff;
-    }
-    .poll-option-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .poll-option-label {
-      font-size: 0.86rem; font-weight: 700; color: var(--text-main);
-    }
-    .poll-progress-track {
-      width: 100%; height: 7px; border-radius: 999px; background: #ebe4f7; overflow: hidden;
-    }
-    .poll-progress-fill {
-      height: 100%; border-radius: 999px; background: var(--grad-primary); transition: width 0.25s ease;
-    }
+    .poll-option.is-voted-choice { border-color: var(--primary); background: #f6f0ff; }
+    .poll-option-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .poll-option-label { font-size: 0.86rem; font-weight: 700; color: var(--text-main); }
+    .poll-progress-track { width: 100%; height: 7px; border-radius: 999px; background: #ebe4f7; overflow: hidden; }
+    .poll-progress-fill { height: 100%; border-radius: 999px; background: var(--grad-primary); transition: width 0.25s ease; }
 
     .status-msg {
       margin-top: 10px; padding: 10px 14px; border-radius: 12px;
@@ -257,9 +262,11 @@
         <a href="dashboard.html" class="active" onclick="closeMobileMenu()">Dashboard</a>
       </nav>
 
-      <div class="nav-actions">
-        <span id="dashUserChip" class="badge badge-purple">Checking session...</span>
-        <button type="button" id="logoutBtn" class="btn btn-soft btn-sm">Log Out</button>
+      <div class="nav-actions" id="dashHeaderActions">
+        <span id="dashUserChip" class="badge badge-purple">Guest</span>
+        <button type="button" id="dashSignupBtn" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
+        <button type="button" id="dashLoginBtn" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
+        <button type="button" id="logoutBtn" class="btn btn-soft btn-sm" style="display:none;">Log Out</button>
         <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -281,6 +288,18 @@
         </div>
       </div>
     </section>
+
+    <!-- Sign-Up / Login Notice When Not Signed In -->
+    <div class="auth-gate-notice show" id="dashAuthNotice" role="alert">
+      <div>
+        <div class="auth-gate-title">Please sign up to book a session.</div>
+        <div class="auth-gate-sub">Create a student account or log in to book counselling slots and access your full dashboard.</div>
+      </div>
+      <div class="auth-gate-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
+        <button type="button" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
+      </div>
+    </div>
 
     <!-- Weekly Session Statistics -->
     <section class="stats-grid" aria-label="Weekly Session Statistics">
@@ -310,11 +329,11 @@
           <h2 style="margin-top:8px; margin-bottom:2px;">Counsellor Wellness Polls</h2>
           <p class="card-sub" style="margin-bottom:0;">Share your feedback on active polls created by KES MindSpace counsellors.</p>
         </div>
-        <span class="badge badge-purple" id="pollsSummaryBadge">Loading polls...</span>
+        <span class="badge badge-purple" id="pollsSummaryBadge">Sign in to vote</span>
       </div>
 
       <div id="pollsList" class="polls-grid">
-        <p class="session-meta">Loading polls...</p>
+        <p class="session-meta">Please sign up to book a session and participate in student polls.</p>
       </div>
       <div id="pollVoteFeedback" class="status-msg"></div>
 
@@ -420,7 +439,7 @@
         <p class="card-sub">View scheduled sessions, mark completed sessions (counsellors), or request a reschedule.</p>
 
         <div id="sessionsList">
-          <p class="session-meta">Loading sessions...</p>
+          <p class="session-meta">Please sign up to book a session and view your scheduled sessions.</p>
         </div>
 
         <form id="rescheduleForm" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft);">
@@ -449,8 +468,8 @@
         <p class="card-sub">Your verified KES MindSpace account details for session bookings and poll participation.</p>
 
         <div id="studentProfileBox" style="padding:14px 16px; border-radius:14px; background:#faf8fe; border:1px solid var(--border-soft);">
-          <div style="margin-bottom:6px;"><strong>Name:</strong> <span id="profileNameText">Loading...</span></div>
-          <div><strong>Email:</strong> <span id="profileEmailText"></span></div>
+          <div style="margin-bottom:6px;"><strong>Name:</strong> <span id="profileNameText">Not signed in</span></div>
+          <div><strong>Email:</strong> <span id="profileEmailText">—</span></div>
         </div>
       </div>
     </section>
@@ -459,6 +478,70 @@
   <footer>
     KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
   </footer>
+
+  <!-- Existing KES MindSpace Auth Modal -->
+  <div class="ms-auth-backdrop" id="msAuthBackdrop" role="dialog" aria-modal="true" aria-labelledby="msAuthTitle">
+    <div class="ms-auth-modal">
+      <div class="ms-auth-head">
+        <div>
+          <span class="badge badge-purple">KES MindSpace Account</span>
+          <h3 id="msAuthTitle" style="margin-top:6px;">Sign In or Create Account</h3>
+        </div>
+        <button type="button" class="ms-close-btn" id="msCloseAuthBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="ms-auth-tabs" role="tablist">
+        <button type="button" class="ms-tab-btn is-active" data-tab="student-login" role="tab">Student Log In</button>
+        <button type="button" class="ms-tab-btn" data-tab="student-signup" role="tab">Student Sign Up</button>
+        <button type="button" class="ms-tab-btn" data-tab="counsellor-login" role="tab">Counsellor Log In</button>
+      </div>
+
+      <div class="ms-alert" id="msAuthAlert"></div>
+
+      <form class="ms-auth-panel is-active" data-panel="student-login" id="msStudentLoginForm">
+        <div class="field">
+          <label for="stuLoginEmail">Student Email</label>
+          <input type="email" id="stuLoginEmail" placeholder="student@kes.edu.in" required />
+        </div>
+        <div class="field">
+          <label for="stuLoginPass">Password</label>
+          <input type="password" id="stuLoginPass" placeholder="Enter password" required />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="submit" class="btn btn-primary">Log In</button>
+          <button type="button" class="btn btn-soft btn-sm" id="msForgotPassBtn">Forgot password</button>
+        </div>
+      </form>
+
+      <form class="ms-auth-panel" data-panel="student-signup" id="msStudentSignupForm">
+        <div class="field">
+          <label for="stuSignupName">Full Name</label>
+          <input type="text" id="stuSignupName" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="stuSignupEmail">Student Email</label>
+          <input type="email" id="stuSignupEmail" placeholder="student@kes.edu.in" required />
+        </div>
+        <div class="field">
+          <label for="stuSignupPass">Password (min 6 characters)</label>
+          <input type="password" id="stuSignupPass" minlength="6" placeholder="Create password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Student Account</button>
+      </form>
+
+      <form class="ms-auth-panel" data-panel="counsellor-login" id="msCounsellorLoginForm">
+        <div class="field">
+          <label for="staffUsername">Counsellor ID / Email</label>
+          <input type="text" id="staffUsername" placeholder="vainavi@kes.edu.in or kinnari@kes.edu.in" required />
+        </div>
+        <div class="field">
+          <label for="staffPasscode">Staff Passcode</label>
+          <input type="password" id="staffPasscode" placeholder="Enter staff passcode" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Counsellor Sign In</button>
+      </form>
+    </div>
+  </div>
 
   <script>
     window.toggleMobileMenu = function () {
@@ -501,6 +584,15 @@
       if (!el) return;
       el.textContent = text;
       el.className = `status-msg ${isOk ? "ok" : "err"}`;
+    }
+
+    function promptSignUpToBook(statusEl) {
+      const msg = "Please sign up to book a session.";
+      if (statusEl) showMsg(statusEl, msg, false);
+      document.getElementById("dashAuthNotice")?.classList.add("show");
+      if (typeof window.openAuthModal === "function") {
+        window.openAuthModal("student-signup");
+      }
     }
 
     function isSunday(dateStr) {
@@ -577,7 +669,6 @@
 
       loadedBookings = bookings;
 
-      // Update weekly statistics
       const upcoming = bookings.filter((b) => b.status !== "completed" && b.status !== "cancelled");
       const completed = bookings.filter((b) => b.status === "completed");
 
@@ -585,7 +676,6 @@
       document.getElementById("statUpcomingCount").textContent = String(upcoming.length);
       document.getElementById("statCompletedCount").textContent = String(completed.length);
 
-      // Render sessions list & reschedule selector
       const listEl = document.getElementById("sessionsList");
       const selectEl = document.getElementById("rescheduleSessionId");
       listEl.innerHTML = "";
@@ -644,13 +734,19 @@
       const voteFeedbackEl = document.getElementById("pollVoteFeedback");
       pollsContainer.innerHTML = "";
 
+      if (!userSession || !userSession.uid) {
+        if (summaryBadge) summaryBadge.textContent = "Sign in to vote";
+        if (activeStatEl) activeStatEl.textContent = "0";
+        pollsContainer.innerHTML = '<p class="session-meta">Please sign up to book a session and participate in student polls.</p>';
+        return;
+      }
+
       try {
         const snap = await getDocs(collection(db, "polls"));
         const allPolls = snap.docs
           .map((d) => ({ id: d.id, ...d.data() }))
           .filter((p) => !p.isDeleted && !isPollScheduledFuture(p));
 
-        // Sort active polls first, then closed polls
         allPolls.sort((a, b) => Number(isPollClosed(a)) - Number(isPollClosed(b)));
 
         const activeCount = allPolls.filter((p) => !isPollClosed(p)).length;
@@ -676,7 +772,6 @@
           const canVote = !closed && (!singleVote || !hasVoted);
           const canSeeResults = allowResults && (hasVoted || closed || userSession.role === "counsellor");
 
-          // Normalize options (supports string[] from dashboard.html or {text, votes}[] from counsellor.html)
           const rawOptions = Array.isArray(poll.options) ? poll.options : [];
           const normalizedOptions = rawOptions.map((opt, idx) => {
             if (typeof opt === "string") {
@@ -755,7 +850,6 @@
                     voters: nextVotersMap
                   };
 
-                  // Keep array-object format in sync if poll was created with object options
                   if (rawOptions.length && typeof rawOptions[0] === "object") {
                     updatePayload.options = normalizedOptions.map((o, i) => ({
                       text: o.label,
@@ -804,7 +898,6 @@
           }
           card.appendChild(footerNote);
 
-          // Counsellor quick toggle to close/reopen polls directly from Dashboard if needed
           if (userSession.role === "counsellor") {
             const adminRow = document.createElement("div");
             adminRow.style.display = "flex";
@@ -835,10 +928,37 @@
       }
     }
 
+    renderSlotMatrix([]);
+
     document.addEventListener("mindspace:auth-ready", async (e) => {
       const session = e.detail;
-      if (!session) return;
+      const noticeEl = document.getElementById("dashAuthNotice");
+      const signupBtn = document.getElementById("dashSignupBtn");
+      const loginBtn = document.getElementById("dashLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (!session) {
+        activeSession = null;
+        noticeEl?.classList.add("show");
+        document.getElementById("dashUserChip").textContent = "Guest";
+        document.getElementById("dashRoleBadge").textContent = "Sign Up Required to Book";
+        document.getElementById("dashWelcomeTitle").textContent = "Welcome to KES MindSpace";
+        document.getElementById("profileNameText").textContent = "Not signed in";
+        document.getElementById("profileEmailText").textContent = "—";
+        if (signupBtn) signupBtn.style.display = "inline-flex";
+        if (loginBtn) loginBtn.style.display = "inline-flex";
+        if (logoutBtn) logoutBtn.style.display = "none";
+        document.getElementById("createPollForm").style.display = "none";
+        document.getElementById("counsellorSwitcherWrap").style.display = "none";
+        await loadPolls(null);
+        return;
+      }
+
       activeSession = session;
+      noticeEl?.classList.remove("show");
+      if (signupBtn) signupBtn.style.display = "none";
+      if (loginBtn) loginBtn.style.display = "none";
+      if (logoutBtn) logoutBtn.style.display = "inline-flex";
 
       const isCounsellor = session.role === "counsellor";
       document.getElementById("dashUserChip").textContent = session.displayName;
@@ -849,7 +969,6 @@
       document.getElementById("profileNameText").textContent = session.displayName;
       document.getElementById("profileEmailText").textContent = session.email || "";
 
-      // Counsellor-only controls (polls creation & separate calendar view)
       document.getElementById("createPollForm").style.display = isCounsellor ? "block" : "none";
       document.getElementById("counsellorSwitcherWrap").style.display = isCounsellor ? "flex" : "none";
 
@@ -861,7 +980,6 @@
       await loadDashboardData(session);
     });
 
-    // Counsellor calendar switcher (keeps Kinnari Ma'am and Vainavi Ma'am schedules separate)
     document.querySelectorAll("[data-view-counsellor]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         if (!activeSession || activeSession.role !== "counsellor") return;
@@ -879,11 +997,12 @@
       if (activeSession) await loadDashboardData(activeSession);
     });
 
-    // Booking submission
     document.getElementById("bookingForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("bookingStatus");
-      if (!activeSession) return showMsg(statusEl, "Please sign in first.");
+      if (!activeSession) {
+        return promptSignUpToBook(statusEl);
+      }
 
       const counsellorId = document.getElementById("bookCounsellorSelect").value;
       const sessionType = document.getElementById("bookSessionType").value;
@@ -917,10 +1036,12 @@
       }
     });
 
-    // Reschedule request submission
     document.getElementById("rescheduleForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("rescheduleStatus");
+      if (!activeSession) {
+        return promptSignUpToBook(statusEl);
+      }
       const sessionId = document.getElementById("rescheduleSessionId").value;
       const newSlot = document.getElementById("rescheduleNewSlot").value.trim();
       if (!sessionId || !newSlot) {
@@ -939,7 +1060,6 @@
       }
     });
 
-    // Counsellor-only poll creation
     document.getElementById("createPollForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("pollStatus");
