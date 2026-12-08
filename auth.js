@@ -104,7 +104,6 @@ if (backdrop) {
     });
   });
 
-  // Quick-access buttons fill the official counsellor ID only — never bypass authentication
   quickAccessBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const selected = resolveCounsellorAccount(btn.dataset.staffId);
@@ -148,7 +147,6 @@ async function ensureStudentProfile(user, explicitName = "") {
   return snap.data();
 }
 
-// 1. Student Login
 studentLoginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -175,13 +173,12 @@ studentLoginForm?.addEventListener("submit", async (e) => {
       window.location.href = "dashboard.html?role=student";
     }, 500);
   } catch (err) {
-    showAlert(mapFirebaseError(err.code));
+    showAlert(`Login Failed (${err.code}): ${err.message}`);
   } finally {
     submitBtn.disabled = false;
   }
 });
 
-// 2. Student Sign Up
 studentSignupForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -210,13 +207,12 @@ studentSignupForm?.addEventListener("submit", async (e) => {
       window.location.href = "dashboard.html?role=student";
     }, 600);
   } catch (err) {
-    showAlert(mapFirebaseError(err.code));
+    showAlert(`Signup Failed (${err.code}): ${err.message}`);
   } finally {
     submitBtn.disabled = false;
   }
 });
 
-// 3. Student Password Reset
 forgotPassBtn?.addEventListener("click", async () => {
   clearAlert();
   const email = document.getElementById("stuLoginEmail").value.trim().toLowerCase();
@@ -230,11 +226,10 @@ forgotPassBtn?.addEventListener("click", async () => {
     await sendPasswordResetEmail(auth, email);
     showAlert("Password reset link sent to your email address.", "success");
   } catch (err) {
-    showAlert(mapFirebaseError(err.code));
+    showAlert(`Reset Failed (${err.code}): ${err.message}`);
   }
 });
 
-// 4. Restricted Counsellor Login (vainavi@kes.edu.in & kinnari@kes.edu.in only)
 counsellorLoginForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   clearAlert();
@@ -257,7 +252,6 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, matchedCounsellor.authEmail, passcode);
 
-    // Confirm signed-in Firebase account matches the requested counsellor ID and Firestore allowlist
     if ((cred.user.email || "").toLowerCase() !== matchedCounsellor.authEmail.toLowerCase()) {
       await signOut(auth);
       return showAlert("Account mismatch detected. Access denied.");
@@ -278,7 +272,7 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
       window.location.href = `dashboard.html?role=counsellor&staff=${encodeURIComponent(matchedCounsellor.id)}`;
     }, 550);
   } catch (err) {
-    showAlert("Invalid Counsellor ID or passcode.");
+    showAlert(`Counsellor Login Failed (${err.code}): ${err.message}`);
   } finally {
     submitBtn.disabled = false;
   }
@@ -335,13 +329,11 @@ onAuthStateChanged(auth, async (user) => {
     const params = new URLSearchParams(window.location.search);
     const requestedRole = params.get("role");
 
-    // Never allow students to view counsellor dashboard routes
     if (verified.role === "student" && requestedRole === "counsellor") {
       window.location.replace("dashboard.html?role=student");
       return;
     }
 
-    // Keep each counsellor locked to their own counsellor workspace parameter
     if (verified.role === "counsellor" && requestedRole === "counsellor") {
       const requestedStaff = (params.get("staff") || "").toUpperCase();
       if (requestedStaff && requestedStaff !== verified.counsellorId) {
@@ -367,25 +359,6 @@ onAuthStateChanged(auth, async (user) => {
   window.KES_MINDSPACE_USER = sessionPayload;
   document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: sessionPayload }));
 });
-
-function mapFirebaseError(code) {
-  switch (code) {
-    case "auth/invalid-credential":
-    case "auth/wrong-password":
-    case "auth/user-not-found":
-      return "Incorrect email or password. Please check your details and try again.";
-    case "auth/email-already-in-use":
-      return "This email is already registered. Please sign in under Student Login.";
-    case "auth/weak-password":
-      return "Password must be at least 6 characters.";
-    case "auth/invalid-email":
-      return "Please enter a valid email address.";
-    case "auth/too-many-requests":
-      return "Too many attempts. Please wait a short while and try again.";
-    default:
-      return "Authentication failed. Please try again.";
-  }
-}
 
 document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
   e.preventDefault();
