@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="auth.css" />
   <style>
     :root {
       --bg-page: #f8f7fc;
@@ -45,7 +44,6 @@
       position: sticky; top: 0; z-index: 90;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
     .nav-wrap {
@@ -78,7 +76,7 @@
     }
     .nav-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .menu-toggle {
       display: none; width: 42px; height: 42px; border-radius: 50%;
       background: #f3ecfc; color: var(--text-main);
@@ -115,24 +113,6 @@
     .banner h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin-top: 8px; }
     .banner h1 span { color: var(--primary-pink); }
     .banner p { color: var(--text-muted); margin-top: 6px; font-size: 0.94rem; }
-
-    .auth-gate-notice {
-      display: none;
-      background: #fff7ed;
-      border: 1.5px solid #fed7aa;
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-card);
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .auth-gate-notice.show { display: flex; }
-    .auth-gate-title { font-size: 0.98rem; font-weight: 800; color: #9a3412; }
-    .auth-gate-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
-    .auth-gate-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .card {
       background: var(--surface); border-radius: var(--radius-lg); padding: 24px;
@@ -230,10 +210,7 @@
       </nav>
 
       <div class="nav-actions">
-        <span id="bookUserBadge" class="badge badge-purple" style="display:none;"></span>
-        <button type="button" id="bookLoginBtn" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
-        <button type="button" id="bookSignupBtn" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
-        <a href="dashboard.html" id="bookDashLink" class="btn btn-soft btn-sm" style="display:none;">My Dashboard</a>
+        <a href="dashboard.html" class="btn btn-soft btn-sm">My Dashboard</a>
         <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
@@ -249,17 +226,6 @@
       <a href="dashboard.html" class="btn btn-soft btn-sm">View Saved Profile</a>
     </section>
 
-    <div class="auth-gate-notice show" id="bookAuthNotice" role="alert">
-      <div>
-        <div class="auth-gate-title">Please sign up to book a session.</div>
-        <div class="auth-gate-sub">Sign up or log in with your student account to reserve a counselling slot.</div>
-      </div>
-      <div class="auth-gate-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
-        <button type="button" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
-      </div>
-    </div>
-
     <div class="card">
       <h2>Session Booking Form</h2>
       <p class="card-sub">Select your counsellor, date (Monday–Saturday), and time slot. Sundays are closed.</p>
@@ -272,14 +238,14 @@
       <form id="bookingForm" onsubmit="submitBooking(event)">
         <div class="form-grid">
           <div class="field">
-            <label for="bCounsellor">Select Counsellor *</label>
+            <label>Select Counsellor *</label>
             <select id="bCounsellor" onchange="refreshAvailableSlots()" required>
               <option value="Vainavi Kumta Ma’am">Vainavi Kumta Ma’am</option>
               <option value="Kinnari Mehta Ma’am">Kinnari Mehta Ma’am</option>
             </select>
           </div>
           <div class="field">
-            <label for="bType">Session Format *</label>
+            <label>Session Format *</label>
             <select id="bType" required>
               <option value="One-on-One In-Person">One-on-One In-Person</option>
               <option value="One-on-One Online">One-on-One Online</option>
@@ -287,49 +253,49 @@
             </select>
           </div>
           <div class="field">
-            <label for="bDate">Preferred Date (Mon–Sat) *</label>
+            <label>Preferred Date (Mon–Sat) *</label>
             <input type="date" id="bDate" onchange="refreshAvailableSlots()" required />
           </div>
           <div class="field">
-            <label for="bSlot">Time Slot (10:00 AM – 5:00 PM) *</label>
+            <label>Time Slot (10:00 AM – 5:00 PM) *</label>
             <select id="bSlot" required></select>
           </div>
         </div>
 
         <div class="form-grid">
           <div class="field">
-            <label for="bName">Student Full Name *</label>
+            <label>Student Full Name *</label>
             <input type="text" id="bName" placeholder="e.g., Aarav Shah" required />
           </div>
           <div class="field">
-            <label for="bEmail">Student Email *</label>
+            <label>Student Email *</label>
             <input type="email" id="bEmail" placeholder="student@kes.edu.in" oninput="tryPrefillByEmail()" onblur="tryPrefillByEmail()" required />
           </div>
           <div class="field">
-            <label for="bMobile">Mobile Number *</label>
+            <label>Mobile Number *</label>
             <input type="tel" id="bMobile" placeholder="e.g., 9876543210" required />
           </div>
           <div class="field">
-            <label for="bClass">Class / Stream *</label>
+            <label>Class / Stream *</label>
             <input type="text" id="bClass" placeholder="e.g., FYJC Arts" required />
           </div>
           <div class="field">
-            <label for="bDiv">Division *</label>
+            <label>Division *</label>
             <input type="text" id="bDiv" placeholder="e.g., A" required />
           </div>
           <div class="field">
-            <label for="bRoll">Roll Number *</label>
+            <label>Roll Number *</label>
             <input type="text" id="bRoll" placeholder="e.g., 14" required />
           </div>
         </div>
 
         <div class="field">
-          <label for="bNotes">Support Preferences / Session Notes (Optional)</label>
+          <label>Support Preferences / Session Notes (Optional)</label>
           <textarea id="bNotes" placeholder="Anything you want your counsellor to know before the session..."></textarea>
         </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-          <button type="submit" class="btn btn-primary" id="bookSubmitBtn">Confirm Booking &amp; Save Profile</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking &amp; Save Profile</button>
           <a href="dashboard.html" class="btn btn-soft">Open Dashboard</a>
         </div>
       </form>
@@ -350,70 +316,6 @@
     KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
   </footer>
 
-  <!-- Existing KES MindSpace Auth Modal -->
-  <div class="ms-auth-backdrop" id="msAuthBackdrop" role="dialog" aria-modal="true" aria-labelledby="msAuthTitle">
-    <div class="ms-auth-modal">
-      <div class="ms-auth-head">
-        <div>
-          <span class="badge badge-purple">KES MindSpace Account</span>
-          <h3 id="msAuthTitle" style="margin-top:6px;">Sign In or Create Account</h3>
-        </div>
-        <button type="button" class="ms-close-btn" id="msCloseAuthBtn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="ms-auth-tabs" role="tablist">
-        <button type="button" class="ms-tab-btn is-active" data-tab="student-login" role="tab">Student Log In</button>
-        <button type="button" class="ms-tab-btn" data-tab="student-signup" role="tab">Student Sign Up</button>
-        <button type="button" class="ms-tab-btn" data-tab="counsellor-login" role="tab">Counsellor Log In</button>
-      </div>
-
-      <div class="ms-alert" id="msAuthAlert"></div>
-
-      <form class="ms-auth-panel is-active" data-panel="student-login" id="msStudentLoginForm">
-        <div class="field">
-          <label for="stuLoginEmail">Student Email</label>
-          <input type="email" id="stuLoginEmail" placeholder="student@kes.edu.in" required />
-        </div>
-        <div class="field">
-          <label for="stuLoginPass">Password</label>
-          <input type="password" id="stuLoginPass" placeholder="Enter password" required />
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button type="submit" class="btn btn-primary">Log In</button>
-          <button type="button" class="btn btn-soft btn-sm" id="msForgotPassBtn">Forgot password</button>
-        </div>
-      </form>
-
-      <form class="ms-auth-panel" data-panel="student-signup" id="msStudentSignupForm">
-        <div class="field">
-          <label for="stuSignupName">Full Name</label>
-          <input type="text" id="stuSignupName" placeholder="Your full name" required />
-        </div>
-        <div class="field">
-          <label for="stuSignupEmail">Student Email</label>
-          <input type="email" id="stuSignupEmail" placeholder="student@kes.edu.in" required />
-        </div>
-        <div class="field">
-          <label for="stuSignupPass">Password (min 6 characters)</label>
-          <input type="password" id="stuSignupPass" minlength="6" placeholder="Create password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Create Student Account</button>
-      </form>
-
-      <form class="ms-auth-panel" data-panel="counsellor-login" id="msCounsellorLoginForm">
-        <div class="field">
-          <label for="staffUsername">Counsellor ID / Email</label>
-          <input type="text" id="staffUsername" placeholder="vainavi@kes.edu.in or kinnari@kes.edu.in" required />
-        </div>
-        <div class="field">
-          <label for="staffPasscode">Staff Passcode</label>
-          <input type="password" id="staffPasscode" placeholder="Enter staff passcode" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Counsellor Sign In</button>
-      </form>
-    </div>
-  </div>
-
   <div class="toast" id="toastBox"></div>
 
   <script>
@@ -428,7 +330,6 @@
     ];
 
     const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
-    let currentFirebaseSession = null;
 
     function getStore(k, f) {
       try { return JSON.parse(localStorage.getItem("kes_" + k)) ?? f; }
@@ -471,55 +372,6 @@
       return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
     }
 
-    function isStudentSignedIn() {
-      return Boolean(currentFirebaseSession && currentFirebaseSession.uid);
-    }
-
-    function clearBookingPrefill() {
-      ["bName", "bEmail", "bMobile", "bClass", "bDiv", "bRoll", "bNotes"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-      document.getElementById("prefillNotice")?.classList.remove("show");
-    }
-
-    function syncBookAuthUI(session) {
-      currentFirebaseSession = session || null;
-      const notice = document.getElementById("bookAuthNotice");
-      const userBadge = document.getElementById("bookUserBadge");
-      const loginBtn = document.getElementById("bookLoginBtn");
-      const signupBtn = document.getElementById("bookSignupBtn");
-      const dashLink = document.getElementById("bookDashLink");
-      const emailInput = document.getElementById("bEmail");
-      const nameInput = document.getElementById("bName");
-
-      if (isStudentSignedIn()) {
-        notice?.classList.remove("show");
-        if (userBadge) {
-          userBadge.textContent = session.displayName;
-          userBadge.style.display = "inline-flex";
-        }
-        if (loginBtn) loginBtn.style.display = "none";
-        if (signupBtn) signupBtn.style.display = "none";
-        if (dashLink) dashLink.style.display = "inline-flex";
-
-        if (emailInput && !emailInput.value && session.email) emailInput.value = session.email;
-        if (nameInput && !nameInput.value && session.displayName) nameInput.value = session.displayName;
-        initPrefill();
-      } else {
-        notice?.classList.add("show");
-        if (userBadge) userBadge.style.display = "none";
-        if (loginBtn) loginBtn.style.display = "inline-flex";
-        if (signupBtn) signupBtn.style.display = "inline-flex";
-        if (dashLink) dashLink.style.display = "none";
-        clearBookingPrefill();
-      }
-    }
-
-    document.addEventListener("mindspace:auth-ready", (e) => {
-      syncBookAuthUI(e.detail);
-    });
-
     function getStudentProfilesMap() {
       const raw = getStore("studentProfiles", {});
       return raw && typeof raw === "object" ? raw : {};
@@ -554,8 +406,6 @@
     }
 
     function initPrefill() {
-      if (!isStudentSignedIn()) return;
-
       const urlParams = new URLSearchParams(window.location.search);
       const queryCounsellor = urlParams.get("counsellor");
       if (queryCounsellor) {
@@ -565,30 +415,49 @@
       }
 
       const profilesMap = getStudentProfilesMap();
-      const sessionUser = currentFirebaseSession;
-      const sessionEmail = sessionUser ? normalizeEmailKey(sessionUser.email) : "";
+      const sessionUser = getStore("currentUser", null);
+      const sessionEmail = sessionUser && sessionUser.role === "student" ? normalizeEmailKey(sessionUser.email) : "";
 
       if (sessionEmail && profilesMap[sessionEmail]) {
         applyProfileToFields(profilesMap[sessionEmail], "Prefilled from saved profile");
         return;
       }
 
-      if (sessionUser) {
+      if (sessionUser && sessionUser.role === "student") {
         applyProfileToFields({
-          name: sessionUser.displayName,
-          email: sessionUser.email
-        }, "Prefilled from signed-in account");
+          name: sessionUser.name,
+          email: sessionUser.email,
+          mobile: sessionUser.mobile,
+          studentClass: sessionUser.studentClass,
+          division: sessionUser.division,
+          rollNo: sessionUser.rollNo,
+          counsellor: sessionUser.counsellor
+        }, "Prefilled from active student session");
+        return;
+      }
+
+      const keys = Object.keys(profilesMap);
+      if (keys.length > 0) {
+        const latest = profilesMap[keys[keys.length - 1]];
+        applyProfileToFields(latest, "Prefilled from recent student profile");
       }
     }
 
     function tryPrefillByEmail() {
-      if (!isStudentSignedIn()) return;
       const emailKey = normalizeEmailKey(document.getElementById("bEmail").value);
       if (!emailKey) return;
       const profilesMap = getStudentProfilesMap();
       if (profilesMap[emailKey]) {
         applyProfileToFields(profilesMap[emailKey], "Matched saved profile");
       }
+    }
+
+    function clearBookingPrefill() {
+      ["bName", "bEmail", "bMobile", "bClass", "bDiv", "bRoll", "bNotes"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("prefillNotice").classList.remove("show");
+      showToast("Cleared prefilled fields.");
     }
 
     function refreshAvailableSlots() {
@@ -647,21 +516,25 @@
       };
       map[key] = record;
       setStore("studentProfiles", map);
+
+      const sessionUser = getStore("currentUser", null);
+      if (!sessionUser || sessionUser.role !== "counsellor") {
+        setStore("currentUser", {
+          role: "student",
+          name: record.name,
+          email: record.email,
+          mobile: record.mobile,
+          studentClass: record.studentClass,
+          division: record.division,
+          rollNo: record.rollNo,
+          counsellor: record.counsellor
+        });
+      }
       return record;
     }
 
-    async function submitBooking(e) {
+    function submitBooking(e) {
       e.preventDefault();
-
-      if (!isStudentSignedIn()) {
-        showToast("Please sign up to book a session.");
-        document.getElementById("bookAuthNotice")?.classList.add("show");
-        if (typeof window.openAuthModal === "function") {
-          window.openAuthModal("student-signup");
-        }
-        return;
-      }
-
       const counsellor = document.getElementById("bCounsellor").value;
       const type = document.getElementById("bType").value;
       const date = document.getElementById("bDate").value;
@@ -691,11 +564,8 @@
 
       const newAppt = {
         id: "appt_" + Date.now(),
-        studentUid: currentFirebaseSession.uid,
         counsellor,
-        counsellorId: counsellor.toUpperCase().includes("VAINAVI") ? "VAINAVI MAM" : "KINNARI MAM",
         type,
-        sessionType: type,
         date,
         slot,
         studentName,
@@ -711,10 +581,6 @@
 
       appts.push(newAppt);
       setStore("appointments", appts);
-
-      if (typeof window.__saveBookingToFirestore === "function") {
-        await window.__saveBookingToFirestore(newAppt);
-      }
 
       const savedProf = saveStudentProfileFromBooking(newAppt);
       if (savedProf) {
@@ -736,37 +602,8 @@
 
     document.getElementById("bDate").min = todayISTStr();
     document.getElementById("bDate").value = nextValidBookingDate();
+    initPrefill();
     refreshAvailableSlots();
-  </script>
-
-  <script type="module" src="auth.js"></script>
-  <script type="module">
-    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import { db } from "./firebase-config.js";
-
-    window.__saveBookingToFirestore = async function (appt) {
-      try {
-        await addDoc(collection(db, "bookings"), {
-          studentUid: appt.studentUid,
-          studentName: appt.studentName,
-          studentEmail: appt.studentEmail,
-          studentMobile: appt.studentMobile,
-          studentClass: appt.studentClass,
-          division: appt.division,
-          rollNo: appt.rollNo,
-          counsellor: appt.counsellor,
-          counsellorId: appt.counsellorId,
-          sessionType: appt.sessionType,
-          date: appt.date,
-          slot: appt.slot,
-          notes: appt.notes || "",
-          status: "booked",
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        console.warn("Firestore booking sync notice:", err.message);
-      }
-    };
   </script>
 </body>
 </html>
