@@ -65,6 +65,14 @@ export function closeAuthModal() {
   clearAlert();
 }
 
+window.openAuthModal = openAuthModal;
+window.closeAuthModal = closeAuthModal;
+
+function isBookingPage() {
+  return window.location.pathname.toLowerCase().endsWith("/book.html") ||
+    window.location.pathname.toLowerCase() === "book.html";
+}
+
 function switchTab(tabName) {
   clearAlert();
   tabButtons.forEach((btn) => {
@@ -119,9 +127,6 @@ if (backdrop) {
   });
 }
 
-window.openAuthModal = openAuthModal;
-window.closeAuthModal = closeAuthModal;
-
 document.addEventListener("click", (e) => {
   const trigger = e.target.closest("[data-open-auth]");
   if (!trigger) return;
@@ -173,10 +178,16 @@ studentLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, email, password);
     await ensureStudentProfile(cred.user);
-    showAlert("Signed in! Opening your Student Dashboard...", "success");
-    setTimeout(() => {
-      window.location.href = "dashboard.html?role=student";
-    }, 500);
+    showAlert("Signed in! You can now continue.", "success");
+    if (isBookingPage()) {
+      setTimeout(() => {
+        closeAuthModal();
+      }, 350);
+    } else {
+      setTimeout(() => {
+        window.location.href = "dashboard.html?role=student";
+      }, 500);
+    }
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
@@ -208,10 +219,16 @@ studentSignupForm?.addEventListener("submit", async (e) => {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(cred.user, { displayName: fullName });
     await ensureStudentProfile(cred.user, fullName);
-    showAlert("Student account created! Opening your dashboard...", "success");
-    setTimeout(() => {
-      window.location.href = "dashboard.html?role=student";
-    }, 600);
+    showAlert("Student account created! You can now book a session.", "success");
+    if (isBookingPage()) {
+      setTimeout(() => {
+        closeAuthModal();
+      }, 400);
+    } else {
+      setTimeout(() => {
+        window.location.href = "dashboard.html?role=student";
+      }, 600);
+    }
   } catch (err) {
     showAlert(mapFirebaseError(err.code));
   } finally {
