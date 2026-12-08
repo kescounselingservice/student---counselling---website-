@@ -119,6 +119,9 @@ if (backdrop) {
   });
 }
 
+window.openAuthModal = openAuthModal;
+window.closeAuthModal = closeAuthModal;
+
 document.addEventListener("click", (e) => {
   const trigger = e.target.closest("[data-open-auth]");
   if (!trigger) return;
@@ -257,7 +260,6 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
   try {
     const cred = await signInWithEmailAndPassword(auth, matchedCounsellor.authEmail, passcode);
 
-    // Confirm signed-in Firebase account matches the requested counsellor ID and Firestore allowlist
     if ((cred.user.email || "").toLowerCase() !== matchedCounsellor.authEmail.toLowerCase()) {
       await signOut(auth);
       return showAlert("Account mismatch detected. Access denied.");
@@ -296,9 +298,7 @@ onAuthStateChanged(auth, async (user) => {
   const isDashboard = window.location.pathname.endsWith("dashboard.html");
 
   if (!user) {
-    if (isDashboard) {
-      window.location.replace("index.html");
-    }
+    window.KES_MINDSPACE_USER = null;
     document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: null }));
     return;
   }
@@ -335,13 +335,11 @@ onAuthStateChanged(auth, async (user) => {
     const params = new URLSearchParams(window.location.search);
     const requestedRole = params.get("role");
 
-    // Never allow students to view counsellor dashboard routes
     if (verified.role === "student" && requestedRole === "counsellor") {
       window.location.replace("dashboard.html?role=student");
       return;
     }
 
-    // Keep each counsellor locked to their own counsellor workspace parameter
     if (verified.role === "counsellor" && requestedRole === "counsellor") {
       const requestedStaff = (params.get("staff") || "").toUpperCase();
       if (requestedStaff && requestedStaff !== verified.counsellorId) {
