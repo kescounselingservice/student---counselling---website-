@@ -48,6 +48,7 @@
       position: sticky; top: 0; z-index: 90;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
     .nav-wrap {
@@ -578,7 +579,6 @@
 
     let activeSession = null;
     let selectedCounsellorId = "KINNARI MAM";
-    let loadedBookings = [];
 
     function showMsg(el, text, isOk = false) {
       if (!el) return;
@@ -597,8 +597,8 @@
 
     function isSunday(dateStr) {
       if (!dateStr) return false;
-      const d = new Date(dateStr + "T00:00:00");
-      return d.getDay() === 0;
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
     }
 
     function isPollClosed(poll) {
@@ -641,6 +641,9 @@
 
         if (!isTaken) {
           chip.addEventListener("click", () => {
+            if (!activeSession || !activeSession.uid) {
+              return promptSignUpToBook(document.getElementById("bookingStatus"));
+            }
             const slotSelect = document.getElementById("bookSlotSelect");
             const counsellorSelect = document.getElementById("bookCounsellorSelect");
             if (slotSelect) slotSelect.value = slot;
@@ -666,8 +669,6 @@
       } catch (err) {
         console.warn("Bookings query notice:", err.message);
       }
-
-      loadedBookings = bookings;
 
       const upcoming = bookings.filter((b) => b.status !== "completed" && b.status !== "cancelled");
       const completed = bookings.filter((b) => b.status === "completed");
