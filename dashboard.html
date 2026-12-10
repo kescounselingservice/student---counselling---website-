@@ -79,7 +79,6 @@
       background: var(--grad-primary); color: #ffffff;
       box-shadow: 0 6px 16px rgba(116, 38, 184, 0.24);
     }
-    .nav-links a svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .menu-toggle {
@@ -88,6 +87,25 @@
       border: 1px solid var(--border-soft);
       align-items: center; justify-content: center;
       font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Notification Bell Button */
+    .notif-bell-btn {
+      position: relative; width: 42px; height: 42px; border-radius: 50%;
+      background: #f5f0fc; color: var(--primary);
+      border: 1.5px solid var(--border-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .notif-bell-btn:hover { background: #ede3fb; transform: translateY(-1px); }
+    .notif-unread-badge {
+      position: absolute; top: -4px; right: -4px;
+      min-width: 20px; height: 20px; padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-pink); color: #ffffff;
+      font-size: 0.7rem; font-weight: 800;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(179, 27, 118, 0.35);
     }
 
     .btn {
@@ -140,7 +158,7 @@
     .auth-gate-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px; margin-bottom: 22px;
     }
     .stat-card {
@@ -159,6 +177,7 @@
     .card-sub { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px; }
 
     .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 10px 14px; border-radius: 14px;
@@ -223,6 +242,151 @@
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; }
 
+    /* Notifications Centre Drawer */
+    .notif-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(27, 23, 41, 0.45);
+      backdrop-filter: blur(4px);
+      display: none; justify-content: flex-end;
+    }
+    .notif-backdrop.is-open { display: flex; }
+    .notif-drawer {
+      width: 100%; max-width: 440px; height: 100%;
+      background: #ffffff; box-shadow: -12px 0 40px rgba(27, 23, 41, 0.16);
+      display: flex; flex-direction: column;
+      animation: slideInRight 0.22s ease;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .notif-drawer-head {
+      padding: 18px 20px; border-bottom: 1px solid var(--border-soft);
+      background: var(--grad-hero);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .notif-tabs {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 12px 20px; border-bottom: 1px solid var(--border-soft); background: #fcfbfe;
+      flex-wrap: wrap;
+    }
+    .notif-tab-group { display: flex; gap: 6px; }
+    .notif-tab {
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft); background: #fff;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+      cursor: pointer;
+    }
+    .notif-tab.is-active {
+      background: var(--grad-primary); color: #fff; border-color: transparent;
+    }
+    .notif-scroll-area {
+      flex: 1; overflow-y: auto; padding: 16px 20px;
+    }
+    .notif-card {
+      display: flex; gap: 12px; padding: 14px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft); margin-bottom: 10px;
+      background: #ffffff; transition: transform 0.15s ease;
+    }
+    .notif-card.is-unread {
+      background: #f9f5ff; border-color: #d8b4fe;
+    }
+    .notif-icon-bubble {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--pill-purple-bg); display: grid; place-items: center;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .notif-body { flex: 1; min-width: 0; }
+    .notif-top-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .notif-new-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary-pink); }
+    .notif-time { font-size: 0.74rem; color: var(--text-muted); margin-left: auto; }
+    .notif-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
+    .notif-msg { font-size: 0.83rem; color: var(--text-muted); margin-top: 2px; }
+    .notif-actions-row { display: flex; gap: 12px; margin-top: 8px; }
+    .notif-link-btn {
+      background: none; border: none; padding: 0; font-family: inherit;
+      font-size: 0.76rem; font-weight: 700; color: var(--primary); cursor: pointer;
+    }
+    .notif-link-btn.is-danger { color: #be185d; }
+    .notif-empty-state {
+      text-align: center; padding: 36px 16px; color: var(--text-muted);
+      font-size: 0.88rem; background: #faf8fe; border-radius: var(--radius-md);
+      border: 1px dashed var(--border-soft);
+    }
+
+    /* Daily Mood Tracker Styles */
+    .mood-section { margin-bottom: 22px; }
+    .mood-reminder-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 16px;
+      background: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%);
+      border: 1px solid #e9d5ff; font-size: 0.86rem; font-weight: 700; color: var(--primary);
+    }
+    .mood-emoji-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px; margin: 12px 0 16px;
+    }
+    .mood-choice-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 10px 6px; border-radius: 16px; border: 1.5px solid var(--border-soft);
+      background: #faf8fe; font-family: inherit; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mood-choice-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .mood-choice-btn.is-selected {
+      background: var(--grad-primary); color: #fff; border-color: transparent;
+      box-shadow: 0 6px 16px rgba(116, 38, 184, 0.25);
+    }
+    .mood-emoji { font-size: 1.5rem; line-height: 1.1; }
+    .mood-name { font-size: 0.76rem; font-weight: 700; }
+
+    .mood-tip-box {
+      padding: 12px 14px; border-radius: 14px; background: #f0f9ff;
+      border: 1px solid #bae6fd; color: #0c4a6e; font-size: 0.84rem; margin-bottom: 14px;
+    }
+    .privacy-toggle-box {
+      padding: 12px 14px; border-radius: 14px; background: #faf8fe;
+      border: 1.5px solid var(--border-soft); margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mood-cal-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .mood-cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center;
+    }
+    .mood-cal-head { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); padding-bottom: 4px; }
+    .mood-cal-cell {
+      min-height: 46px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: #fcfbfe; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 4px; font-size: 0.74rem;
+    }
+    .mood-cal-cell.is-empty { border: none; background: transparent; }
+    .mood-cal-cell.is-today { border: 2px solid var(--primary); }
+    .mood-cal-cell.has-mood { background: #f5f0fc; }
+    .cal-day-num { font-weight: 700; color: var(--text-muted); font-size: 0.7rem; }
+    .cal-day-emoji { font-size: 1.05rem; line-height: 1.1; }
+
+    .mood-bar-row {
+      display: grid; grid-template-columns: 105px 1fr 68px; align-items: center; gap: 8px;
+      margin-bottom: 8px; font-size: 0.8rem; font-weight: 700;
+    }
+    .mood-bar-track { height: 9px; border-radius: 999px; background: #ebe4f7; overflow: hidden; }
+    .mood-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .mood-bar-val { text-align: right; color: var(--text-muted); font-size: 0.76rem; }
+
+    .mood-history-item {
+      border: 1px solid var(--border-soft); border-radius: var(--radius-md);
+      padding: 12px 14px; margin-bottom: 10px; background: #fcfbfe;
+    }
+    .mood-history-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .mood-journal-preview {
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #ffffff;
+      border: 1px solid var(--border-soft); font-size: 0.84rem; color: var(--text-main);
+    }
+
     footer {
       text-align: center; padding: 24px 16px; color: var(--text-muted);
       font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
@@ -264,6 +428,15 @@
       </nav>
 
       <div class="nav-actions" id="dashHeaderActions">
+        <!-- Notifications Bell -->
+        <button type="button" id="notifBellBtn" class="notif-bell-btn" aria-label="Open Notifications Centre" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notifUnreadBadge" class="notif-unread-badge">0</span>
+        </button>
+
         <span id="dashUserChip" class="badge badge-purple">Guest</span>
         <button type="button" id="dashSignupBtn" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
         <button type="button" id="dashLoginBtn" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
@@ -282,6 +455,7 @@
         <p id="dashSubtitle">Monday – Saturday • 10:00 AM – 5:00 PM • Confidential 1-Hour Slots</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <a href="#moodTrackerSection" class="btn btn-soft btn-sm" id="jumpToMoodBtn">Daily Mood Check-In</a>
         <a href="#polls-card" class="btn btn-primary btn-sm" id="jumpToPollsBtn">Student Polls</a>
         <div id="counsellorSwitcherWrap" style="display:none; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-soft btn-sm" data-view-counsellor="KINNARI MAM">Kinnari Mehta Ma’am Calendar</button>
@@ -302,8 +476,8 @@
       </div>
     </div>
 
-    <!-- Weekly Session Statistics -->
-    <section class="stats-grid" aria-label="Weekly Session Statistics">
+    <!-- Weekly Session Statistics + Student Mood Summary Widget -->
+    <section class="stats-grid" aria-label="Workspace Statistics">
       <div class="stat-card">
         <div class="stat-label">This Week’s Sessions</div>
         <div class="stat-value" id="statWeeklyCount">0</div>
@@ -320,6 +494,147 @@
         <div class="stat-label">Active Polls</div>
         <div class="stat-value" id="statActivePollsCount">0</div>
       </div>
+      <div class="stat-card" id="studentMoodSummaryCard" style="display:none; background: linear-gradient(145deg, #ffffff 0%, #f5f0fc 100%);">
+        <div class="stat-label">Latest Mood Check-In</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+          <span id="widgetLatestMoodEmoji" style="font-size:1.55rem;">🌈</span>
+          <span id="widgetLatestMoodLabel" style="font-size:1.05rem;font-weight:800;color:var(--primary);">No check-in yet</span>
+        </div>
+        <div id="widgetLatestMoodMeta" class="session-meta" style="font-size:0.75rem;margin-top:2px;">Log how you feel today</div>
+      </div>
+    </section>
+
+    <!-- STUDENT DAILY MOOD TRACKER MODULE -->
+    <section class="card mood-section" id="moodTrackerSection" style="display:none;" aria-label="Daily Mood Tracker">
+      <div class="polls-home-header">
+        <div>
+          <span class="badge badge-purple">Daily Wellbeing Check-In</span>
+          <h2 style="margin-top:8px; margin-bottom:2px;">Daily Mood Tracker 🌈</h2>
+          <p class="card-sub" style="margin-bottom:0;">Track your emotional check-ins privately. Mood entries are for personal reflection only and do not diagnose medical conditions.</p>
+        </div>
+        <span class="badge badge-green">Private by Default</span>
+      </div>
+
+      <!-- Gentle Daily Reminder Banner -->
+      <div class="mood-reminder-banner" id="moodReminderBanner">
+        <span>✨ Gentle Check-In Reminder: Take 30 seconds to log how you're feeling today.</span>
+        <a href="#moodCheckinForm" class="btn btn-primary btn-sm">Check In Now</a>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- Left: Check-In Form -->
+        <div>
+          <form id="moodCheckinForm">
+            <label style="display:block;font-size:0.84rem;font-weight:800;">How are you feeling right now?</label>
+            <div id="moodEmojiGrid" class="mood-emoji-grid"></div>
+
+            <div class="mood-tip-box" id="moodWellbeingTip"></div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="moodIntensityInput">Mood Intensity: <strong id="moodIntensityVal" style="color:var(--primary);">3 / 5</strong></label>
+                <input type="range" id="moodIntensityInput" min="1" max="5" value="3" style="padding:6px 0;" />
+              </div>
+              <div class="field">
+                <label for="moodReasonSelect">Reason / Context (Optional)</label>
+                <select id="moodReasonSelect">
+                  <option value="">Select a context...</option>
+                  <option value="Academics & Exams">Academics &amp; Exams</option>
+                  <option value="Friends & Social">Friends &amp; Social</option>
+                  <option value="Family">Family</option>
+                  <option value="Sleep & Rest">Sleep &amp; Rest</option>
+                  <option value="Personal Growth">Personal Growth</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="moodJournalInput">Personal Journal / Short Note (Private)</label>
+              <textarea id="moodJournalInput" placeholder="Write freely about your day or what's on your mind..."></textarea>
+            </div>
+
+            <!-- Privacy & Explicit Counsellor Sharing Controls -->
+            <div class="privacy-toggle-box">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="moodShareCounsellorCheck" />
+                <span>Share mood summary with my KES counsellor (optional)</span>
+              </label>
+              <div id="moodShareNoteWrap" style="display:none;flex-direction:column;gap:8px;padding-left:22px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="moodTargetCounsellorSelect">Share With</label>
+                  <select id="moodTargetCounsellorSelect">
+                    <option value="KINNARI MAM">Kinnari Mehta Ma’am</option>
+                    <option value="VAINAVI MAM">Vainavi Kumta Ma’am</option>
+                  </select>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;color:var(--text-muted);cursor:pointer;">
+                  <input type="checkbox" id="moodShareNoteCheck" />
+                  <span>Also allow my counsellor to read this journal note</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" id="moodSubmitBtn" class="btn btn-primary">Save Daily Mood Check-In</button>
+              <button type="button" id="moodCancelEditBtn" class="btn btn-soft" style="display:none;">Cancel Edit</button>
+            </div>
+            <div id="moodFormStatus" class="status-msg"></div>
+          </form>
+        </div>
+
+        <!-- Right: Calendar & Weekly/Monthly Trends -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="padding:14px;border-radius:16px;border:1px solid var(--border-soft);background:#fcfbfe;">
+            <div class="mood-cal-header">
+              <strong id="moodCalendarMonthLabel" style="font-size:0.95rem;">Month</strong>
+              <div style="display:flex;gap:6px;">
+                <button type="button" id="moodPrevMonthBtn" class="btn btn-soft btn-sm" aria-label="Previous Month">‹</button>
+                <button type="button" id="moodNextMonthBtn" class="btn btn-soft btn-sm" aria-label="Next Month">›</button>
+              </div>
+            </div>
+            <div id="moodCalendarGrid" class="mood-cal-grid"></div>
+          </div>
+
+          <div style="padding:14px;border-radius:16px;border:1px solid var(--border-soft);background:#fcfbfe;">
+            <h3 style="font-size:0.95rem;margin-bottom:8px;">Weekly &amp; Monthly Mood Trends</h3>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+              <div style="background:#fff;padding:8px 10px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">7-Day Avg</div>
+                <strong id="moodWeeklyAvg" style="color:var(--primary);font-size:0.95rem;">—</strong>
+              </div>
+              <div style="background:#fff;padding:8px 10px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">30-Day Logs</div>
+                <strong id="moodMonthlyCount" style="color:var(--primary);font-size:0.95rem;">0</strong>
+              </div>
+              <div style="background:#fff;padding:8px 10px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">Top Mood</div>
+                <strong id="moodTopEmotion" style="color:var(--primary);font-size:0.95rem;">—</strong>
+              </div>
+            </div>
+            <div id="moodAnalyticsBars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous Mood Entries -->
+      <div style="padding-top:14px;border-top:1px solid var(--border-soft);">
+        <h3 style="font-size:0.98rem;">Your Previous Mood Check-Ins</h3>
+        <div id="moodHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- COUNSELLOR SHARED MOOD INSIGHTS (Strict Opt-In Only) -->
+    <section class="card mood-section" id="counsellorMoodInsightsSection" style="display:none;" aria-label="Shared Student Mood Insights">
+      <div class="polls-home-header">
+        <div>
+          <span class="badge badge-purple">Consent-Based Student Wellbeing</span>
+          <h2 style="margin-top:8px;margin-bottom:2px;">Permitted Student Mood Insights 🌈</h2>
+          <p class="card-sub" style="margin-bottom:0;">Only displays mood check-ins that students explicitly opted to share. Private journal notes remain hidden unless individually consented.</p>
+        </div>
+        <span class="badge badge-green">Confidentiality Protected</span>
+      </div>
+      <div id="counsellorSharedMoodsList"></div>
     </section>
 
     <!-- Prominent Student Home Screen Polls Card -->
@@ -437,7 +752,7 @@
       <div class="card" id="sessionsCard">
         <span class="badge badge-blue">Sessions &amp; Rescheduling</span>
         <h2 style="margin-top:8px;">Upcoming &amp; Previous Sessions</h2>
-        <p class="card-sub">View scheduled sessions, mark completed sessions (counsellors), or request a reschedule.</p>
+        <p class="card-sub">View scheduled sessions, confirm/cancel or mark completed (counsellors), or request a reschedule.</p>
 
         <div id="sessionsList">
           <p class="session-meta">Please sign up to book a session and view your scheduled sessions.</p>
@@ -479,6 +794,47 @@
   <footer>
     KES Shroff College • KES MindSpace Counselling Platform • Mon–Sat, 10:00 AM – 5:00 PM
   </footer>
+
+  <!-- NOTIFICATIONS CENTRE DRAWER -->
+  <div class="notif-backdrop" id="notifDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="notifDrawerTitle">
+    <aside class="notif-drawer">
+      <div class="notif-drawer-head">
+        <div>
+          <span class="badge badge-purple" id="notifDrawerCount">0 Unread</span>
+          <h3 id="notifDrawerTitle" style="margin-top:4px;font-size:1.1rem;font-weight:800;">Notifications Centre 🔔</h3>
+        </div>
+        <button type="button" id="closeNotifDrawerBtn" class="btn btn-soft btn-sm" aria-label="Close Notifications">✕</button>
+      </div>
+
+      <div class="notif-tabs">
+        <div class="notif-tab-group" role="tablist">
+          <button type="button" class="notif-tab is-active" data-notif-filter="all">All</button>
+          <button type="button" class="notif-tab" data-notif-filter="unread">Unread</button>
+          <button type="button" class="notif-tab" data-notif-filter="read">Read</button>
+        </div>
+        <button type="button" id="markAllNotifsReadBtn" class="notif-link-btn">Mark all as read</button>
+      </div>
+
+      <div class="notif-scroll-area">
+        <!-- Counsellor Announcement Composer -->
+        <div id="counsellorAnnouncementBox" style="display:none;margin-bottom:16px;padding:14px;border-radius:16px;background:#f8f5ff;border:1px solid #e9d5ff;">
+          <h4 style="font-size:0.88rem;font-weight:800;margin-bottom:8px;color:var(--primary);">📢 Send Student Announcement</h4>
+          <form id="counsellorAnnouncementForm">
+            <div class="field" style="margin-bottom:8px;">
+              <input type="text" id="announceTitleInput" placeholder="Announcement title..." required />
+            </div>
+            <div class="field" style="margin-bottom:8px;">
+              <textarea id="announceMsgInput" style="min-height:54px;" placeholder="Important college or counselling update..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Broadcast to Students</button>
+            <div id="announceStatus" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div id="notifListContainer"></div>
+      </div>
+    </aside>
+  </div>
 
   <!-- Existing KES MindSpace Auth Modal -->
   <div class="ms-auth-backdrop" id="msAuthBackdrop" role="dialog" aria-modal="true" aria-labelledby="msAuthTitle">
@@ -554,6 +910,8 @@
   </script>
 
   <script type="module" src="auth.js"></script>
+  <script type="module" src="notifications-center.js"></script>
+  <script type="module" src="mood-tracker.js"></script>
   <script type="module">
     import {
       collection,
@@ -579,6 +937,7 @@
 
     let activeSession = null;
     let selectedCounsellorId = "KINNARI MAM";
+    let cachedBookings = [];
 
     function showMsg(el, text, isOk = false) {
       if (!el) return;
@@ -670,6 +1029,7 @@
         console.warn("Bookings query notice:", err.message);
       }
 
+      cachedBookings = bookings;
       const upcoming = bookings.filter((b) => b.status !== "completed" && b.status !== "cancelled");
       const completed = bookings.filter((b) => b.status === "completed");
 
@@ -694,20 +1054,66 @@
             <div>
               <strong>${counsellorLabel}</strong> • <span class="badge badge-purple">${b.status || "booked"}</span>
               <div class="session-meta">${b.date || ""} | ${b.slot || ""} (${b.sessionType || "Individual Counselling"})</div>
+              ${b.studentName && userSession.role === "counsellor" ? `<div class="session-meta">Student: <strong>${b.studentName}</strong></div>` : ""}
               ${b.rescheduleRequested ? `<div class="session-meta" style="color:#7426b8;font-weight:700;">Reschedule requested: ${b.rescheduleRequested}</div>` : ""}
             </div>
           `;
 
-          if (userSession.role === "counsellor" && b.status !== "completed") {
-            const doneBtn = document.createElement("button");
-            doneBtn.type = "button";
-            doneBtn.className = "btn btn-soft btn-sm";
-            doneBtn.textContent = "Mark Completed";
-            doneBtn.addEventListener("click", async () => {
-              await updateDoc(doc(db, "bookings", b.id), { status: "completed" });
-              await loadDashboardData(userSession);
-            });
-            item.appendChild(doneBtn);
+          if (userSession.role === "counsellor") {
+            const btnWrap = document.createElement("div");
+            btnWrap.style.display = "flex";
+            btnWrap.style.gap = "6px";
+            btnWrap.style.flexWrap = "wrap";
+
+            if (b.status === "booked" || b.status === "reschedule_requested") {
+              const confirmBtn = document.createElement("button");
+              confirmBtn.type = "button";
+              confirmBtn.className = "btn btn-primary btn-sm";
+              confirmBtn.textContent = "Confirm";
+              confirmBtn.addEventListener("click", async () => {
+                await updateDoc(doc(db, "bookings", b.id), { status: "confirmed" });
+                if (window.MindSpaceNotify && b.studentUid) {
+                  await window.MindSpaceNotify.sendToUser(b.studentUid, {
+                    type: "confirmation",
+                    title: "Session Confirmed",
+                    message: `${counsellorLabel} confirmed your session on ${b.date} (${b.slot}).`
+                  });
+                }
+                await loadDashboardData(userSession);
+              });
+              btnWrap.appendChild(confirmBtn);
+            }
+
+            if (b.status !== "completed" && b.status !== "cancelled") {
+              const doneBtn = document.createElement("button");
+              doneBtn.type = "button";
+              doneBtn.className = "btn btn-soft btn-sm";
+              doneBtn.textContent = "Mark Completed";
+              doneBtn.addEventListener("click", async () => {
+                await updateDoc(doc(db, "bookings", b.id), { status: "completed" });
+                await loadDashboardData(userSession);
+              });
+              btnWrap.appendChild(doneBtn);
+
+              const cancelBtn = document.createElement("button");
+              cancelBtn.type = "button";
+              cancelBtn.className = "btn btn-soft btn-sm";
+              cancelBtn.style.color = "#be185d";
+              cancelBtn.textContent = "Decline / Cancel";
+              cancelBtn.addEventListener("click", async () => {
+                await updateDoc(doc(db, "bookings", b.id), { status: "cancelled" });
+                if (window.MindSpaceNotify && b.studentUid) {
+                  await window.MindSpaceNotify.sendToUser(b.studentUid, {
+                    type: "rejection",
+                    title: "Session Update",
+                    message: `Your session with ${counsellorLabel} on ${b.date} (${b.slot}) was cancelled. Please pick another slot.`
+                  });
+                }
+                await loadDashboardData(userSession);
+              });
+              btnWrap.appendChild(cancelBtn);
+            }
+            item.appendChild(btnWrap);
           }
 
           listEl.appendChild(item);
@@ -1028,6 +1434,23 @@
           status: "booked",
           createdAt: serverTimestamp()
         });
+
+        // Notify both Student & Counsellor
+        const counsellorLabel =
+          counsellorId === "VAINAVI MAM" ? "Vainavi Kumta Ma’am" : "Kinnari Mehta Ma’am";
+        if (window.MindSpaceNotify) {
+          await window.MindSpaceNotify.sendToUser(activeSession.uid, {
+            type: "booking",
+            title: "Session Request Submitted",
+            message: `Your ${sessionType} with ${counsellorLabel} on ${date} (${slot}) is booked.`
+          });
+          await window.MindSpaceNotify.sendToCounsellor(counsellorId, {
+            type: "booking",
+            title: "New Student Booking",
+            message: `${activeSession.displayName} booked a ${sessionType} on ${date} (${slot}).`
+          });
+        }
+
         showMsg(statusEl, "Session booked successfully!", true);
         e.target.reset();
         document.getElementById("bookCounsellorSelect").value = counsellorId;
@@ -1053,6 +1476,16 @@
           rescheduleRequested: newSlot,
           status: "reschedule_requested"
         });
+
+        const bookingObj = cachedBookings.find((b) => b.id === sessionId);
+        if (window.MindSpaceNotify && bookingObj) {
+          await window.MindSpaceNotify.sendToCounsellor(bookingObj.counsellorId || "KINNARI MAM", {
+            type: "reschedule",
+            title: "Reschedule Requested",
+            message: `${activeSession.displayName} requested to move their ${bookingObj.date} session to ${newSlot}.`
+          });
+        }
+
         showMsg(statusEl, "Reschedule request submitted!", true);
         document.getElementById("rescheduleNewSlot").value = "";
         if (activeSession) await loadDashboardData(activeSession);
@@ -1081,10 +1514,15 @@
       }
 
       try {
+        const initialVotes = {};
+        options.forEach((_, idx) => {
+          initialVotes[idx] = 0;
+        });
+
         await addDoc(collection(db, "polls"), {
           question,
           options,
-          votes: {},
+          votes: initialVotes,
           voters: {},
           status: "active",
           allowResults,
@@ -1093,6 +1531,15 @@
           createdBy: activeSession.displayName,
           createdAt: serverTimestamp()
         });
+
+        if (window.MindSpaceNotify) {
+          await window.MindSpaceNotify.broadcastToStudents({
+            type: "poll",
+            title: "New Student Wellness Poll",
+            message: `${activeSession.displayName} posted: "${question}"`
+          });
+        }
+
         showMsg(statusEl, "Poll published!", true);
         e.target.reset();
         document.getElementById("pollAllowResultsInput").checked = true;
