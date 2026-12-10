@@ -21,6 +21,11 @@ service cloud.firestore {
       );
     }
 
+    function counsellorStaffKey() {
+      return request.auth.token.email == 'vainavi@kes.edu.in' ? 'VAINAVI MAM'
+        : (request.auth.token.email == 'kinnari@kes.edu.in' ? 'KINNARI MAM' : '');
+    }
+
     function isPollClosedForVoting() {
       return resource.data.isDeleted == true
         || resource.data.status == 'closed'
@@ -35,62 +40,34 @@ service cloud.firestore {
       let oldVoters = resource.data.voters;
       let newVoters = request.resource.data.voters;
       let oldVotes = resource.data.votes;
-      let newVotes = request.resource.data.votes;
+      let newVotes = resource.data.votes;
 
       let selectedOption = newVoters[request.auth.uid];
       let optionKey = string(selectedOption);
 
       return isSignedIn()
         && !isPollClosedForVoting()
-
-        // Require valid existing poll structure
         && resource.data.options is list
         && oldVoters is map
         && newVoters is map
         && oldVotes is map
         && newVotes is map
-
-        // Only allow single voting
-        && (resource.data.singleVote == null ||
-            resource.data.singleVote == true)
+        && (resource.data.singleVote == null || resource.data.singleVote == true)
         && !(request.auth.uid in oldVoters)
-
-        // Validate selected option
         && selectedOption is int
         && selectedOption >= 0
         && selectedOption < resource.data.options.size()
-
-        // Only the student's own voter entry can change
-        && newVoters.diff(oldVoters).affectedKeys().hasOnly([
-          request.auth.uid
-        ])
-        && newVoters.diff(oldVoters).affectedKeys().hasAll([
-          request.auth.uid
-        ])
-
-        // Only the selected option's vote count can increase
+        && newVoters.diff(oldVoters).affectedKeys().hasOnly([request.auth.uid])
+        && newVoters.diff(oldVoters).affectedKeys().hasAll([request.auth.uid])
         && optionKey in oldVotes
         && oldVotes[optionKey] is number
-        && newVotes.diff(oldVotes).affectedKeys().hasOnly([
-          optionKey
-        ])
-        && newVotes.diff(oldVotes).affectedKeys().hasAll([
-          optionKey
-        ])
+        && newVotes.diff(oldVotes).affectedKeys().hasOnly([optionKey])
+        && newVotes.diff(oldVotes).affectedKeys().hasAll([optionKey])
         && newVotes[optionKey] == oldVotes[optionKey] + 1
-
-        // Poll questions and options cannot be changed by students
         && request.resource.data.options == resource.data.options
         && request.resource.data.question == resource.data.question
-
-        // Restrict top-level changes
-        && request.resource.data.diff(resource.data)
-          .affectedKeys()
-          .hasOnly(['votes', 'voters', 'updatedAt'])
-
-        && request.resource.data.diff(resource.data)
-          .affectedKeys()
-          .hasAll(['votes', 'voters']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'voters', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll(['votes', 'voters']);
     }
 
     // Counsellor profiles
@@ -101,12 +78,8 @@ service cloud.firestore {
 
     // Student profiles
     match /users/{userId} {
-      allow read: if isSignedIn() &&
-        (request.auth.uid == userId || isCounsellor());
-
-      allow create, update: if isSignedIn() &&
-        request.auth.uid == userId;
-
+      allow read: if isSignedIn() && (request.auth.uid == userId || isCounsellor());
+      allow create, update: if isSignedIn() && request.auth.uid == userId;
       allow delete: if isCounsellor();
     }
 
@@ -114,12 +87,10 @@ service cloud.firestore {
     match /bookings/{bookingId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn();
-
       allow update: if isSignedIn() && (
         isCounsellor() ||
         resource.data.studentUid == request.auth.uid
       );
-
       allow delete: if isCounsellor();
     }
 
@@ -132,11 +103,55 @@ service cloud.firestore {
     // Wellness polls and student voting
     match /polls/{pollId} {
       allow read: if isSignedIn();
-
       allow create, delete: if isCounsellor();
+      allow update: if isCounsellor() || isValidStudentVoteUpdate();
+    }
 
-      allow update: if isCounsellor() ||
-        isValidStudentVoteUpdate();
+    // Notifications Centre (per-user & targeted role channels)
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && (
+        resource.data.recipientUid == request.auth.uid ||
+        (resource.data.recipientChannel == 'ALL_STUDENTS' && !isCounsellor()) ||
+        (isCounsellor() && resource.data.recipientChannel == counsellorStaffKey())
+      );
+
+      allow create: if isSignedIn()
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.message is string;
+
+      allow update: if isSignedIn() && (
+        resource.data.recipientUid == request.auth.uid ||
+        (isCounsellor() && resource.data.recipientChannel == counsellorStaffKey())
+      ) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readBy']);
+
+      allow delete: if isSignedIn() && (
+        resource.data.recipientUid == request.auth.uid ||
+        (isCounsellor() && resource.data.recipientChannel == counsellorStaffKey())
+      );
+    }
+
+    // Daily Mood Tracker (private by default; explicit opt-in sharing with counsellors)
+    match /mood_entries/{entryId} {
+      allow read: if isSignedIn() && (
+        resource.data.studentUid == request.auth.uid ||
+        (isCounsellor() && resource.data.shareWithCounsellor == true)
+      );
+
+      allow create: if isSignedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.moodKey is string
+        && request.resource.data.intensity is int
+        && request.resource.data.intensity >= 1
+        && request.resource.data.intensity <= 5
+        && request.resource.data.shareWithCounsellor is bool;
+
+      allow update: if isSignedIn()
+        && resource.data.studentUid == request.auth.uid
+        && request.resource.data.studentUid == request.auth.uid;
+
+      allow delete: if isSignedIn()
+        && resource.data.studentUid == request.auth.uid;
     }
   }
 }
