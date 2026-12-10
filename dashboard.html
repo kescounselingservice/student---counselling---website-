@@ -89,7 +89,6 @@
       font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
 
-    /* Notification Bell Button */
     .notif-bell-btn {
       position: relative; width: 42px; height: 42px; border-radius: 50%;
       background: #f5f0fc; color: var(--primary);
@@ -314,13 +313,26 @@
       border: 1px dashed var(--border-soft);
     }
 
-    /* Daily Mood Tracker Styles */
+    /* Daily Mood Tracker & Wellbeing Styles */
     .mood-section { margin-bottom: 22px; }
     .mood-reminder-banner {
       display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 16px;
       background: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%);
       border: 1px solid #e9d5ff; font-size: 0.86rem; font-weight: 700; color: var(--primary);
+    }
+    .cam-box {
+      padding: 14px; border-radius: var(--radius-md);
+      background: #fcfbfe; border: 1.5px solid var(--border-soft); margin-bottom: 14px;
+    }
+    .cam-mirror-panel {
+      display: none; margin-top: 12px; text-align: center;
+      padding: 12px; border-radius: 16px; background: #f8f5ff; border: 1px solid #e9d5ff;
+    }
+    .cam-video-frame {
+      width: 100%; max-width: 260px; aspect-ratio: 4 / 3;
+      border-radius: 16px; object-fit: cover; transform: scaleX(-1);
+      border: 2px solid var(--primary); background: #1b1729;
     }
     .mood-emoji-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
@@ -387,6 +399,25 @@
       border: 1px solid var(--border-soft); font-size: 0.84rem; color: var(--text-main);
     }
 
+    .breath-stage {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px; border-radius: var(--radius-md); background: #fcfbfe;
+      border: 1px solid var(--border-soft); text-align: center; margin-bottom: 12px;
+    }
+    .breath-circle {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: var(--grad-hero); border: 2.5px solid var(--primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 1.2s ease-in-out; margin: 8px 0 12px;
+    }
+    .sound-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .sound-chip {
+      padding: 8px 14px; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft); background: #faf8fe;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .sound-chip.is-selected { background: var(--grad-primary); color: #fff; border-color: transparent; }
+
     footer {
       text-align: center; padding: 24px 16px; color: var(--text-muted);
       font-size: 0.85rem; border-top: 1px solid var(--border-soft); background: #fff;
@@ -428,7 +459,6 @@
       </nav>
 
       <div class="nav-actions" id="dashHeaderActions">
-        <!-- Notifications Bell -->
         <button type="button" id="notifBellBtn" class="notif-bell-btn" aria-label="Open Notifications Centre" title="Notifications">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -504,25 +534,44 @@
       </div>
     </section>
 
-    <!-- STUDENT DAILY MOOD TRACKER MODULE -->
+    <!-- STAGE 1: STUDENT DAILY MOOD TRACKER & PRIVACY-FIRST 30s CAMERA MIRROR -->
     <section class="card mood-section" id="moodTrackerSection" style="display:none;" aria-label="Daily Mood Tracker">
       <div class="polls-home-header">
         <div>
-          <span class="badge badge-purple">Daily Wellbeing Check-In</span>
+          <span class="badge badge-purple">Stage 1 • Emotional Check-In &amp; Insights</span>
           <h2 style="margin-top:8px; margin-bottom:2px;">Daily Mood Tracker 🌈</h2>
-          <p class="card-sub" style="margin-bottom:0;">Track your emotional check-ins privately. Mood entries are for personal reflection only and do not diagnose medical conditions.</p>
+          <p class="card-sub" style="margin-bottom:0;">Personal reflection only—mood entries do not diagnose health conditions. You choose what to share.</p>
         </div>
         <span class="badge badge-green">Private by Default</span>
       </div>
 
-      <!-- Gentle Daily Reminder Banner -->
       <div class="mood-reminder-banner" id="moodReminderBanner">
         <span>✨ Gentle Check-In Reminder: Take 30 seconds to log how you're feeling today.</span>
         <a href="#moodCheckinForm" class="btn btn-primary btn-sm">Check In Now</a>
       </div>
 
+      <!-- Optional 30-Second Camera Mirror Check-In -->
+      <div class="cam-box">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <strong style="font-size:0.9rem;">Optional 30-Second Camera Check-In (Live Mirror Only)</strong>
+            <div class="session-meta" style="font-size:0.78rem;">
+              No video recording, no photos, no saved frames, and no uploads. You can skip the camera and check in below anytime.
+            </div>
+          </div>
+          <button type="button" id="startCamCheckinBtn" class="btn btn-soft btn-sm">Start 30s Camera</button>
+        </div>
+        <div id="camMirrorPanel" class="cam-mirror-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;max-width:260px;margin:0 auto 8px;">
+            <span class="badge badge-purple">Countdown: <strong id="camCountdownText" style="margin-left:4px;">00:30</strong></span>
+            <button type="button" id="cancelCamCheckinBtn" class="btn btn-soft btn-sm" style="color:#be185d;">Cancel</button>
+          </div>
+          <video id="camMirrorVideo" class="cam-video-frame" playsinline muted autoplay></video>
+        </div>
+        <div id="camMirrorStatus" class="session-meta" style="margin-top:8px;font-size:0.78rem;"></div>
+      </div>
+
       <div class="grid-2" style="margin-bottom:16px;">
-        <!-- Left: Check-In Form -->
         <div>
           <form id="moodCheckinForm">
             <label style="display:block;font-size:0.84rem;font-weight:800;">How are you feeling right now?</label>
@@ -550,15 +599,14 @@
             </div>
 
             <div class="field">
-              <label for="moodJournalInput">Personal Journal / Short Note (Private)</label>
+              <label for="moodJournalInput">Personal Journal / Short Note (Private by Default)</label>
               <textarea id="moodJournalInput" placeholder="Write freely about your day or what's on your mind..."></textarea>
             </div>
 
-            <!-- Privacy & Explicit Counsellor Sharing Controls -->
             <div class="privacy-toggle-box">
               <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:700;cursor:pointer;">
                 <input type="checkbox" id="moodShareCounsellorCheck" />
-                <span>Share mood summary with my KES counsellor (optional)</span>
+                <span>Share mood summary with my KES counsellor (optional; can withdraw anytime)</span>
               </label>
               <div id="moodShareNoteWrap" style="display:none;flex-direction:column;gap:8px;padding-left:22px;">
                 <div class="field" style="margin-bottom:0;">
@@ -570,7 +618,7 @@
                 </div>
                 <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;color:var(--text-muted);cursor:pointer;">
                   <input type="checkbox" id="moodShareNoteCheck" />
-                  <span>Also allow my counsellor to read this journal note</span>
+                  <span>Explicit consent: also allow my counsellor to read this journal note</span>
                 </label>
               </div>
             </div>
@@ -583,7 +631,6 @@
           </form>
         </div>
 
-        <!-- Right: Calendar & Weekly/Monthly Trends -->
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div style="padding:14px;border-radius:16px;border:1px solid var(--border-soft);background:#fcfbfe;">
             <div class="mood-cal-header">
@@ -617,18 +664,118 @@
         </div>
       </div>
 
-      <!-- Previous Mood Entries -->
       <div style="padding-top:14px;border-top:1px solid var(--border-soft);">
         <h3 style="font-size:0.98rem;">Your Previous Mood Check-Ins</h3>
         <div id="moodHistoryList"></div>
       </div>
     </section>
 
-    <!-- COUNSELLOR SHARED MOOD INSIGHTS (Strict Opt-In Only) -->
+    <!-- STAGES 2, 3 & 4: BREATHING, MEDITATION, MUSIC, YOGA, SLEEP & PROGRESS -->
+    <section class="card mood-section" id="wellbeingSuiteSection" style="display:none;" aria-label="Wellbeing Activities and Progress">
+      <div class="polls-home-header">
+        <div>
+          <span class="badge badge-pink">Stages 2–4 • Calm, Movement, Sleep &amp; Progress</span>
+          <h2 style="margin-top:8px;margin-bottom:2px;">Breathing, Relaxation &amp; Wellbeing Progress</h2>
+          <p class="card-sub" style="margin-bottom:0;">Guided breathing timers, calming soundscapes, beginner yoga &amp; sleep routines, and personal progress tracking.</p>
+        </div>
+        <span class="badge badge-purple">Student Wellbeing Toolkit</span>
+      </div>
+
+      <div id="wellbeingActivityFeedback" class="status-msg" style="margin-bottom:12px;"></div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <!-- Stage 2: Breathing & Meditation -->
+        <div style="padding:16px;border-radius:18px;border:1px solid var(--border-soft);background:#fcfbfe;">
+          <span class="badge badge-purple">Stage 2 • Breathing &amp; Meditation</span>
+          <h3 style="margin-top:8px;">Guided Breathing &amp; Meditation</h3>
+          <p class="session-meta" id="breathPatternDesc" style="margin-bottom:10px;"></p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="breathPatternSelect">Exercise</label>
+              <select id="breathPatternSelect">
+                <option value="box">Box Breathing (4-4-4-4)</option>
+                <option value="calm478">4-7-8 Wind-Down</option>
+                <option value="meditation">Mindful Body &amp; Breath</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="breathDurationSelect">Duration</label>
+              <select id="breathDurationSelect">
+                <option value="1">1 Minute</option>
+                <option value="3" selected>3 Minutes</option>
+                <option value="5">5 Minutes</option>
+                <option value="10">10 Minutes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="breath-stage">
+            <div id="breathCircle" class="breath-circle">
+              <strong id="breathClockText" style="font-size:1.15rem;color:var(--primary);">03:00</strong>
+            </div>
+            <div id="breathPhaseLabel" style="font-size:0.92rem;font-weight:800;color:var(--text-main);">Breathe In (4s)</div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="breathStartBtn" class="btn btn-primary btn-sm">Start Session</button>
+            <button type="button" id="breathCompleteNowBtn" class="btn btn-soft btn-sm">Log Completed</button>
+          </div>
+        </div>
+
+        <!-- Stage 3: Relaxing Soundscapes + Stage 4 Progress Summary -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="padding:16px;border-radius:18px;border:1px solid var(--border-soft);background:#fcfbfe;">
+            <span class="badge badge-blue">Stage 3 • Calming Soundscapes</span>
+            <h3 style="margin-top:8px;">Relaxing Audio &amp; Focus Tones</h3>
+            <p class="session-meta" style="margin-bottom:10px;">Soft ambient audio tones for calm study breaks or winding down.</p>
+            <div class="sound-chip-row">
+              <button type="button" class="sound-chip" data-sound-preset="rain">🌧️ Soft Rain</button>
+              <button type="button" class="sound-chip" data-sound-preset="focus">🎧 Study Focus</button>
+              <button type="button" class="sound-chip" data-sound-preset="sleep">🌙 Sleep Calm</button>
+              <button type="button" id="stopSoundBtn" class="btn btn-soft btn-sm">Stop</button>
+            </div>
+            <div id="activeSoundStatus" class="session-meta" style="font-size:0.78rem;">Soundscape off — tap a gentle tone to listen.</div>
+          </div>
+
+          <div style="padding:16px;border-radius:18px;border:1px solid var(--border-soft);background:#fcfbfe;">
+            <span class="badge badge-green">Stage 4 • Progress &amp; Recommendations</span>
+            <h3 style="margin-top:8px;">Your Wellbeing Progress</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div style="background:#fff;padding:10px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">7-Day Practice</div>
+                <strong id="wbWeeklyMinutes" style="color:var(--primary);font-size:1rem;">0 min</strong>
+              </div>
+              <div style="background:#fff;padding:10px;border-radius:12px;border:1px solid var(--border-soft);">
+                <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;">30-Day Sessions</div>
+                <strong id="wbMonthlySessions" style="color:var(--primary);font-size:1rem;">0 done</strong>
+              </div>
+            </div>
+            <div id="wbCategoryBars"></div>
+            <h4 style="font-size:0.86rem;font-weight:800;margin-top:10px;margin-bottom:6px;">Personalised Suggestions</h4>
+            <ul id="wbRecommendationsList" style="padding-left:18px;margin:0;"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 3 Routines: Beginner Yoga, Stretching & Sleep Relaxation -->
+      <div style="margin-bottom:16px;">
+        <h3 style="font-size:0.98rem;">Beginner Yoga, Stretching &amp; Sleep Routines</h3>
+        <div id="yogaSleepList"></div>
+      </div>
+
+      <!-- Stage 4 Completed Activity History -->
+      <div style="padding-top:12px;border-top:1px solid var(--border-soft);">
+        <h3 style="font-size:0.98rem;">Completed Wellbeing Activities</h3>
+        <div id="wbActivityHistory"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: COUNSELLOR SHARED MOOD INSIGHTS (Strict Opt-In Only) -->
     <section class="card mood-section" id="counsellorMoodInsightsSection" style="display:none;" aria-label="Shared Student Mood Insights">
       <div class="polls-home-header">
         <div>
-          <span class="badge badge-purple">Consent-Based Student Wellbeing</span>
+          <span class="badge badge-purple">Stage 5 • Consent-Based Student Wellbeing</span>
           <h2 style="margin-top:8px;margin-bottom:2px;">Permitted Student Mood Insights 🌈</h2>
           <p class="card-sub" style="margin-bottom:0;">Only displays mood check-ins that students explicitly opted to share. Private journal notes remain hidden unless individually consented.</p>
         </div>
@@ -816,7 +963,6 @@
       </div>
 
       <div class="notif-scroll-area">
-        <!-- Counsellor Announcement Composer -->
         <div id="counsellorAnnouncementBox" style="display:none;margin-bottom:16px;padding:14px;border-radius:16px;background:#f8f5ff;border:1px solid #e9d5ff;">
           <h4 style="font-size:0.88rem;font-weight:800;margin-bottom:8px;color:var(--primary);">📢 Send Student Announcement</h4>
           <form id="counsellorAnnouncementForm">
@@ -912,6 +1058,7 @@
   <script type="module" src="auth.js"></script>
   <script type="module" src="notifications-center.js"></script>
   <script type="module" src="mood-tracker.js"></script>
+  <script type="module" src="wellbeing-centre.js"></script>
   <script type="module">
     import {
       collection,
@@ -1435,7 +1582,6 @@
           createdAt: serverTimestamp()
         });
 
-        // Notify both Student & Counsellor
         const counsellorLabel =
           counsellorId === "VAINAVI MAM" ? "Vainavi Kumta Ma’am" : "Kinnari Mehta Ma’am";
         if (window.MindSpaceNotify) {
