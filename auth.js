@@ -17,7 +17,6 @@ import {
 import {
   auth,
   db,
-  AUTHORISED_COUNSELLORS,
   resolveCounsellorAccount,
   resolveCounsellorByEmail,
   resolveVerifiedRole
@@ -37,6 +36,20 @@ const forgotPassBtn = document.getElementById("msForgotPassBtn");
 const staffUsernameInput = document.getElementById("staffUsername");
 const staffPasscodeInput = document.getElementById("staffPasscode");
 const quickAccessBtns = document.querySelectorAll(".ms-quick-btn");
+
+function resolveSiteUrl(relativeTarget) {
+  const cleanTarget = String(relativeTarget || "").replace(/^\/+/, "");
+  return new URL(cleanTarget, window.location.href).href;
+}
+
+function redirectTo(relativeTarget, replace = false) {
+  const targetUrl = resolveSiteUrl(relativeTarget);
+  if (replace) {
+    window.location.replace(targetUrl);
+  } else {
+    window.location.href = targetUrl;
+  }
+}
 
 function showAlert(message, type = "error") {
   if (!alertBox) return;
@@ -128,7 +141,8 @@ document.addEventListener("click", (e) => {
 async function ensureStudentProfile(user, explicitName = "") {
   const userRef = doc(db, "users", user.uid);
   const snap = await getDoc(userRef);
-  const resolvedName = explicitName || user.displayName || (user.email ? user.email.split("@")[0] : "Student");
+  const resolvedName =
+    explicitName || user.displayName || (user.email ? user.email.split("@")[0] : "Student");
 
   if (!snap.exists()) {
     await setDoc(userRef, {
@@ -170,7 +184,7 @@ studentLoginForm?.addEventListener("submit", async (e) => {
     await ensureStudentProfile(cred.user);
     showAlert("Signed in! Opening your Student Dashboard...", "success");
     setTimeout(() => {
-      window.location.href = "dashboard.html?role=student";
+      redirectTo("dashboard.html?role=student");
     }, 500);
   } catch (err) {
     showAlert(`Login Failed (${err.code}): ${err.message}`);
@@ -204,7 +218,7 @@ studentSignupForm?.addEventListener("submit", async (e) => {
     await ensureStudentProfile(cred.user, fullName);
     showAlert("Student account created! Opening your dashboard...", "success");
     setTimeout(() => {
-      window.location.href = "dashboard.html?role=student";
+      redirectTo("dashboard.html?role=student");
     }, 600);
   } catch (err) {
     showAlert(`Signup Failed (${err.code}): ${err.message}`);
@@ -269,7 +283,7 @@ counsellorLoginForm?.addEventListener("submit", async (e) => {
 
     showAlert(`Welcome, ${matchedCounsellor.displayName}. Opening your Counsellor Workspace...`, "success");
     setTimeout(() => {
-      window.location.href = `dashboard.html?role=counsellor&staff=${encodeURIComponent(matchedCounsellor.id)}`;
+      redirectTo(`dashboard.html?role=counsellor&staff=${encodeURIComponent(matchedCounsellor.id)}`);
     }, 550);
   } catch (err) {
     showAlert(`Counsellor Login Failed (${err.code}): ${err.message}`);
@@ -283,15 +297,16 @@ export async function logoutUser() {
     localStorage.removeItem("kes_currentUser");
   } catch {}
   await signOut(auth);
-  window.location.href = "index.html";
+  redirectTo("index.html");
 }
 
 onAuthStateChanged(auth, async (user) => {
-  const isDashboard = window.location.pathname.endsWith("dashboard.html");
+  const path = window.location.pathname || "";
+  const isDashboard = path.endsWith("dashboard.html") || path.endsWith("/dashboard");
 
   if (!user) {
     if (isDashboard) {
-      window.location.replace("index.html");
+      redirectTo("index.html", true);
     }
     document.dispatchEvent(new CustomEvent("mindspace:auth-ready", { detail: null }));
     return;
@@ -330,15 +345,16 @@ onAuthStateChanged(auth, async (user) => {
     const requestedRole = params.get("role");
 
     if (verified.role === "student" && requestedRole === "counsellor") {
-      window.location.replace("dashboard.html?role=student");
+      redirectTo("dashboard.html?role=student", true);
       return;
     }
 
     if (verified.role === "counsellor" && requestedRole === "counsellor") {
       const requestedStaff = (params.get("staff") || "").toUpperCase();
       if (requestedStaff && requestedStaff !== verified.counsellorId) {
-        window.location.replace(
-          `dashboard.html?role=counsellor&staff=${encodeURIComponent(verified.counsellorId)}`
+        redirectTo(
+          `dashboard.html?role=counsellor&staff=${encodeURIComponent(verified.counsellorId)}`,
+          true
         );
         return;
       }
