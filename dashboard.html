@@ -89,90 +89,6 @@
       font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
 
-    /* Role-based navigation: hide student top nav & duplicate toggle for counsellors */
-    body.is-counsellor-role #navLinks,
-    body.is-counsellor-role #studentMenuToggle {
-      display: none !important;
-    }
-
-    /* Counsellor Lower-Left Hamburger & Drawer */
-    .counsellor-fab-toggle {
-      display: none;
-      position: fixed;
-      left: 18px;
-      bottom: 20px;
-      z-index: 95;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--grad-primary);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(116, 38, 184, 0.34);
-      transition: transform 0.15s ease;
-    }
-    .counsellor-fab-toggle:active { transform: scale(0.95); }
-    body.is-counsellor-role .counsellor-fab-toggle {
-      display: inline-flex;
-    }
-
-    .counsellor-nav-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 115;
-      background: rgba(27, 23, 41, 0.42);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: flex-end;
-      justify-content: flex-start;
-      padding: 18px;
-    }
-    .counsellor-nav-backdrop.is-open {
-      display: flex;
-    }
-    .counsellor-nav-drawer {
-      width: 100%;
-      max-width: 300px;
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 18px 42px rgba(27, 23, 41, 0.22);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .counsellor-nav-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .counsellor-nav-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .counsellor-nav-link:hover,
-    .counsellor-nav-link.is-active {
-      background: #f5f0fc;
-      color: var(--primary);
-    }
-
     .notif-bell-btn {
       position: relative; width: 42px; height: 42px; border-radius: 50%;
       background: #f5f0fc; color: var(--primary);
@@ -555,30 +471,10 @@
         <button type="button" id="dashSignupBtn" class="btn btn-primary btn-sm" data-open-auth="student-signup">Sign Up</button>
         <button type="button" id="dashLoginBtn" class="btn btn-soft btn-sm" data-open-auth="student-login">Log In</button>
         <button type="button" id="logoutBtn" class="btn btn-soft btn-sm" style="display:none;">Log Out</button>
-        <button type="button" id="studentMenuToggle" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
-
-  <!-- Single Counsellor Hamburger Trigger (Lower-Left) -->
-  <button type="button" id="counsellorMenuToggle" class="counsellor-fab-toggle" aria-label="Open Counsellor Menu" aria-expanded="false">☰</button>
-
-  <!-- Counsellor-Only Navigation Drawer -->
-  <div class="counsellor-nav-backdrop" id="counsellorNavBackdrop" role="dialog" aria-modal="true" aria-label="Counsellor Navigation">
-    <nav class="counsellor-nav-drawer">
-      <div class="counsellor-nav-head">
-        <div>
-          <span class="badge badge-purple">Counsellor Menu</span>
-        </div>
-        <button type="button" id="closeCounsellorNavBtn" class="btn btn-soft btn-sm" aria-label="Close Counsellor Menu">✕</button>
-      </div>
-      <a href="#sessionsCard" class="counsellor-nav-link is-active" data-counsellor-nav>Session Requests &amp; Profiles</a>
-      <a href="#counsellorMoodInsightsSection" class="counsellor-nav-link" data-counsellor-nav>Student Profiles</a>
-      <a href="#calendarCard" class="counsellor-nav-link" data-counsellor-nav>Calendar Grid</a>
-      <a href="#statsSection" class="counsellor-nav-link" data-counsellor-nav>Weekly Analytics</a>
-      <a href="#polls-card" class="counsellor-nav-link" data-counsellor-nav>Poll Studio</a>
-    </nav>
-  </div>
 
   <main class="container" id="dashboardRoot">
     <!-- Top Banner -->
@@ -611,7 +507,7 @@
     </div>
 
     <!-- Weekly Session Statistics + Student Mood Summary Widget -->
-    <section class="stats-grid" id="statsSection" aria-label="Workspace Statistics">
+    <section class="stats-grid" aria-label="Workspace Statistics">
       <div class="stat-card">
         <div class="stat-label">This Week’s Sessions</div>
         <div class="stat-value" id="statWeeklyCount">0</div>
@@ -1152,35 +1048,11 @@
 
   <script>
     window.toggleMobileMenu = function () {
-      if (document.body.classList.contains("is-counsellor-role")) return;
       document.getElementById("navLinks")?.classList.toggle("open");
     };
     window.closeMobileMenu = function () {
       document.getElementById("navLinks")?.classList.remove("open");
     };
-
-    function setCounsellorNavOpen(open) {
-      const backdrop = document.getElementById("counsellorNavBackdrop");
-      const toggle = document.getElementById("counsellorMenuToggle");
-      if (backdrop) backdrop.classList.toggle("is-open", open);
-      if (toggle) toggle.setAttribute("aria-expanded", String(open));
-    }
-
-    document.getElementById("counsellorMenuToggle")?.addEventListener("click", () => {
-      const isOpen = document.getElementById("counsellorNavBackdrop")?.classList.contains("is-open");
-      setCounsellorNavOpen(!isOpen);
-    });
-    document.getElementById("closeCounsellorNavBtn")?.addEventListener("click", () => setCounsellorNavOpen(false));
-    document.getElementById("counsellorNavBackdrop")?.addEventListener("click", (e) => {
-      if (e.target.id === "counsellorNavBackdrop") setCounsellorNavOpen(false);
-    });
-    document.querySelectorAll("[data-counsellor-nav]").forEach((link) => {
-      link.addEventListener("click", () => {
-        document.querySelectorAll("[data-counsellor-nav]").forEach((el) => el.classList.remove("is-active"));
-        link.classList.add("is-active");
-        setCounsellorNavOpen(false);
-      });
-    });
   </script>
 
   <script type="module" src="auth.js"></script>
@@ -1621,8 +1493,6 @@
 
       if (!session) {
         activeSession = null;
-        document.body.classList.remove("is-counsellor-role");
-        setCounsellorNavOpen(false);
         noticeEl?.classList.add("show");
         document.getElementById("dashUserChip").textContent = "Guest";
         document.getElementById("dashRoleBadge").textContent = "Sign Up Required to Book";
@@ -1639,16 +1509,12 @@
       }
 
       activeSession = session;
-      window.closeMobileMenu();
       noticeEl?.classList.remove("show");
       if (signupBtn) signupBtn.style.display = "none";
       if (loginBtn) loginBtn.style.display = "none";
       if (logoutBtn) logoutBtn.style.display = "inline-flex";
 
       const isCounsellor = session.role === "counsellor";
-      document.body.classList.toggle("is-counsellor-role", isCounsellor);
-      if (!isCounsellor) setCounsellorNavOpen(false);
-
       document.getElementById("dashUserChip").textContent = session.displayName;
       document.getElementById("dashRoleBadge").textContent = isCounsellor
         ? "Authorised Counsellor Workspace"
